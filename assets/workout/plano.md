@@ -27,14 +27,10 @@ descanso: Domingo é dia de descanso.
 - Remada baixa | 3x15 | Carga moderada, sem falha
 - Puxada frontal | 3x15 | Foco em postura
 - Face pull | 2x15 | Saúde do ombro
+- ★ Cadeira adutora | 3x10 | Foco no movimento
 
 ### Core, lombar e abdômen
-- Curl-up de McGill | 3x5 (segura 10 s) | Abdômen · mãos sob a lombar, uma perna dobrada, sem enrolar a coluna
-- Prancha lateral | 3x20–30 s por lado | Oblíquos · quadril e ombros alinhados
-- Bird dog (perdigueiro) | 3x8 por lado (segura 5 s) | Lombar e glúteo · coluna neutra, sem girar o quadril
-- Dead bug | 3x10 por lado | Abdômen profundo · lombar encostada no chão
-- Pallof press (cabo ou elástico) | 3x10 por lado | Antirrotação · tronco parado, braços estendem à frente
-- Extensão lombar no banco 45° | 3x12 | Lombar · sobe até alinhar o corpo, sem hiperestender
+- Extensão lombar no banco 45° | 5x12 | Lombar · sobe até alinhar o corpo, sem hiperestender
 
 ### Cardio
 - Esteira inclinada em ritmo moderado | 30 min
@@ -46,9 +42,11 @@ descanso: Domingo é dia de descanso.
 - World's greatest stretch | 5 por lado | Afundo com mão no chão + rotação
 
 ### Treino
-- Abdominal infra | 3 voltas x 15 | Circuito
-- Abdominal bicicleta | 3 voltas x 20 | Circuito
-- Prancha | 3 voltas x 40 s | Circuito
+- ★ Agachamento livre | 5x10 | Leve, descanso 2-3 min
+- ★ Abdominal infra | 4 x 15 | Livre
+- Abdominal bicicleta | 4 x 20 | Livre
+- Prancha | 4 x 40 s | Livre
+- Cadeira adutora | 3x10 | Foco no movimento
 
 ### Cardio
 - HIIT (esteira inclinada, bike ou corda) | 20 min | 30 s forte / 60 s leve; ou LISS 40 min se estiver cansada
@@ -76,11 +74,10 @@ descanso: Domingo é dia de descanso.
 - @Mobilidade
 
 ### Treino
+- ★ Abdominal suspenso | 4xY
 - Kettlebell swing | 40 s | Circuito
 - Agachamento goblet | 40 s | Circuito
 - Afundo alternado | 40 s | Circuito
-- Step-up no banco | 40 s | Circuito
-- Mountain climber | 40 s | Circuito
 - Passada caminhando | 3x20 passos
 
 ## Sábado | Caminhada longa

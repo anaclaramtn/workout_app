@@ -32,7 +32,7 @@ export const plans = sorted(planFiles)
 
 /* ---------- Fotos dos exercícios (assets/exercises/<pasta>/) ---------- */
 
-const photoFiles = import.meta.glob('/assets/exercises/*/*.{jpg,jpeg,png,webp,gif}', {
+const photoFiles = import.meta.glob('/assets/exercises/*/*.{jpg,jpeg,png,webp,gif,svg}', {
   query: '?url',
   import: 'default',
   eager: true,

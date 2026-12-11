@@ -16,14 +16,12 @@ Também vale uma pasta com o **começo** do nome: `caminhada-longa/` serve para 
 
 ## Dentro da pasta
 
-- `1.jpg`, `2.jpg`, … — as fotos, na ordem em que aparecem (aceita `.jpg`, `.png`, `.webp` e `.gif`)
+- `1.jpg`, `2.jpg`, … — as fotos, na ordem em que aparecem (aceita `.jpg`, `.png`, `.webp`, `.gif` e `.svg`)
 - `credito.md` (opcional) — uma linha com a fonte da foto, exibida embaixo dela
-
-## Sem foto por enquanto
-
-Não encontrei fotos de uso livre para: **Dorsiflexão semi-ajoelhado**, **Pigeon Pose**, **Mobilidade de quadril 90/90** e **Curl-up de McGill**. Para adicionar, crie a pasta (`dorsiflexao-semi-ajoelhado/`, `pigeon-pose/`, `mobilidade-de-quadril-90-90/`, `curl-up-de-mcgill/`) e coloque as fotos dentro.
 
 ## Fontes
 
 - [free-exercise-db](https://github.com/yuhonas/free-exercise-db) — domínio público (Unlicense)
 - Wikimedia Commons — `bird-dog/` (CC BY 2.0, PTPioneer) e `postura-da-cobra/` (CC BY-SA 4.0, Sezam777)
+- Flickr — `pigeon-pose/` (CC BY 2.0, personaltrainertoronto)
+- Ilustrações feitas para este app — `dorsiflexao-semi-ajoelhado/`, `mobilidade-de-quadril-90-90/` e `curl-up-de-mcgill/`
