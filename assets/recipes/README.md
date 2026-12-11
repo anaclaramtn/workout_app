@@ -1,6 +1,6 @@
 # Receitas e dieta
 
-Tudo o que aparece na aba **Dieta** (refeições, frutas e a seção de molhos no fim da página) vem desta pasta. Edite os arquivos `.md`, salve e o site se atualiza (no `npm run dev` na hora; no site publicado, depois do próximo deploy).
+Tudo o que aparece na aba **Dieta** (refeições, frutas e a seção de molhos no fim da página) vem desta pasta. Edite os arquivos `.md`, salve e o site se atualiza (no `npm run dev` na hora; no site publicado, depois da próxima publicação).
 
 Separe informações na mesma linha com `|` (barra vertical).
 

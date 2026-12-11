@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  // Caminhos relativos: funciona no GitHub Pages (/workout_app/), Netlify ou Vercel.
+  // Caminhos relativos: o site funciona em qualquer endereço ou subpasta.
   base: './',
   plugins: [
     react(),

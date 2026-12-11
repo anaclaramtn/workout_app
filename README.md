@@ -17,5 +17,7 @@ npm run preview    # serve o dist/ (para testar o PWA)
 
 ## Publicar
 
-Cada push na branch `main` publica o site no GitHub Pages (`.github/workflows/deploy.yml`).
+Publicado na Vercel, ligada a este repositório: cada push na branch `main` gera uma nova versão do site.
+A Vercel detecta o Vite sozinha (comando `npm run build`, pasta `dist`).
+
 Os ícones do app ficam em `public/` e podem ser regerados com `npm run icons`.
