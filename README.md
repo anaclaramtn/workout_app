@@ -2,8 +2,9 @@
 
 App (PWA) para acompanhar dieta e treino pelo celular. React + Vite; os dados ficam no `localStorage` do aparelho.
 
-- **Receitas e dieta:** edite os arquivos em [`sources/`](sources/README.md)
-- **Treinos:** edite os arquivos em [`workout/`](workout/README.md)
+- **Receitas e dieta:** edite os arquivos em [`assets/recipes/`](assets/recipes/README.md)
+- **Treinos:** edite os arquivos em [`assets/workout/`](assets/workout/README.md)
+- **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
 ## Rodar no computador
 

@@ -47,3 +47,7 @@ Blocos reutilizáveis. Cada `## NOME` pode ser usado num treino com `- @NOME`, e
 ```
 
 > Mudou o nome de um exercício? As marcações já feitas nele (nos dias passados) deixam de aparecer marcadas.
+
+## Fotos
+
+As fotos de cada exercício ficam em [`../exercises/`](../exercises/README.md), numa pasta com o nome do exercício. Na aba Treino, toque no nome do exercício (onde aparece "Ver como fazer") para ver as fotos.

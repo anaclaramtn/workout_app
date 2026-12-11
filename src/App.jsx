@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Header, WeekStrip } from './components/Header.jsx';
+import { Header } from './components/Header.jsx';
+import { Dumbbell, Utensils } from './components/icons.jsx';
 import Dieta from './pages/Dieta.jsx';
 import Treino from './pages/Treino.jsx';
-import Molhos from './pages/Molhos.jsx';
 import { loadDay, saveDay } from './lib/logic.js';
 import { today } from './lib/dates.js';
 
 const TABS = [
-  ['dieta', 'Dieta'],
-  ['treino', 'Treino'],
-  ['molhos', 'Molhos'],
+  ['dieta', 'Dieta', Utensils],
+  ['treino', 'Treino', Dumbbell],
 ];
 
 function hashTab() {
@@ -23,7 +22,7 @@ export default function App() {
   const [, setRev] = useState(0);
   const navRef = useRef(null);
 
-  // Abas por hash (#dieta, #treino, #molhos)
+  // Abas por hash (#dieta, #treino)
   useEffect(() => {
     const onHash = () => {
       setTab(hashTab());
@@ -63,20 +62,21 @@ export default function App() {
   return (
     <>
       <Header cur={cur} setCur={setCur} />
-      <WeekStrip cur={cur} setCur={setCur} />
       <nav className="tabs" role="tablist" ref={navRef}>
         <div className="wrap">
-          {TABS.map(([id, label]) => (
-            <a key={id} href={'#' + id} role="tab" aria-selected={tab === id}>
-              {label}
-            </a>
-          ))}
+          <div className="seg">
+            {TABS.map(([id, label, Icon]) => (
+              <a key={id} href={'#' + id} role="tab" aria-selected={tab === id}>
+                <Icon size={18} />
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
       </nav>
       <main className="wrap" role="tabpanel">
         {tab === 'dieta' && <Dieta day={day} update={update} />}
         {tab === 'treino' && <Treino cur={cur} day={day} update={update} />}
-        {tab === 'molhos' && <Molhos />}
       </main>
     </>
   );

@@ -28,7 +28,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,webp,gif}'],
         runtimeCaching: [
           {
             // Fonte Nunito disponível offline

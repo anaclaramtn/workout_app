@@ -17,19 +17,24 @@ descanso: Domingo é dia de descanso.
 ### Cardio
 - Bike | 10 min | 10 tiros de 20 s forte / 40 s leve
 
-## Terça | Superiores em manutenção + cardio
+## Terça | Superiores + core
+> Manutenção dos superiores, core completo e cardio
 
 ### Aquecimento e mobilidade | mínimo 3
-- Dorsiflexão semi-ajoelhado
-- Rotação torácica (open book) | 8 por lado | Deitada de lado
-- Anjo no chão | 10 reps | Deitada de costas, braços deslizam no chão
+- @Mobilidade
 
 ### Treino
-- Remada baixa | 2x15 | Carga moderada, sem falha
-- Puxada frontal | 2x15 | Foco em postura
-- Flexão de braço ou supino com halteres leve | 2x12
+- Remada baixa | 3x15 | Carga moderada, sem falha
+- Puxada frontal | 3x15 | Foco em postura
 - Face pull | 2x15 | Saúde do ombro
-- Prancha + prancha lateral | 3x30–40 s
+
+### Core, lombar e abdômen
+- Curl-up de McGill | 3x5 (segura 10 s) | Abdômen · mãos sob a lombar, uma perna dobrada, sem enrolar a coluna
+- Prancha lateral | 3x20–30 s por lado | Oblíquos · quadril e ombros alinhados
+- Bird dog (perdigueiro) | 3x8 por lado (segura 5 s) | Lombar e glúteo · coluna neutra, sem girar o quadril
+- Dead bug | 3x10 por lado | Abdômen profundo · lombar encostada no chão
+- Pallof press (cabo ou elástico) | 3x10 por lado | Antirrotação · tronco parado, braços estendem à frente
+- Extensão lombar no banco 45° | 3x12 | Lombar · sobe até alinhar o corpo, sem hiperestender
 
 ### Cardio
 - Esteira inclinada em ritmo moderado | 30 min

@@ -1,17 +1,24 @@
+import { useState } from 'react';
 import { workoutFor } from '../lib/logic.js';
-import { Check } from '../components/ui.jsx';
+import { photosFor } from '../content/index.js';
+import { ExerciseRow, ExerciseSheet } from '../components/Exercise.jsx';
+import { Check as CheckIcon, Moon } from '../components/icons.jsx';
+
+// "★ Agachamento livre" no markdown vira o selo "Principal"
+const STAR = /^\s*★\s*/;
 
 export default function Treino({ cur, day, update }) {
   const w = workoutFor(cur);
+  const [aberto, setAberto] = useState(null); // exercício com as fotos abertas
 
   if (w.rest) {
     return (
-      <div className="card rest">
-        {w.phase && <span className="badge">{w.phase}</span>}
-        <div className="emoji" aria-hidden="true">🌙</div>
-        <h2>Descanso</h2>
+      <section className="card rest">
+        <span className="rest-icon"><Moon size={30} /></span>
+        <h2>Dia de descanso</h2>
         <p>{w.msg}</p>
-      </div>
+        {w.phase && <span className="pill">{w.phase}</span>}
+      </section>
     );
   }
 
@@ -25,54 +32,81 @@ export default function Treino({ cur, day, update }) {
     });
   const total = secoes.reduce((t, s) => t + s.meta, 0);
   const marked = secoes.reduce((t, s) => t + Math.min(s.feitos, s.meta), 0);
+  const pct = total ? Math.round((marked / total) * 100) : 0;
   const feito = day.treino.feito;
+  const setEx = (id, v) => update((d) => { d.treino.ex[id] = v; });
 
   return (
     <>
-      <div className="card">
-        <span className="badge">{w.phase}</span>
+      <section className={'card hero' + (feito ? ' done' : '')}>
+        <span className="pill">{w.phase}</span>
         <h2 className="w-title">{w.titulo}</h2>
         {w.sub && <p className="w-sub">{w.sub}</p>}
-        <p className="w-count">{marked} de {total} exercícios marcados</p>
-      </div>
 
-      <button
-        type="button"
-        className={'big-btn' + (feito ? ' done' : '')}
-        aria-pressed={feito}
-        onClick={() => update((d) => { d.treino.feito = !d.treino.feito; })}
-      >
-        {feito ? 'Treino feito! ✓' : 'Marcar treino como feito'}
-      </button>
+        <div className="progress">
+          <div className="progress-text">
+            <span>{marked} de {total} exercícios</span>
+            <span>{pct}%</span>
+          </div>
+          <div className={'bar' + (pct === 100 ? ' full' : '')}>
+            <i style={{ width: pct + '%' }} />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className={'cta' + (feito ? ' done' : '')}
+          aria-pressed={feito}
+          onClick={() => update((d) => { d.treino.feito = !d.treino.feito; })}
+        >
+          {feito && <CheckIcon size={20} />}
+          {feito ? 'Treino concluído' : 'Marcar treino como feito'}
+        </button>
+      </section>
 
       {secoes.map((s) => (
-        <div className="card" key={s.idx}>
+        <section className="card" key={s.idx}>
           <div className="sec-head">
             <h3 className="sec-title">{s.titulo}</h3>
-            {s.minimo != null && (
-              <span className={'sec-status' + (s.completa ? ' ok' : '')}>
-                {s.completa ? 'Completa' : `${s.feitos} de ${s.meta}`}
-              </span>
-            )}
+            <span className={'pill' + (s.completa ? ' ok' : '')}>
+              {s.completa ? 'Completa' : `${s.feitos} de ${s.meta}`}
+            </span>
           </div>
-          {s.minimo != null && !s.completa && (
+          {s.minimo != null && s.meta < s.exercicios.length && !s.completa && (
             <p className="sec-hint">Escolha {s.meta} para completar</p>
           )}
           <div className="ex-list">
-            {s.exercicios.map((e) => (
-              <Check
-                key={e.id}
-                checked={!!day.treino.ex[e.id]}
-                onChange={(v) => update((d) => { d.treino.ex[e.id] = v; })}
-                label={e.nome}
-                obs={e.obs}
-                extra={e.series}
-                extraClass="reps"
-              />
-            ))}
+            {s.exercicios.map((e) => {
+              const ex = {
+                id: e.id,
+                nome: e.nome.replace(STAR, ''),
+                tag: STAR.test(e.nome) ? 'Principal' : null,
+                obs: e.obs,
+                series: e.series,
+                fotos: photosFor(e.nome),
+              };
+              return (
+                <ExerciseRow
+                  key={e.id}
+                  {...ex}
+                  checked={!!day.treino.ex[e.id]}
+                  onToggle={(v) => setEx(e.id, v)}
+                  onOpen={() => setAberto(ex)}
+                />
+              );
+            })}
           </div>
-        </div>
+        </section>
       ))}
+
+      {aberto && (
+        <ExerciseSheet
+          ex={aberto}
+          checked={!!day.treino.ex[aberto.id]}
+          onToggle={(v) => setEx(aberto.id, v)}
+          onClose={() => setAberto(null)}
+        />
+      )}
     </>
   );
 }

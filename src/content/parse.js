@@ -78,7 +78,7 @@ function check(text, prefix = '') {
   return { id: prefix + slug(label), label, kcal, obs, conta };
 }
 
-/* ---------- Refeições (sources/refeicoes) ---------- */
+/* ---------- Refeições (assets/recipes/refeicoes) ---------- */
 
 export function parseMeal(raw, path) {
   const { meta, body } = splitFrontmatter(raw);
@@ -136,7 +136,7 @@ export function parseMeal(raw, path) {
   return meal;
 }
 
-/* ---------- Molhos (sources/molhos) ---------- */
+/* ---------- Molhos (assets/recipes/molhos) ---------- */
 
 export function parseRecipe(raw, path) {
   const { meta, body } = splitFrontmatter(raw);
@@ -148,7 +148,7 @@ export function parseRecipe(raw, path) {
   };
 }
 
-/* ---------- Treinos (workout/) ---------- */
+/* ---------- Treinos (assets/workout/) ---------- */
 
 /** aquecimentos.md: cada "## NOME" vira um bloco reutilizável com "- @NOME". */
 export function parseBlocks(raw) {
@@ -173,7 +173,7 @@ function expand(lines, blocks, depth = 0) {
     if (ref) {
       const b = blocks[ref[1].trim().toUpperCase()];
       if (b && depth < 5) out.push(...expand(b, blocks, depth + 1));
-      else out.push(`${line} | | ⚠ bloco não encontrado em aquecimentos.md`);
+      else out.push(`${line} | | Bloco não encontrado em aquecimentos.md`);
     } else {
       out.push(line);
     }
