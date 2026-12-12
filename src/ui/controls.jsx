@@ -1,9 +1,9 @@
-import { marked } from 'marked';
+import { inlineHtml } from '../core/text.js';
 import { Check as CheckIcon, Plus } from './icons.jsx';
 
-/** Texto vindo do markdown, com **negrito**, _itálico_ etc. */
+/** Texto com **negrito**, _itálico_ e links (HTML cru é escapado). */
 export function Inline({ text, className, as: Tag = 'span' }) {
-  return <Tag className={className} dangerouslySetInnerHTML={{ __html: marked.parseInline(text) }} />;
+  return <Tag className={className} dangerouslySetInnerHTML={{ __html: inlineHtml(text) }} />;
 }
 
 /** Botão principal de uma refeição ("Tomei o café da manhã"). */

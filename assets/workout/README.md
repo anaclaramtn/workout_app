@@ -2,6 +2,8 @@
 
 Tudo o que aparece na aba **Treino** vem desta pasta.
 
+> Esta é a **ficha padrão**. O botão "Editar" do app muda a ficha direto no celular. Depois disso, a ficha fica salva no aparelho e não segue mais estes arquivos, até você usar "Voltar ao padrão" no editor.
+
 ## `plano.md`
 
 O treino da semana, que se repete toda semana:

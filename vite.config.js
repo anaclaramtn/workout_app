@@ -40,6 +40,26 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // Catálogo de exercícios do wger: usa o que já foi baixado e atualiza em segundo plano
+            urlPattern: /^https:\/\/wger\.de\/api\/v2\/(exercise-translation|exerciseimage)\//,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'wger-api',
+              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // Imagens dos exercícios adicionados pela busca, disponíveis offline
+            urlPattern: /^https:\/\/wger\.de\/media\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'wger-images',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
     }),

@@ -1,14 +1,9 @@
 import { marked } from 'marked';
+import { slug } from '../core/text.js';
+
+export { slug };
 
 /* ---------- Utilitários ---------- */
-
-export function slug(s) {
-  return String(s)
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
 
 /** "01-cafe-da-manha.md" -> "cafe-da-manha" */
 export function idFromPath(path) {

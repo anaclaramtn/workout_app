@@ -1,4 +1,6 @@
 // Ícones em SVG (traço), sem emojis.
+import { slug } from '../core/text.js';
+
 function Svg({ children, size = 20, className }) {
   return (
     <svg
@@ -88,11 +90,42 @@ export const Apple = (p) => (
   </Svg>
 );
 
-/** Ícone da refeição pelo nome do arquivo (cafe, almoco, jantar, frutas...). */
-export function MealIcon({ id, ...p }) {
-  if (/cafe/.test(id)) return <Coffee {...p} />;
-  if (/jantar|shake/.test(id)) return <Glass {...p} />;
-  if (/fruta/.test(id)) return <Apple {...p} />;
-  if (/almoco/.test(id)) return <Utensils {...p} />;
+/** Ícone da refeição pelo id ou pelo nome (café, almoço, jantar, frutas...). */
+export function MealIcon({ id, titulo = '', ...p }) {
+  const k = id + ' ' + slug(titulo);
+  if (/cafe|lanche/.test(k)) return <Coffee {...p} />;
+  if (/jantar|shake/.test(k)) return <Glass {...p} />;
+  if (/fruta/.test(k)) return <Apple {...p} />;
+  if (/almoco/.test(k)) return <Utensils {...p} />;
   return <Plate {...p} />;
 }
+
+/* Edição das fichas */
+export const Pencil = (p) => <Svg {...p}><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></Svg>;
+export const Trash = (p) => (
+  <Svg {...p}>
+    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+  </Svg>
+);
+export const ArrowUp = (p) => <Svg {...p}><path d="m18 15-6-6-6 6" /></Svg>;
+export const ArrowDown = (p) => <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>;
+export const Search = (p) => (
+  <Svg {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m21 21-4.3-4.3" />
+  </Svg>
+);
+export const Download = (p) => <Svg {...p}><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></Svg>;
+export const Upload = (p) => <Svg {...p}><path d="M12 15V3M7 8l5-5 5 5M5 21h14" /></Svg>;
+export const Undo = (p) => (
+  <Svg {...p}>
+    <path d="M3 7v6h6" />
+    <path d="M21 17a9 9 0 0 0-15-6.7L3 13" />
+  </Svg>
+);
+export const Copy = (p) => (
+  <Svg {...p}>
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+  </Svg>
+);

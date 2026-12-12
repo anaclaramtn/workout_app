@@ -1,6 +1,8 @@
-// Lê os arquivos markdown de assets/recipes/ e assets/workout/ durante o build (e com recarga ao vivo no `npm run dev`).
+// Conteúdo padrão (o "modelo" das fichas), lido dos markdowns de assets/ durante o build.
+// A ficha que a pessoa edita no app fica salva no aparelho e parte daqui.
 import { marked } from 'marked';
-import { parseMeal, parseRecipe, parseBlocks, parsePlan, slug, splitFrontmatter } from './parse.js';
+import { parseMeal, parseRecipe, parseBlocks, parsePlan, splitFrontmatter } from './parse.js';
+import { slug } from '../core/text.js';
 
 const notReadme = ([path]) => !/\/readme\.md$/i.test(path);
 const sorted = (files) => Object.entries(files).filter(notReadme).sort(([a], [b]) => a.localeCompare(b));
@@ -13,22 +15,24 @@ const planFiles = import.meta.glob('/assets/workout/*.md', { query: '?raw', impo
 
 const dieta = splitFrontmatter(Object.values(dietaFile)[0] || '');
 
-export const meta = {
+export const seedMeta = {
   kcal: Number(dieta.meta.meta_kcal) || 1400,
   nota: dieta.body.trim(),
 };
 
-export const meals = sorted(mealFiles).map(([path, raw]) => parseMeal(raw, path));
+export const seedMeals = sorted(mealFiles).map(([path, raw]) => parseMeal(raw, path));
 
 export const recipes = sorted(recipeFiles).map(([path, raw]) => parseRecipe(raw, path));
 
 const blocks = parseBlocks(Object.values(blockFiles)[0] || '');
 
-export const plans = sorted(planFiles)
+const plans = sorted(planFiles)
   .filter(([path]) => !/\/aquecimentos\.md$/i.test(path))
   .map(([path, raw]) => parsePlan(raw, path, blocks))
-  // Planos sem "desde" valem desde sempre; o de início mais recente ganha.
   .sort((a, b) => (a.desde || '').localeCompare(b.desde || ''));
+
+/** Plano padrão: o de início mais recente. */
+export const seedPlan = plans[plans.length - 1] || null;
 
 /* ---------- Fotos dos exercícios (assets/exercises/<pasta>/) ---------- */
 

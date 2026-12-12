@@ -1,0 +1,94 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Header } from './Header.jsx';
+import { useRoute } from './route.js';
+import { Dumbbell, Utensils } from '../ui/icons.jsx';
+import { today } from '../core/dates.js';
+import { loadDay, saveDay } from '../features/day/dayLog.js';
+import { dietStore } from '../features/diet/store.js';
+import { workoutStore } from '../features/workout/store.js';
+import DietPage from '../features/diet/DietPage.jsx';
+import WorkoutPage from '../features/workout/WorkoutPage.jsx';
+
+// Os editores só são baixados quando abertos
+const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
+const WorkoutEditor = lazy(() => import('../features/workout/editor/WorkoutEditor.jsx'));
+
+const TABS = [
+  ['dieta', 'Dieta', Utensils],
+  ['treino', 'Treino', Dumbbell],
+];
+
+export default function App() {
+  const [cur, setCur] = useState(today);
+  const route = useRoute();
+  const [, setRev] = useState(0);
+  const navRef = useRef(null);
+  // O anel da semana depende das fichas: re-renderiza quando elas mudam
+  dietStore.use();
+  workoutStore.use();
+
+  // Ao trocar de tela, volta a aba para o topo (e o editor abre do começo)
+  const prev = useRef(route);
+  useEffect(() => {
+    const was = prev.current;
+    prev.current = route;
+    if (route.editing || was.editing) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const nav = navRef.current;
+    if (nav) {
+      const top = nav.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo(0, top);
+    }
+  }, [route.hash]);
+
+  // Ao reabrir o app num novo dia, volta para o "hoje"
+  const lastToday = useRef(today());
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState !== 'visible') return;
+      const t = today();
+      if (t !== lastToday.current) {
+        setCur((c) => (c === lastToday.current ? t : c));
+        lastToday.current = t;
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  const day = loadDay(cur);
+  const update = (fn) => {
+    const d = loadDay(cur);
+    fn(d);
+    saveDay(cur, d);
+    setRev((r) => r + 1);
+  };
+
+  return (
+    <>
+      <Header cur={cur} setCur={setCur} slim={route.editing} />
+      <nav className="tabs" role="tablist" ref={navRef}>
+        <div className="wrap">
+          <div className="seg">
+            {TABS.map(([id, label, Icon]) => (
+              <a key={id} href={'#' + id} role="tab" aria-selected={route.tab === id}>
+                <Icon size={18} />
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+      <main className="wrap" role="tabpanel">
+        <Suspense fallback={<p className="loading">Carregando…</p>}>
+          {route.tab === 'dieta' &&
+            (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}
+          {route.tab === 'treino' &&
+            (route.editing ? <WorkoutEditor dow={route.param} /> : <WorkoutPage cur={cur} day={day} update={update} />)}
+        </Suspense>
+      </main>
+    </>
+  );
+}

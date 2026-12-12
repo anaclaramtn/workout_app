@@ -1,5 +1,5 @@
-import { recipes } from '../content/index.js';
-import { Leaf } from '../components/icons.jsx';
+import { recipes } from '../../content/seed.js';
+import { Leaf } from '../../ui/icons.jsx';
 
 /** Seção "Molhos para salada", no fim da aba Dieta. */
 export default function Molhos() {

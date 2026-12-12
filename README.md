@@ -2,9 +2,29 @@
 
 App (PWA) para acompanhar dieta e treino pelo celular. React + Vite; os dados ficam no `localStorage` do aparelho.
 
-- **Receitas e dieta:** edite os arquivos em [`assets/recipes/`](assets/recipes/README.md)
-- **Treinos:** edite os arquivos em [`assets/workout/`](assets/workout/README.md)
+- **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
+- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/recipes/`](assets/recipes/README.md) (dieta e molhos) e [`assets/workout/`](assets/workout/README.md) (treino).
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
+
+Depois que uma ficha é editada no app, ela fica salva no aparelho e mudanças nos markdowns não aparecem mais nela. Em "Editar → Voltar ao padrão" ela volta a seguir os arquivos. O backup em arquivo (salvar e restaurar) fica na mesma tela.
+
+## Arquitetura
+
+```
+src/
+  app/          casca do app: abas, rotas (#dieta, #treino, #…/editar), cabeçalho, backup
+  core/         sem React: datas, armazenamento (createStore), texto, backup
+  ui/           componentes visuais compartilhados: ícones, botões, campos, folha (Sheet)
+  content/      lê os markdowns de assets/ e monta a ficha padrão
+  features/
+    day/        o que foi marcado em cada dia e o progresso da semana
+    diet/       model.js (formato e calorias), store.js (ficha salva), telas,
+                editor/ (editor + busca de alimentos), nutrition/ (TACO e Open Food Facts)
+    workout/    model.js, store.js, telas, editor/ (editor + busca),
+                exercises/ (API do wger)
+```
+
+Cada feature tem um `model.js` com funções puras (sem React), um `store.js` com a ficha salva e as telas por cima. Os editores e a tabela TACO só são baixados quando abertos.
 
 ## Rodar no computador
 

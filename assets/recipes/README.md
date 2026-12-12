@@ -2,6 +2,8 @@
 
 Tudo o que aparece na aba **Dieta** (refeições, frutas e a seção de molhos no fim da página) vem desta pasta. Edite os arquivos `.md`, salve e o site se atualiza (no `npm run dev` na hora; no site publicado, depois da próxima publicação).
 
+> Esta é a **ficha padrão**. O botão "Editar" do app muda a ficha direto no celular. Depois disso, a ficha fica salva no aparelho e não segue mais estes arquivos, até você usar "Voltar ao padrão" no editor. Os molhos só mudam por aqui.
+
 Separe informações na mesma linha com `|` (barra vertical).
 
 ## `dieta.md`

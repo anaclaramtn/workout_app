@@ -1,0 +1,32 @@
+// O que foi marcado em cada dia (chave "d:AAAA-MM-DD") e o progresso do anel da semana.
+import { readJSON, writeJSON } from '../../core/storage.js';
+import { dietStore } from '../diet/store.js';
+import { dietProgressItems } from '../diet/model.js';
+import { workoutStore } from '../workout/store.js';
+import { workoutFor } from '../workout/model.js';
+
+const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, ex: {} } });
+
+export function loadDay(date) {
+  const v = readJSON('d:' + date);
+  const day = empty();
+  if (v && v.v === 2) {
+    if (v.dieta && typeof v.dieta === 'object') day.dieta = v.dieta;
+    if (v.treino && typeof v.treino === 'object') {
+      day.treino.feito = !!v.treino.feito;
+      if (v.treino.ex && typeof v.treino.ex === 'object') day.treino.ex = v.treino.ex;
+    }
+  }
+  return day;
+}
+
+export const saveDay = (date, day) => writeJSON('d:' + date, day);
+
+/** % do dia concluído: refeição principal de cada card, contador > 0 e o treino (se houver). */
+export function progress(date) {
+  const day = loadDay(date);
+  const items = dietProgressItems(dietStore.get(), day);
+  if (!workoutFor(workoutStore.get(), date).rest) items.push(day.treino.feito);
+  if (!items.length) return 0;
+  return Math.round((items.filter(Boolean).length / items.length) * 100);
+}

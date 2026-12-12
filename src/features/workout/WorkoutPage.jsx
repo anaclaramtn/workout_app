@@ -1,35 +1,36 @@
 import { useState } from 'react';
-import { workoutFor } from '../lib/logic.js';
-import { photosFor } from '../content/index.js';
-import { ExerciseRow, ExerciseSheet } from '../components/Exercise.jsx';
-import { Check as CheckIcon, Moon } from '../components/icons.jsx';
+import { Check as CheckIcon, Moon, Pencil } from '../../ui/icons.jsx';
+import { workoutStore } from './store.js';
+import { sectionsProgress, workoutFor } from './model.js';
+import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
-// "★ Agachamento livre" no markdown vira o selo "Principal"
-const STAR = /^\s*★\s*/;
+export default function WorkoutPage({ cur, day, update }) {
+  const w = workoutFor(workoutStore.use(), cur);
+  const [aberto, setAberto] = useState(null); // exercício com o "como fazer" aberto
 
-export default function Treino({ cur, day, update }) {
-  const w = workoutFor(cur);
-  const [aberto, setAberto] = useState(null); // exercício com as fotos abertas
+  const editLink = (
+    <div className="page-tools">
+      <a className="edit-link" href="#treino/editar">
+        <Pencil size={15} /> Editar treino
+      </a>
+    </div>
+  );
 
   if (w.rest) {
     return (
-      <section className="card rest">
-        <span className="rest-icon"><Moon size={30} /></span>
-        <h2>Dia de descanso</h2>
-        <p>{w.msg}</p>
-        {w.phase && <span className="pill">{w.phase}</span>}
-      </section>
+      <>
+        <section className="card rest">
+          <span className="rest-icon"><Moon size={30} /></span>
+          <h2>Dia de descanso</h2>
+          {w.msg && <p>{w.msg}</p>}
+          {w.phase && <span className="pill">{w.phase}</span>}
+        </section>
+        {editLink}
+      </>
     );
   }
 
-  // Cada seção vale no máximo o seu "mínimo" (ex.: mobilidade completa com 3 marcados)
-  const secoes = w.secoes
-    .filter((s) => s.exercicios.length > 0)
-    .map((s) => {
-      const meta = s.minimo ? Math.min(s.minimo, s.exercicios.length) : s.exercicios.length;
-      const feitos = s.exercicios.filter((e) => day.treino.ex[e.id]).length;
-      return { ...s, meta, feitos, completa: feitos >= meta };
-    });
+  const secoes = sectionsProgress(w.secoes, day.treino.ex);
   const total = secoes.reduce((t, s) => t + s.meta, 0);
   const marked = secoes.reduce((t, s) => t + Math.min(s.feitos, s.meta), 0);
   const pct = total ? Math.round((marked / total) * 100) : 0;
@@ -63,9 +64,10 @@ export default function Treino({ cur, day, update }) {
           {feito ? 'Treino concluído' : 'Marcar treino como feito'}
         </button>
       </section>
+      {editLink}
 
       {secoes.map((s) => (
-        <section className="card" key={s.idx}>
+        <section className="card" key={s.id}>
           <div className="sec-head">
             <h3 className="sec-title">{s.titulo}</h3>
             <span className={'pill' + (s.completa ? ' ok' : '')}>
@@ -77,21 +79,15 @@ export default function Treino({ cur, day, update }) {
           )}
           <div className="ex-list">
             {s.exercicios.map((e) => {
-              const ex = {
-                id: e.id,
-                nome: e.nome.replace(STAR, ''),
-                tag: STAR.test(e.nome) ? 'Principal' : null,
-                obs: e.obs,
-                series: e.series,
-                fotos: photosFor(e.nome),
-              };
+              const guide = guideFor(e);
               return (
                 <ExerciseRow
                   key={e.id}
-                  {...ex}
+                  ex={e}
+                  guide={guide}
                   checked={!!day.treino.ex[e.id]}
                   onToggle={(v) => setEx(e.id, v)}
-                  onOpen={() => setAberto(ex)}
+                  onOpen={() => setAberto({ ex: e, guide })}
                 />
               );
             })}
@@ -101,9 +97,10 @@ export default function Treino({ cur, day, update }) {
 
       {aberto && (
         <ExerciseSheet
-          ex={aberto}
-          checked={!!day.treino.ex[aberto.id]}
-          onToggle={(v) => setEx(aberto.id, v)}
+          ex={aberto.ex}
+          guide={aberto.guide}
+          checked={!!day.treino.ex[aberto.ex.id]}
+          onToggle={(v) => setEx(aberto.ex.id, v)}
           onClose={() => setAberto(null)}
         />
       )}
