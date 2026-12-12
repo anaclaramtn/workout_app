@@ -8,10 +8,12 @@ import { dietStore } from '../features/diet/store.js';
 import { workoutStore } from '../features/workout/store.js';
 import DietPage from '../features/diet/DietPage.jsx';
 import WorkoutPage from '../features/workout/WorkoutPage.jsx';
+import { applyPrefs, prefsStore } from '../features/settings/prefs.js';
 
 // Os editores só são baixados quando abertos
 const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
 const WorkoutEditor = lazy(() => import('../features/workout/editor/WorkoutEditor.jsx'));
+const SettingsPage = lazy(() => import('../features/settings/SettingsPage.jsx'));
 
 const TABS = [
   ['dieta', 'Dieta', Utensils],
@@ -26,13 +28,16 @@ export default function App() {
   // O anel da semana depende das fichas: re-renderiza quando elas mudam
   dietStore.use();
   workoutStore.use();
+  const prefs = prefsStore.use();
+  useEffect(() => applyPrefs(prefs), [prefs]);
+  const fullPage = route.editing || route.tab === 'config';
 
   // Ao trocar de tela, volta a aba para o topo (e o editor abre do começo)
   const prev = useRef(route);
   useEffect(() => {
     const was = prev.current;
     prev.current = route;
-    if (route.editing || was.editing) {
+    if (route.editing || was.editing || route.tab === 'config' || was.tab === 'config') {
       window.scrollTo(0, 0);
       return;
     }
@@ -68,7 +73,7 @@ export default function App() {
 
   return (
     <>
-      <Header cur={cur} setCur={setCur} slim={route.editing} />
+      <Header cur={cur} setCur={setCur} slim={fullPage && (route.tab === 'config' ? 'Configurações' : 'Editando a ficha')} />
       <nav className="tabs" role="tablist" ref={navRef}>
         <div className="wrap">
           <div className="seg">
@@ -87,6 +92,7 @@ export default function App() {
             (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}
           {route.tab === 'treino' &&
             (route.editing ? <WorkoutEditor dow={route.param} /> : <WorkoutPage cur={cur} day={day} update={update} />)}
+          {route.tab === 'config' && <SettingsPage />}
         </Suspense>
       </main>
     </>

@@ -2,7 +2,7 @@
 import { allKeys, readJSON, writeJSON } from './storage.js';
 import { today } from './dates.js';
 
-const OURS = /^(d:\d{4}-\d{2}-\d{2}|ficha:)/;
+const OURS = /^(d:\d{4}-\d{2}-\d{2}|ficha:|pref:)/;
 
 export function exportBackup() {
   const data = {};

@@ -1,8 +1,8 @@
 import { DOW, DOW_S, MESES, addDays, diffDays, parse, pad, today } from '../core/dates.js';
 import { progress } from '../features/day/dayLog.js';
-import { ChevronLeft, ChevronRight } from '../ui/icons.jsx';
+import { ChevronLeft, ChevronRight, Settings } from '../ui/icons.jsx';
 
-/** Data e semana. Nos editores (slim) mostra só o nome do app: a ficha vale para todos os dias. */
+/** Data e semana. Nos editores e configurações (slim: texto do aviso) mostra só o nome do app: a ficha vale para todos os dias. */
 export function Header({ cur, setCur, slim }) {
   const t = today();
   const dd = diffDays(cur, t);
@@ -17,12 +17,17 @@ export function Header({ cur, setCur, slim }) {
       <div className="wrap">
         <div className="top-row">
           <span className="brand">Meu dia</span>
-          {slim && <span className="slim-note">Editando a ficha</span>}
-          {!slim && dd !== 0 && (
-            <button type="button" className="today-btn" onClick={() => setCur(t)}>
-              Voltar para hoje
-            </button>
-          )}
+          <div className="top-actions">
+            {slim && <span className="slim-note">{slim}</span>}
+            {!slim && dd !== 0 && (
+              <button type="button" className="today-btn" onClick={() => setCur(t)}>
+                Voltar para hoje
+              </button>
+            )}
+            <a className="icon-btn" href="#config" aria-label="Configurações">
+              <Settings size={20} />
+            </a>
+          </div>
         </div>
 
         {!slim && (

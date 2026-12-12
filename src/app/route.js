@@ -1,11 +1,11 @@
-// Rotas por hash: #dieta, #treino, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
+// Rotas por hash: #dieta, #treino, #config, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
 import { useEffect, useState } from 'react';
 
 export function parseRoute(hash = location.hash) {
   const [tab, mode, ...rest] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   return {
     hash,
-    tab: tab === 'treino' ? 'treino' : 'dieta',
+    tab: tab === 'treino' || tab === 'config' ? tab : 'dieta',
     editing: mode === 'editar',
     param: mode === 'editar' && rest.length ? rest.join('/') : undefined,
   };
