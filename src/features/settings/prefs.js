@@ -42,7 +42,12 @@ export function applyPrefs(p = prefsStore.get()) {
   if (p.cor === 'azul') delete root.dataset.color;
   else root.dataset.color = p.cor;
   // Barra do sistema (PWA instalado) com a cor do papel do tema atual
-  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+  // (--bg é uma mistura de cores: lê o valor final pintando um elemento de teste)
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;width:0;height:0;background:var(--bg)';
+  document.body?.appendChild(probe);
+  const bg = document.body ? getComputedStyle(probe).backgroundColor : '';
+  probe.remove();
   if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', p.tema === 'auto' ? 'light dark' : p.tema);
 }

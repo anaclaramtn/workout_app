@@ -2,9 +2,10 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f4f1ea;
-  --surface: #fbf9f4;
-  --surface-2: #ece7dc;
+  --paper: #f4f1ea;
+  --bg: color-mix(in srgb, var(--primary) 7%, var(--paper));
+  --surface: color-mix(in srgb, var(--primary) 2.5%, #fcfaf6);
+  --surface-2: color-mix(in srgb, var(--primary) 10%, #ece7dc);
   --text: #1f1c18;
   --muted: #615b52;
   --faint: #8b857b;
@@ -36,9 +37,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #131312;
-    --surface: #1b1b19;
-    --surface-2: #252421;
+    --paper: #131312;
+    --bg: color-mix(in srgb, var(--primary) 14%, var(--paper));
+    --surface: color-mix(in srgb, var(--primary) 9%, #1b1b19);
+    --surface-2: color-mix(in srgb, var(--primary) 16%, #252421);
     --text: #ece7de;
     --muted: #aaa398;
     --faint: #7f796f;
@@ -61,9 +63,10 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131312;
-  --surface: #1b1b19;
-  --surface-2: #252421;
+  --paper: #131312;
+  --bg: color-mix(in srgb, var(--primary) 14%, var(--paper));
+  --surface: color-mix(in srgb, var(--primary) 9%, #1b1b19);
+  --surface-2: color-mix(in srgb, var(--primary) 16%, #252421);
   --text: #ece7de;
   --muted: #aaa398;
   --faint: #7f796f;
@@ -740,6 +743,68 @@ header.top.slim { padding-bottom: 0; }
 }
 .swatch[aria-pressed="true"] { color: var(--text); font-weight: 700; }
 .swatch[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--text); }
+
+/* ---------- Cor em destaque: a cor escolhida aparece no app todo ---------- */
+.brand, .date-main, .fuel-num b, .w-title, .sec-num, .reps, .kc, .entry-head h2,
+.tally-info b, .portion-k b, .fuel-stats dd, .block-head h2, .ed-bar h2 { color: var(--accent); }
+.date-sub, .hero .w-sub { color: color-mix(in srgb, var(--accent) 60%, var(--muted)); }
+.sq-btn { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); color: var(--accent); }
+.today-btn, .done-link { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+.day { border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.day::before { background: color-mix(in srgb, var(--primary) 38%, transparent); }
+.day.full::before { background: var(--primary); }
+.day.full .num, .day.full .dow { color: var(--on-primary); }
+.day.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.day.sel .num { color: var(--accent); }
+.day.full.sel .num { color: var(--on-primary); }
+
+nav.tabs { border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.seg a[aria-selected="true"] { color: var(--accent); border-bottom: 3px solid var(--primary); }
+
+.ruler i { background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 55%, transparent), var(--primary)); height: 12px; top: 3px; }
+.ruler i::after { background: var(--accent); }
+
+.timeline::before { border-left: 2px dotted color-mix(in srgb, var(--accent) 45%, transparent); left: 18.5px; }
+.tl-node { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); color: var(--accent); background: var(--surface); }
+.tl-item.done .tl-node { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.entry { border-top: 3px solid color-mix(in srgb, var(--primary) 55%, var(--line)); }
+.tl-item.done .entry, .card.done { border-color: color-mix(in srgb, var(--primary) 55%, var(--line)); }
+.tl-item.done .entry { border-top-color: var(--primary); }
+.receipt { border-top-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); }
+.receipt li:not(:has(.lead)) .r-txt::before, .receipt .r-val { color: var(--accent); }
+.receipt .lead { border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--faint)); }
+
+.chip { border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.done-btn { border-color: var(--primary); color: var(--accent); border-width: 1.5px; }
+.done-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.toggle .sq { border-color: color-mix(in srgb, var(--accent) 55%, var(--faint)); }
+.toggle[aria-pressed="true"] .sq { background: var(--primary); border-color: var(--primary); }
+.toggle[aria-pressed="true"] { color: var(--accent); }
+
+.tick { border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); color: color-mix(in srgb, var(--accent) 70%, var(--faint)); }
+.tick.ideal { border-color: var(--accent); }
+.tick.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.tally-info .ok { color: var(--accent); }
+
+.hero { border-top: 4px solid var(--primary); }
+.segs i { background: color-mix(in srgb, var(--primary) 16%, var(--track)); }
+.segs i.on, .hero.done .segs i.on { background: var(--primary); }
+.cta.done { background: color-mix(in srgb, var(--primary) 75%, #000); }
+.block-sec { border-left: 3px solid color-mix(in srgb, var(--primary) 40%, var(--line)); }
+.block-sec.done { border-left-color: var(--primary); }
+.sec-count.ok { color: var(--accent); }
+.chk input { border-color: color-mix(in srgb, var(--accent) 55%, var(--faint)); }
+.chk input:checked { background: var(--primary); border-color: var(--primary); }
+.chk.on .name { text-decoration-color: var(--primary); }
+.edit-link { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.kicker { background: var(--primary); color: var(--on-primary); padding: 2px 8px; border-radius: 3px; display: inline-block; }
+.rest-icon { color: var(--accent); }
+.pill { border-color: color-mix(in srgb, var(--accent) 50%, var(--rule)); color: var(--accent); }
+.m-icon { border-color: color-mix(in srgb, var(--accent) 50%, var(--rule)); color: var(--accent); }
+.search { border-bottom-color: var(--primary); }
+.frame-label { background: var(--primary); color: var(--on-primary); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
