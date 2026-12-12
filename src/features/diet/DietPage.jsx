@@ -27,9 +27,18 @@ export default function DietPage({ day, update }) {
 
   return (
     <>
-      <section className="card summary" aria-label="Resumo de calorias">
+      <section className="fuel" aria-label="Resumo de calorias">
+        <div className="fuel-top">
+          <p className="fuel-num">
+            <b>{fmt(total)}</b>
+            <span>de {fmt(meta)} kcal</span>
+          </p>
+          <p className={'fuel-left' + (over ? ' over' : '')}>
+            {over ? `${fmt(total - meta)} acima` : `faltam ${fmt(meta - total)}`}
+          </p>
+        </div>
         <div
-          className={'donut' + (over ? ' over' : '')}
+          className={'ruler' + (over ? ' over' : '')}
           style={{ '--p': pct }}
           role="progressbar"
           aria-label="Calorias do dia"
@@ -37,29 +46,25 @@ export default function DietPage({ day, update }) {
           aria-valuemax={meta}
           aria-valuenow={total}
         >
-          <div className="donut-in">
-            <span className="donut-num">{fmt(total)}</span>
-            <span className="donut-unit">kcal</span>
-          </div>
+          <i />
         </div>
-        <div className="sum-body">
-          <p className={'sum-main' + (over ? ' over' : '')}>
-            {over ? `${fmt(total - meta)} kcal acima` : `Faltam ${fmt(meta - total)} kcal`}
-          </p>
-          <p className="sum-sub">Meta de {fmt(meta)} kcal</p>
-          <div className="stats">
-            <div className="stat">
-              <b>{feitas}/{refeicoes.length}</b>
-              <span>refeições</span>
+        <div className="ruler-scale" aria-hidden="true">
+          <span>0</span>
+          <span>{fmt(Math.round(meta / 2))}</span>
+          <span>{fmt(meta)}</span>
+        </div>
+        <dl className="fuel-stats">
+          <div>
+            <dt>refeições</dt>
+            <dd>{feitas}/{refeicoes.length}</dd>
+          </div>
+          {contadores.map((m) => (
+            <div key={m.id}>
+              <dt>{m.titulo.replace(/ do dia$/i, '').toLowerCase()}</dt>
+              <dd>{counterTotal(diet, day, m)}</dd>
             </div>
-            {contadores.map((m) => (
-              <div className="stat" key={m.id}>
-                <b>{counterTotal(diet, day, m)}</b>
-                <span>{m.titulo.replace(/ do dia$/i, '').toLowerCase()}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
       <div className="page-tools">
         {diet.nota && <p className="footnote">{diet.nota}</p>}
@@ -68,13 +73,16 @@ export default function DietPage({ day, update }) {
         </a>
       </div>
 
-      {diet.refeicoes.map((m) =>
-        m.tipo === 'contador' ? (
-          <CounterCard key={m.id} diet={diet} meal={m} day={day} setMeal={setMeal} />
-        ) : (
-          <MealCard key={m.id} diet={diet} meal={m} ms={mealState(day, m)} setMeal={setMeal} />
-        ),
-      )}
+      {/* O dia como uma linha do tempo: cada refeição é uma parada */}
+      <ol className="timeline">
+        {diet.refeicoes.map((m) =>
+          m.tipo === 'contador' ? (
+            <CounterCard key={m.id} diet={diet} meal={m} day={day} setMeal={setMeal} />
+          ) : (
+            <MealCard key={m.id} diet={diet} meal={m} ms={mealState(day, m)} setMeal={setMeal} />
+          ),
+        )}
+      </ol>
       {!diet.refeicoes.length && (
         <section className="card empty">
           <p>Nenhuma refeição na ficha.</p>

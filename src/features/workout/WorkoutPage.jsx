@@ -23,7 +23,7 @@ export default function WorkoutPage({ cur, day, update }) {
           <span className="rest-icon"><Moon size={30} /></span>
           <h2>Dia de descanso</h2>
           {w.msg && <p>{w.msg}</p>}
-          {w.phase && <span className="pill">{w.phase}</span>}
+          {w.phase && <span className="kicker">{w.phase}</span>}
         </section>
         {editLink}
       </>
@@ -40,17 +40,18 @@ export default function WorkoutPage({ cur, day, update }) {
   return (
     <>
       <section className={'card hero' + (feito ? ' done' : '')}>
-        <span className="pill">{w.phase}</span>
+        <span className="kicker">{w.phase}</span>
         <h2 className="w-title">{w.titulo}</h2>
         {w.sub && <p className="w-sub">{w.sub}</p>}
 
+        {/* Um segmento por exercício que conta: dá para ver o treino "enchendo" */}
         <div className="progress">
+          <div className="segs" aria-hidden="true" style={{ '--n': Math.max(total, 1) }}>
+            {Array.from({ length: total }, (_, i) => <i key={i} className={i < marked ? 'on' : ''} />)}
+          </div>
           <div className="progress-text">
             <span>{marked} de {total} exercícios</span>
             <span>{pct}%</span>
-          </div>
-          <div className={'bar' + (pct === 100 ? ' full' : '')}>
-            <i style={{ width: pct + '%' }} />
           </div>
         </div>
 
@@ -66,12 +67,13 @@ export default function WorkoutPage({ cur, day, update }) {
       </section>
       {editLink}
 
-      {secoes.map((s) => (
-        <section className="card" key={s.id}>
+      {secoes.map((s, si) => (
+        <section className={'card block-sec' + (s.completa ? ' done' : '')} key={s.id}>
           <div className="sec-head">
+            <span className="sec-num" aria-hidden="true">{String(si + 1).padStart(2, '0')}</span>
             <h3 className="sec-title">{s.titulo}</h3>
-            <span className={'pill' + (s.completa ? ' ok' : '')}>
-              {s.completa ? 'Completa' : `${s.feitos} de ${s.meta}`}
+            <span className={'sec-count' + (s.completa ? ' ok' : '')}>
+              {s.completa ? <><CheckIcon size={14} /> completa</> : `${s.feitos}/${s.meta}`}
             </span>
           </div>
           {s.minimo != null && s.meta < s.exercicios.length && !s.completa && (

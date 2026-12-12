@@ -41,8 +41,8 @@ export function applyPrefs(p = prefsStore.get()) {
   root.dataset.text = p.texto;
   if (p.cor === 'azul') delete root.dataset.color;
   else root.dataset.color = p.cor;
-  // Cor da barra do sistema (PWA instalado)
-  const hex = COLORS.find(([k]) => k === p.cor)?.[2];
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', hex);
+  // Barra do sistema (PWA instalado) com a cor do papel do tema atual
+  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+  if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', p.tema === 'auto' ? 'light dark' : p.tema);
 }

@@ -1,18 +1,18 @@
-// Ícones em SVG (traço), sem emojis.
+// Ícones próprios do app, desenhados para ele (traço fino, pontas retas). Sem emojis.
 import { slug } from '../core/text.js';
 
-function Svg({ children, size = 20, className }) {
+function Svg({ children, size = 20, className, fill }) {
   return (
     <svg
       className={className}
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill || 'none'}
       stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeWidth="1.6"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       aria-hidden="true"
       focusable="false"
     >
@@ -21,117 +21,143 @@ function Svg({ children, size = 20, className }) {
   );
 }
 
-export const ChevronLeft = (p) => <Svg {...p}><path d="m15 18-6-6 6-6" /></Svg>;
-export const ChevronRight = (p) => <Svg {...p}><path d="m9 18 6-6-6-6" /></Svg>;
-export const Check = (p) => <Svg {...p}><path d="M20 6 9 17l-5-5" /></Svg>;
+/* Navegação: setas longas e finas */
+export const ChevronLeft = (p) => <Svg {...p}><path d="M20 12H4M9 7l-5 5 5 5" /></Svg>;
+export const ChevronRight = (p) => <Svg {...p}><path d="M4 12h16M15 7l5 5-5 5" /></Svg>;
+export const ArrowUp = (p) => <Svg {...p}><path d="M7 14l5-5 5 5" /></Svg>;
+export const ArrowDown = (p) => <Svg {...p}><path d="M7 10l5 5 5-5" /></Svg>;
+
+export const Check = (p) => <Svg {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></Svg>;
 export const Plus = (p) => <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>;
 export const Minus = (p) => <Svg {...p}><path d="M5 12h14" /></Svg>;
+export const X = (p) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></Svg>;
 
-export const X = (p) => <Svg {...p}><path d="M18 6 6 18M6 6l12 12" /></Svg>;
-export const ImageIcon = (p) => (
-  <Svg {...p}>
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <circle cx="9" cy="9" r="2" />
-    <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
-  </Svg>
-);
-
-export const Moon =(p) => <Svg {...p}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></Svg>;
-
+/* Abas: tigela com vapor e kettlebell */
 export const Utensils = (p) => (
   <Svg {...p}>
-    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-    <path d="M7 2v20" />
-    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+    <path d="M3 12h18a9 6.5 0 0 1-18 0Z" />
+    <path d="M8 20h8" />
+    <path d="M9 3c-1 1.3 1 2.2 0 3.5M13 3c-1 1.3 1 2.2 0 3.5" />
   </Svg>
 );
-
 export const Dumbbell = (p) => (
   <Svg {...p}>
-    <path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11" />
+    <path d="M8 9V7a4 4 0 0 1 8 0v2" />
+    <path d="M6.5 11.5a6.5 6.5 0 0 0 11 0L19 20H5Z" />
   </Svg>
 );
 
+/* "Como fazer": quadros de um folioscópio */
+export const ImageIcon = (p) => (
+  <Svg {...p}>
+    <path d="M7 4h13v12" />
+    <rect x="4" y="8" width="12" height="12" />
+    <path d="M7 17l3-4 3 4" />
+  </Svg>
+);
+
+/* Descanso: lua minguante sobre o horizonte */
+export const Moon = (p) => (
+  <Svg {...p}>
+    <path d="M14.5 3.5a7 7 0 1 0 6 10 5.5 5.5 0 0 1-6-10Z" />
+    <path d="M2 21h20" />
+  </Svg>
+);
+
+/* Molhos: galheteiro */
 export const Leaf = (p) => (
   <Svg {...p}>
-    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+    <path d="M10 3h4M10.5 3v4L7 11v10h10V11l-3.5-4V3" />
+    <path d="M7 15h10" />
   </Svg>
 );
 
-export const Coffee = (p) => (
+/* Refeições: o sol ao longo do dia */
+export const Coffee = (p) => ( // nascer do sol
   <Svg {...p}>
-    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-    <path d="M6 2v2M10 2v2M14 2v2" />
+    <path d="M2 18h20M6 18a6 6 0 0 1 12 0" />
+    <path d="M12 6v2.5M4.5 10.5l1.8 1.3M19.5 10.5l-1.8 1.3" />
   </Svg>
 );
-
-export const Plate = (p) => (
+export const Sun = (p) => ( // sol a pino
   <Svg {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
   </Svg>
 );
-
-export const Glass = (p) => (
+export const Glass = (p) => ( // noite: lua com estrela
   <Svg {...p}>
-    <path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" />
-    <path d="M5 8h14" />
-    <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" />
-    <path d="m12 8 1-6h2" />
+    <path d="M13 4a8 8 0 1 0 7 11.5A6.5 6.5 0 0 1 13 4Z" />
+    <path d="M19 3v4M17 5h4" />
   </Svg>
 );
-
-export const Apple = (p) => (
+export const Apple = (p) => ( // gomo de cítrico
   <Svg {...p}>
-    <path d="M12 6.5V3.5a1.5 1.5 0 0 1 1.5-1.5" />
-    <path d="M18.2 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.5A6 6 0 0 0 2 11a15 15 0 0 0 3.8 10 3 3 0 0 0 3.6.6 5.5 5.5 0 0 1 5.2 0 3 3 0 0 0 3.6-.6Z" />
+    <circle cx="12" cy="12" r="8.5" />
+    <circle cx="12" cy="12" r="6" />
+    <path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6" />
   </Svg>
 );
+export const Plate = Utensils;
 
 /** Ícone da refeição pelo id ou pelo nome (café, almoço, jantar, frutas...). */
 export function MealIcon({ id, titulo = '', ...p }) {
   const k = id + ' ' + slug(titulo);
-  if (/cafe|lanche/.test(k)) return <Coffee {...p} />;
-  if (/jantar|shake/.test(k)) return <Glass {...p} />;
+  if (/cafe|lanche|manha/.test(k)) return <Coffee {...p} />;
+  if (/jantar|shake|ceia|noite/.test(k)) return <Glass {...p} />;
   if (/fruta/.test(k)) return <Apple {...p} />;
-  if (/almoco/.test(k)) return <Utensils {...p} />;
-  return <Plate {...p} />;
+  if (/almoco/.test(k)) return <Sun {...p} />;
+  return <Utensils {...p} />;
 }
 
-/* Edição das fichas */
-export const Pencil = (p) => <Svg {...p}><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></Svg>;
+/* Edição */
+export const Pencil = (p) => ( // pena de caneta tinteiro
+  <Svg {...p}>
+    <path d="M12 21l-5-8 5-10 5 10Z" />
+    <path d="M12 21v-7" />
+    <circle cx="12" cy="12" r="1.4" />
+  </Svg>
+);
 export const Trash = (p) => (
   <Svg {...p}>
-    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+    <path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14" />
   </Svg>
 );
-export const ArrowUp = (p) => <Svg {...p}><path d="m18 15-6-6-6 6" /></Svg>;
-export const ArrowDown = (p) => <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>;
 export const Search = (p) => (
   <Svg {...p}>
-    <circle cx="11" cy="11" r="7" />
-    <path d="m21 21-4.3-4.3" />
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M15.5 15.5L21 21" />
   </Svg>
 );
-export const Download = (p) => <Svg {...p}><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></Svg>;
-export const Upload = (p) => <Svg {...p}><path d="M12 15V3M7 8l5-5 5 5M5 21h14" /></Svg>;
+export const Download = (p) => ( // para dentro da gaveta
+  <Svg {...p}>
+    <path d="M12 3v11M7.5 9.5L12 14l4.5-4.5" />
+    <path d="M3 15v5h18v-5" />
+  </Svg>
+);
+export const Upload = (p) => (
+  <Svg {...p}>
+    <path d="M12 14V3M7.5 7.5L12 3l4.5 4.5" />
+    <path d="M3 15v5h18v-5" />
+  </Svg>
+);
 export const Undo = (p) => (
   <Svg {...p}>
-    <path d="M3 7v6h6" />
-    <path d="M21 17a9 9 0 0 0-15-6.7L3 13" />
+    <path d="M9 5L4 10l5 5" />
+    <path d="M4 10h10a6 6 0 0 1 0 12h-3" />
   </Svg>
 );
-export const Copy = (p) => (
+export const Copy = (p) => ( // folhas empilhadas
   <Svg {...p}>
-    <rect x="9" y="9" width="12" height="12" rx="2" />
-    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+    <path d="M8 3h12v14" />
+    <rect x="4" y="7" width="12" height="14" />
   </Svg>
 );
+/* Configurações: botão giratório com marcações */
 export const Settings = (p) => (
   <Svg {...p}>
-    <circle cx="12" cy="12" r="3" />
-    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+    <circle cx="12" cy="12" r="6" />
+    <path d="M12 12l2.8-2.8" />
+    <path d="M12 2v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4" />
   </Svg>
 );

@@ -38,7 +38,7 @@ export function ExerciseRow({ ex, guide, checked, onToggle, onOpen }) {
       {ex.obs && <Inline className="obs" text={ex.obs} />}
       {guide && (
         <span className="see">
-          <ImageIcon size={14} /> Ver como fazer
+          <ImageIcon size={14} /> como fazer
         </span>
       )}
     </>

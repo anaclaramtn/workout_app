@@ -1,58 +1,70 @@
 import { Inline } from '../../ui/controls.jsx';
-import { MealIcon, Minus, Plus } from '../../ui/icons.jsx';
+import { MealIcon } from '../../ui/icons.jsx';
 import { counterTotal, linkedCount, mealState } from './model.js';
 
-/** Card de contador (ex.: frutas do dia). */
+/**
+ * Contador (ex.: frutas do dia) como uma fileira de quadradinhos: tocar no 3º marca 3.
+ * Tocar no último marcado desmarca ele. Os quadrados da faixa ideal têm borda tracejada.
+ */
 export function CounterCard({ diet, meal, day, setMeal }) {
-  const qtd = mealState(day, meal).qtd;
   const linked = linkedCount(diet, day, meal.id);
   const n = counterTotal(diet, day, meal);
   const max = Math.max(1, meal.max || 8);
   const lo = meal.idealMin;
   const hi = meal.idealMax ?? lo;
   const ideal = lo == null ? '' : lo === hi ? `${lo}` : `${lo} a ${hi}`;
+  const ok = lo != null && n >= lo && n <= hi;
 
-  let pill = null;
+  let status = null;
   if (lo != null) {
-    if (n < lo) pill = <span className="pill">Faltam {lo - n}</span>;
-    else if (n <= hi) pill = <span className="pill ok">Na medida</span>;
-    else pill = <span className="pill warn">Acima do ideal</span>;
+    if (n < lo) status = `faltam ${lo - n}`;
+    else if (n <= hi) status = 'na medida';
+    else status = 'acima do ideal';
   }
-  // +/- mexem só no que foi somado no card; as caixas das refeições entram à parte
-  const add = (delta) => setMeal(meal, (s) => { s.qtd = Math.max(0, (s.qtd || 0) + delta); });
+
+  // O total = caixas marcadas nas refeições + o que foi somado aqui; só a parte daqui muda
+  const setTotal = (alvo) => setMeal(meal, (s) => { s.qtd = Math.max(0, alvo - linked); });
+  const tap = (i) => setTotal(i + 1 === n ? i : i + 1);
 
   return (
-    <section className={'card meal' + (lo != null && n >= lo && n <= hi ? ' done' : '')}>
-      <div className="m-head">
-        <span className="m-icon"><MealIcon id={meal.id} titulo={meal.titulo} size={22} /></span>
-        <div className="m-title">
+    <li className={'tl-item' + (ok ? ' done' : '')}>
+      <span className="tl-node" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={18} /></span>
+      <section className="entry">
+        <div className="entry-head">
           <h2>{meal.titulo}</h2>
-          {meal.kcalCada > 0 && <span className="m-sub">~{meal.kcalCada} kcal cada</span>}
+          {meal.kcalCada > 0 && <span className="kc">{meal.kcalCada}<small> kcal cada</small></span>}
         </div>
-        {pill}
-      </div>
 
-      <div className="stepper">
-        <button type="button" aria-label="Uma a menos" disabled={qtd <= 0} onClick={() => add(-1)}>
-          <Minus size={20} />
-        </button>
-        <output aria-live="polite">{n}</output>
-        <button type="button" aria-label="Uma a mais" disabled={n >= max} onClick={() => add(1)}>
-          <Plus size={20} />
-        </button>
-        <div className="stepper-info">
-          {ideal && <span>Ideal: {ideal} por dia</span>}
-          {linked > 0 && <span>{linked === 1 ? '1 marcada nas refeições' : `${linked} marcadas nas refeições`}</span>}
+        <div className="tally" role="group" aria-label={`${meal.titulo}: ${n} de ${max}`}>
+          {Array.from({ length: max }, (_, i) => {
+            const on = i < n;
+            const fromMeal = i < linked;
+            return (
+              <button
+                key={i}
+                type="button"
+                className={'tick' + (on ? ' on' : '') + (lo != null && i >= lo - 1 && i < hi ? ' ideal' : '')}
+                aria-label={`${i + 1}`}
+                aria-pressed={on}
+                disabled={fromMeal}
+                title={fromMeal ? 'Marcada numa refeição' : undefined}
+                onClick={() => tap(i)}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      <div className="dots" aria-hidden="true">
-        {Array.from({ length: max }, (_, i) => (
-          <i key={i} className={(i < n ? 'on' : '') + (lo != null && i >= lo - 1 && i < hi ? ' ideal' : '')} />
-        ))}
-      </div>
+        <p className="tally-info">
+          <b>{n}</b>
+          {status && <span className={ok ? 'ok' : n > (hi ?? Infinity) ? 'warn' : ''}>{status}</span>}
+          {ideal && <span>ideal {ideal} por dia</span>}
+          {linked > 0 && <span>{linked === 1 ? '1 vem das refeições' : `${linked} vêm das refeições`}</span>}
+        </p>
 
-      {meal.notas.filter((t) => t.trim()).map((t, i) => <Inline as="p" key={i} className="note-text" text={t} />)}
-    </section>
+        {meal.notas.filter((t) => t.trim()).map((t, i) => <Inline as="p" key={i} className="note-text" text={t} />)}
+      </section>
+    </li>
   );
 }
