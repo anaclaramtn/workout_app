@@ -5,7 +5,7 @@ import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } f
 import { MealIcon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
 import { DataCard } from '../../../app/DataCard.jsx';
 import { dietStore, updateMeal } from '../store.js';
-import { baseKcal, itemsKcal, optionKcal } from '../model.js';
+import { baseKcal, optionKcal, usesFixed } from '../model.js';
 import { kcalFor } from '../nutrition/index.js';
 import { FoodSearch } from './FoodSearch.jsx';
 
@@ -93,7 +93,7 @@ function Overview({ diet }) {
         </div>
       </EdSection>
 
-      <DataCard store={dietStore} nome="a ficha de dieta" origem="assets/recipes" />
+      <DataCard store={dietStore} nome="a ficha de dieta" />
     </>
   );
 }
@@ -138,15 +138,7 @@ function MealEditor({ meal, diet }) {
         hint={meal.opcoes.length ? 'Vale para todas as opções abaixo.' : 'Alimentos da refeição.'}
       >
         <ItemsEditor items={meal.base} onChange={(list) => set((m) => { m.base = list; })} />
-        <NumberField
-          label="Calorias"
-          className="kcal-field"
-          value={meal.kcal}
-          onChange={(v) => set((m) => { m.kcal = v; })}
-          placeholder={`Soma dos itens: ${itemsKcal(meal.base)}`}
-          suffix="kcal"
-        />
-        <p className="sec-hint">Deixe em branco para somar as calorias dos itens.</p>
+        <KcalTotal kcal={baseKcal(meal)} legacy={usesFixed(meal.kcal, meal.base)} onClear={() => set((m) => { m.kcal = null; })} />
       </EdSection>
 
       <EdSection title="Opções para escolher" hint="Ex.: tipos de proteína ou de café da manhã. Com uma opção só, ela vira o cardápio fixo.">
@@ -172,14 +164,7 @@ function MealEditor({ meal, diet }) {
                 />
               </div>
               <ItemsEditor items={o.itens} onChange={(list) => setOpt((x) => { x.itens = list; })} />
-              <NumberField
-                label="Calorias da opção"
-                className="kcal-field"
-                value={o.kcal}
-                onChange={(v) => setOpt((x) => { x.kcal = v; })}
-                placeholder={`Soma dos itens: ${itemsKcal(o.itens)}`}
-                suffix="kcal"
-              />
+              <KcalTotal kcal={optionKcal(o)} legacy={usesFixed(o.kcal, o.itens)} onClear={() => setOpt((x) => { x.kcal = null; })} />
               <p className="field-label sub">Extras para marcar nesta opção</p>
               <ChecksEditor checks={o.extras} counters={counters} onChange={(list) => setOpt((x) => { x.extras = list; })} />
             </div>
@@ -210,6 +195,23 @@ function MealEditor({ meal, diet }) {
         />
       </EdSection>
     </>
+  );
+}
+
+/** Total de calorias de uma lista: sempre a soma dos alimentos (ou o valor antigo fixo, até haver alimentos com kcal). */
+function KcalTotal({ kcal, legacy, onClear }) {
+  return (
+    <p className="kcal-total">
+      Total: <b>{fmt(kcal)} kcal</b>
+      {legacy ? (
+        <>
+          {' '}(valor fixo antigo; some ao adicionar alimentos com calorias){' '}
+          <button type="button" className="link-btn" onClick={onClear}>Zerar</button>
+        </>
+      ) : (
+        ' (soma dos alimentos)'
+      )}
+    </p>
   );
 }
 

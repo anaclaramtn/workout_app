@@ -19,7 +19,7 @@ export function DataCard({ store, nome, origem }) {
       <p className="ed-status">
         {custom
           ? `Você editou ${nome}. As alterações ficam salvas neste aparelho.`
-          : `Usando ${nome} padrão, de ${origem}. Ao editar, ela passa a ficar salva neste aparelho.`}
+          : `Usando ${nome} padrão${origem ? `, de ${origem}` : ''}. Ao editar, ela passa a ficar salva neste aparelho.`}
       </p>
       <div className="ed-actions">
         <BackupButtons />

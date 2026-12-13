@@ -3,7 +3,7 @@
 App (PWA) para acompanhar dieta e treino pelo celular. React + Vite; os dados ficam no `localStorage` do aparelho.
 
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
-- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/recipes/`](assets/recipes/README.md) (dieta e molhos) e [`assets/workout/`](assets/workout/README.md) (treino).
+- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/recipes/`](assets/recipes/README.md) (meta inicial e molhos; as refeições começam vazias) e [`assets/workout/`](assets/workout/README.md) (treino).
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
 Depois que uma ficha é editada no app, ela fica salva no aparelho e mudanças nos markdowns não aparecem mais nela. Em "Editar → Voltar ao padrão" ela volta a seguir os arquivos. O backup em arquivo (salvar e restaurar) fica na mesma tela.

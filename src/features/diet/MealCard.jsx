@@ -1,5 +1,5 @@
 import { Chip, DoneButton, Inline, Toggle } from '../../ui/controls.jsx';
-import { MealIcon } from '../../ui/icons.jsx';
+import { MealIcon, Plus } from '../../ui/icons.jsx';
 import { currentOption, mealKcal } from './model.js';
 
 /** Uma parada da linha do tempo do dia. Os itens aparecem como um cupom, com as kcal na margem. */
@@ -53,6 +53,12 @@ export function MealCard({ diet, meal, ms, setMeal }) {
               </li>
             ))}
           </ul>
+        )}
+
+        {!itens.length && !meal.opcoes.length && (
+          <a className="edit-link add-food" href={'#dieta/editar/' + meal.id}>
+            <Plus size={15} /> Adicionar alimentos
+          </a>
         )}
 
         {meal.notas.filter((n) => n.trim()).map((n, i) => <Inline as="p" key={i} className="note-text" text={n} />)}

@@ -839,3 +839,9 @@ nav.tabs { border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--line
 .add-btn:disabled { opacity: .55; }
 .chips.days { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
 .chips.days .chip { min-width: 0; padding: 0; justify-content: center; }
+.kcal-total { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.kcal-total b { color: var(--accent); }
+.add-food { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.ed-food-nums .num-in input { padding-left: 10px; padding-right: 36px; }
+.ed-food-nums .num-in span { right: 8px; }
+.entry .add-food + .done-btn, .entry .add-food + .note-text { margin-top: 0; }

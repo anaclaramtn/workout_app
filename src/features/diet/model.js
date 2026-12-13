@@ -3,10 +3,10 @@
 // {
 //   v: 1, metaKcal: 1400, nota: 'Valores aproximados',
 //   refeicoes: [
-//     { id, tipo: 'refeicao', titulo, kcal (fixas ou null), notas: [],
+//     { id, tipo: 'refeicao', titulo, kcal (valor antigo fixo ou null), notas: [],
 //       base: [Item],                       // vai em todas as opções
 //       rotulo: 'Proteína',                 // nome da escolha
-//       opcoes: [{ id, nome, kcal, itens: [Item], extras: [Caixa] }],
+//       opcoes: [{ id, nome, kcal (antigo), itens: [Item], extras: [Caixa] }],
 //       marcar: [Caixa] },                  // a 1ª é "fiz a refeição"
 //     { id, tipo: 'contador', titulo, kcalCada, max, idealMin, idealMax, notas: [] },
 //   ],
@@ -15,35 +15,6 @@
 // Caixa = { id, label, kcal, obs, conta }   (conta: id de um contador que ela soma)
 
 export const DIET_VERSION = 1;
-
-const item = (texto, i, prefix) => ({ id: `${prefix}${i}`, texto, kcal: null });
-
-/** Converte o conteúdo dos markdowns na ficha inicial. */
-export function dietFromSeed(meta, meals) {
-  return {
-    v: DIET_VERSION,
-    metaKcal: meta.kcal,
-    nota: meta.nota,
-    refeicoes: meals.map((m) =>
-      m.tipo === 'contador'
-        ? {
-            id: m.id, tipo: 'contador', titulo: m.titulo, notas: m.notas,
-            kcalCada: m.kcalCada, max: m.max, idealMin: m.idealMin, idealMax: m.idealMax,
-          }
-        : {
-            id: m.id, tipo: 'refeicao', titulo: m.titulo, kcal: m.kcal, notas: m.notas,
-            base: m.ingredientes.map((t, i) => item(t, i, `${m.id}:b`)),
-            rotulo: m.escolha?.rotulo || '',
-            opcoes: (m.escolha?.opcoes || []).map((o) => ({
-              id: o.id, nome: o.nome, kcal: o.kcal,
-              itens: o.itens.map((t, i) => item(t, i, `${m.id}:${o.id}:`)),
-              extras: o.extras,
-            })),
-            marcar: m.marcar,
-          },
-    ),
-  };
-}
 
 /** Garante os campos esperados numa ficha salva (versões antigas, backup editado à mão). */
 export function normalizeDiet(d) {
@@ -71,9 +42,34 @@ const sum = (list) => list.reduce((t, x) => t + (Number(x.kcal) || 0), 0);
 /** Kcal de uma lista de itens (só os que têm valor). */
 export const itemsKcal = (itens) => Math.round(sum(itens));
 
-/** Kcal fixas, ou a soma dos alimentos quando ficam em branco. */
-export const baseKcal = (meal) => (meal.kcal != null ? meal.kcal : itemsKcal(meal.base));
-export const optionKcal = (o) => (o.kcal != null ? o.kcal : itemsKcal(o.itens));
+/**
+ * Kcal = soma dos alimentos. O valor fixo antigo (kcal da refeição/opção) só vale
+ * enquanto nenhum alimento tem calorias: ao adicionar um, a soma passa a mandar.
+ */
+const withKcal = (itens) => itens.some((x) => x.kcal != null && x.kcal !== '');
+/** O valor fixo antigo ainda está valendo? */
+export const usesFixed = (kcal, itens) => kcal != null && !withKcal(itens);
+export const baseKcal = (meal) => (usesFixed(meal.kcal, meal.base) ? meal.kcal : itemsKcal(meal.base));
+export const optionKcal = (o) => (usesFixed(o.kcal, o.itens) ? o.kcal : itemsKcal(o.itens));
+
+/** Ficha inicial: refeições vazias, para a pessoa montar com os próprios alimentos. */
+export function emptyDiet(metaKcal = 1400, nota = 'Valores aproximados') {
+  const meal = (id, titulo, botao) => ({
+    id, tipo: 'refeicao', titulo, kcal: null, notas: [], base: [], rotulo: '', opcoes: [],
+    marcar: [{ id: `${id}:feito`, label: botao, kcal: null, obs: '', conta: null }],
+  });
+  return {
+    v: DIET_VERSION,
+    metaKcal,
+    nota,
+    refeicoes: [
+      meal('cafe-da-manha', 'Café da manhã', 'Tomei o café da manhã'),
+      meal('almoco', 'Almoço', 'Almocei'),
+      meal('lanche', 'Lanche da tarde', 'Lanchei'),
+      meal('jantar', 'Jantar', 'Jantei'),
+    ],
+  };
+}
 
 export function mealState(day, meal) {
   const s = day.dieta[meal.id] || {};
