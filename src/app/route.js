@@ -1,4 +1,4 @@
-// Rotas por hash: #dieta, #treino, #config, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
+// Rotas por hash: #dieta, #treino, #config, #config/calendario, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
 import { useEffect, useState } from 'react';
 
 export function parseRoute(hash = location.hash) {
@@ -8,6 +8,7 @@ export function parseRoute(hash = location.hash) {
     tab: tab === 'treino' || tab === 'config' ? tab : 'dieta',
     editing: mode === 'editar',
     param: mode === 'editar' && rest.length ? rest.join('/') : undefined,
+    view: tab === 'config' ? mode : undefined, // tela dentro das configurações (ex.: calendario)
   };
 }
 

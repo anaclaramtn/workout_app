@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { DOW, MESES, pad, parse, today, ymd } from '../../core/dates.js';
+import { EdSection, EditorBar } from '../../ui/form.jsx';
+import { ChevronLeft, ChevronRight } from '../../ui/icons.jsx';
+import { progress } from '../day/dayLog.js';
+
+const HEAD = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']; // segunda primeiro
+
+/** Dias do mês em semanas de segunda a domingo (null = espaço antes do dia 1 ou depois do último). */
+function monthGrid(y, m) {
+  const first = new Date(y, m, 1);
+  const n = new Date(y, m + 1, 0).getDate();
+  const cells = Array((first.getDay() + 6) % 7).fill(null);
+  for (let d = 1; d <= n; d++) cells.push(ymd(new Date(y, m, d)));
+  while (cells.length % 7) cells.push(null);
+  return cells;
+}
+
+/** #config/calendario: o mês inteiro, cada dia pintado conforme o quanto foi cumprido. */
+export default function CalendarPage({ setCur }) {
+  const t = today();
+  const [mes, setMes] = useState(() => {
+    const d = parse(t);
+    return { y: d.getFullYear(), m: d.getMonth() };
+  });
+  const move = (k) =>
+    setMes(({ y, m }) => {
+      const d = new Date(y, m + k, 1);
+      return { y: d.getFullYear(), m: d.getMonth() };
+    });
+
+  const cells = monthGrid(mes.y, mes.m);
+  const passados = cells.filter((d) => d && d <= t).map((d) => ({ d, p: progress(d) }));
+  const completos = passados.filter((x) => x.p === 100).length;
+  const parciais = passados.filter((x) => x.p > 0 && x.p < 100).length;
+  const media = passados.length ? Math.round(passados.reduce((s, x) => s + x.p, 0) / passados.length) : 0;
+  const pOf = Object.fromEntries(passados.map((x) => [x.d, x.p]));
+  const isThisMonth = parse(t).getFullYear() === mes.y && parse(t).getMonth() === mes.m;
+
+  const open = (d) => {
+    setCur(d);
+    location.hash = 'dieta';
+  };
+
+  return (
+    <>
+      <EditorBar back="#config" title="Calendário" sub="Como foi cada dia" />
+
+      <EdSection>
+        <div className="cal-nav">
+          <button type="button" className="sq-btn" aria-label="Mês anterior" onClick={() => move(-1)}>
+            <ChevronLeft size={20} />
+          </button>
+          <h3 className="cal-title">
+            {MESES[mes.m]} <span>{mes.y}</span>
+          </h3>
+          <button type="button" className="sq-btn" aria-label="Próximo mês" onClick={() => move(1)} disabled={isThisMonth}>
+            <ChevronRight size={20} />
+          </button>
+        </div>
+
+        <div className="cal-grid" role="grid" aria-label={`${MESES[mes.m]} de ${mes.y}`}>
+          {HEAD.map((h, i) => (
+            <span key={i} className="cal-head" aria-hidden="true">{h}</span>
+          ))}
+          {cells.map((d, i) => {
+            if (!d) return <span key={i} className="cal-blank" />;
+            const dt = parse(d);
+            const futuro = d > t;
+            const p = pOf[d] ?? 0;
+            const cls = 'day cal-day' + (d === t ? ' today' : '') + (p === 100 ? ' full' : '') + (futuro ? ' future' : '');
+            return (
+              <button
+                key={d}
+                type="button"
+                className={cls}
+                style={{ '--p': p }}
+                disabled={futuro}
+                aria-label={`${DOW[dt.getDay()]} ${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}${futuro ? '' : `, ${p}% concluído`}`}
+                onClick={() => open(d)}
+              >
+                <span className="num">{dt.getDate()}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="cal-legend" aria-hidden="true">
+          <span><i className="lg full" /> Completo</span>
+          <span><i className="lg half" /> Em parte</span>
+          <span><i className="lg none" /> Nada marcado</span>
+        </div>
+        <p className="sec-hint">Toque num dia para abrir o que foi marcado nele.</p>
+      </EdSection>
+
+      <EdSection title="Resumo do mês">
+        <dl className="cal-stats">
+          <div>
+            <dd>{completos}</dd>
+            <dt>{completos === 1 ? 'dia completo' : 'dias completos'}</dt>
+          </div>
+          <div>
+            <dd>{parciais}</dd>
+            <dt>{parciais === 1 ? 'dia em parte' : 'dias em parte'}</dt>
+          </div>
+          <div>
+            <dd>{media}%</dd>
+            <dt>média dos dias</dt>
+          </div>
+        </dl>
+        <p className="sec-hint">
+          O preenchimento de cada dia conta as refeições marcadas como feitas, os contadores e o treino (quando há treino
+          no dia), pela ficha atual.
+        </p>
+      </EdSection>
+    </>
+  );
+}

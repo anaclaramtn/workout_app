@@ -3,14 +3,14 @@ import { Chip } from '../../ui/controls.jsx';
 import { backupInfo, persistenceStatus, requestPersistence } from '../backup/backup.js';
 import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
-import { Check, Undo } from '../../ui/icons.jsx';
+import { Calendar as CalendarIcon, Check, Undo } from '../../ui/icons.jsx';
 import { BackupButtons } from '../backup/BackupButtons.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
 import { CaloriesSection } from '../calories/CaloriesSection.jsx';
 
-/** #config: aparência, calorias do dia, dados e créditos. */
+/** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
   const prefs = prefsStore.use();
   dietStore.use();
@@ -61,6 +61,15 @@ export default function SettingsPage() {
           {TEXT_SIZES.map(([k, label]) => (
             <Chip key={k} pressed={prefs.texto === k} onClick={() => set('texto', k)}>{label}</Chip>
           ))}
+        </div>
+      </EdSection>
+
+      <EdSection title="Calendário">
+        <p className="ed-status">Todos os dias do mês, pintados conforme o quanto de cada um foi cumprido.</p>
+        <div className="ed-actions">
+          <a className="add-btn" href="#config/calendario">
+            <CalendarIcon size={18} /> Ver calendário
+          </a>
         </div>
       </EdSection>
 

@@ -15,6 +15,7 @@ import { applyPrefs, prefsStore } from '../features/settings/prefs.js';
 const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
 const WorkoutEditor = lazy(() => import('../features/workout/editor/WorkoutEditor.jsx'));
 const SettingsPage = lazy(() => import('../features/settings/SettingsPage.jsx'));
+const CalendarPage = lazy(() => import('../features/calendar/CalendarPage.jsx'));
 
 const TABS = [
   ['dieta', 'Dieta', Utensils],
@@ -74,7 +75,7 @@ export default function App() {
 
   return (
     <>
-      <Header cur={cur} setCur={setCur} slim={fullPage && (route.tab === 'config' ? 'Configurações' : 'Editando a ficha')} />
+      <Header cur={cur} setCur={setCur} slim={fullPage && (route.tab === 'config' ? (route.view === 'calendario' ? 'Calendário' : 'Configurações') : 'Editando a ficha')} />
       <nav className="tabs" role="tablist" ref={navRef}>
         <div className="wrap">
           <div className="seg">
@@ -94,7 +95,7 @@ export default function App() {
             (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}
           {route.tab === 'treino' &&
             (route.editing ? <WorkoutEditor dow={route.param} /> : <WorkoutPage cur={cur} day={day} update={update} />)}
-          {route.tab === 'config' && <SettingsPage />}
+          {route.tab === 'config' && (route.view === 'calendario' ? <CalendarPage setCur={setCur} /> : <SettingsPage />)}
         </Suspense>
       </main>
     </>

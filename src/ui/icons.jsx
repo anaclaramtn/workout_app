@@ -111,6 +111,12 @@ export function MealIcon({ id, titulo = '', ...p }) {
 }
 
 /* Edição */
+export const Calendar = (p) => ( // folha de calendário
+  <Svg {...p}>
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 10h16M9 3v4M15 3v4" />
+  </Svg>
+);
 export const Pencil = (p) => ( // pena de caneta tinteiro
   <Svg {...p}>
     <path d="M12 21l-5-8 5-10 5 10Z" />

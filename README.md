@@ -11,6 +11,7 @@
 
 App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. React + Vite; os dados ficam só no `localStorage` do aparelho, sem conta e sem servidor.
 
+- **Calendário:** nas Configurações, o mês inteiro com cada dia pintado conforme o quanto foi cumprido (completo, em parte ou nada), com um resumo do mês.
 - **Calorias do dia:** nas Configurações, uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
 - **Começa vazio:** a dieta começa com as refeições sem alimentos e o treino com a semana sem exercícios. Tudo é montado pelo app. Em [`assets/diet/`](assets/diet/README.md) ficam só a meta inicial e os molhos.
@@ -35,6 +36,7 @@ src/
                 editor/ (editor + busca de alimentos), nutrition/ (TACO e Open Food Facts)
     workout/    model.js, store.js, telas, editor/ (editor + busca),
                 exercises/ (API do wger)
+    calendar/   calendário do mês com o progresso de cada dia
     calories/   estimativa das calorias diárias (cálculo + seção das Configurações)
     backup/     salvar e restaurar em arquivo, lembrete de backup, proteção contra limpeza
     settings/   tela de Configurações e preferências de aparência

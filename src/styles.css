@@ -845,3 +845,26 @@ nav.tabs { border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--line
 .ed-food-nums .num-in input { padding-left: 10px; padding-right: 36px; }
 .ed-food-nums .num-in span { right: 8px; }
 .entry .add-food + .done-btn, .entry .add-food + .note-text { margin-top: 0; }
+
+/* Calendário (#config/calendario) */
+a.add-btn { text-decoration: none; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cal-nav .sq-btn:disabled { opacity: .3; }
+.cal-title { font-family: var(--display); font-size: 1.4rem; font-weight: 600; color: var(--accent); text-transform: capitalize; }
+.cal-title span { color: var(--muted); font-weight: 400; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 14px; }
+.cal-head { text-align: center; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--faint); padding-bottom: 2px; }
+.cal-day { min-height: 46px; padding: 0; justify-content: center; }
+.cal-day .num { font-size: 1.05rem; }
+.cal-day.future { opacity: .35; }
+.cal-day.today .num { color: var(--accent); }
+.cal-day.full .num { color: var(--on-primary); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: .8rem; color: var(--muted); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg { width: 14px; height: 14px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: var(--surface); }
+.lg.full { background: var(--primary); border-color: var(--primary); }
+.lg.half { background: linear-gradient(to top, color-mix(in srgb, var(--primary) 38%, var(--surface)) 50%, var(--surface) 50%); }
+.cal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 0; }
+.cal-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.cal-stats dd { margin: 0; font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--accent); }
+.cal-stats dt { font-size: .78rem; color: var(--muted); }
