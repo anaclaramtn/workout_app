@@ -1,5 +1,12 @@
 # Meu dia
 
+[![Feito com o auxílio do Claude](https://img.shields.io/badge/feito%20com%20o%20aux%C3%ADlio%20do-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-5A0FC8?logo=pwa&logoColor=white)](https://workoutapp-henna.vercel.app)
+[![Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://workoutapp-henna.vercel.app)
+[![Último commit](https://img.shields.io/github/last-commit/anaclaramtn/workout_app?label=%C3%BAltimo%20commit)](https://github.com/anaclaramtn/workout_app/commits/main)
+
 > **Um projeto pessoal, desenvolvido com o auxílio do [Claude](https://claude.ai).** O app tem um único objetivo: me ajudar a acompanhar melhor a minha dieta no dia a dia. As decisões são minhas, do que o app faz a como cada tela funciona, e eu testo cada mudança. O Claude entra como apoio na revisão do código. Não é, de forma alguma, um produto comercial ou um serviço de saúde: é uma ferramenta feita sob medida para mim.
 
 App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. React + Vite; os dados ficam só no `localStorage` do aparelho, sem conta e sem servidor.
@@ -40,7 +47,7 @@ npm run preview    # serve o dist/ (para testar o PWA)
 
 ## Publicar
 
-Publicado na Vercel, ligada a este repositório: cada push na branch `main` gera uma nova versão do site.
+Publicado na Vercel ([workoutapp-henna.vercel.app](https://workoutapp-henna.vercel.app)), ligada a este repositório: cada push na branch `main` gera uma nova versão do site.
 A Vercel detecta o Vite sozinha (comando `npm run build`, pasta `dist`).
 
 Os ícones do app ficam em `public/` e podem ser regerados com `npm run icons`.
