@@ -31,8 +31,8 @@ export default function SettingsPage() {
     : 'nunca';
 
   const fichas = [
-    [dietStore, 'a ficha de dieta', 'Voltar a dieta ao padrão'],
-    [workoutStore, 'a ficha de treino', 'Voltar o treino ao padrão'],
+    [dietStore, 'a dieta', 'Esvaziar a dieta'],
+    [workoutStore, 'o treino', 'Esvaziar o treino'],
   ].filter(([s]) => s.isCustom());
 
   return (
@@ -102,7 +102,7 @@ export default function SettingsPage() {
                 key={s.key}
                 type="button"
                 className="add-btn danger"
-                onClick={() => window.confirm(`Voltar ${nome} para o padrão? As suas alterações serão perdidas.`) && s.reset()}
+                onClick={() => window.confirm(`Esvaziar ${nome} e começar do zero? Tudo o que você montou será apagado (salve um backup antes, se quiser guardar).`) && s.reset()}
               >
                 <Undo size={18} /> {label}
               </button>

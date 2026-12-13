@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Check as CheckIcon, Moon, Pencil } from '../../ui/icons.jsx';
 import { workoutStore } from './store.js';
-import { sectionsProgress, workoutFor } from './model.js';
+import { isEmptyWorkout, sectionsProgress, workoutFor } from './model.js';
 import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
 export default function WorkoutPage({ cur, day, update }) {
-  const w = workoutFor(workoutStore.use(), cur);
+  const ficha = workoutStore.use();
+  const w = workoutFor(ficha, cur);
   const [aberto, setAberto] = useState(null); // exercício com o "como fazer" aberto
 
   const editLink = (
@@ -15,6 +16,15 @@ export default function WorkoutPage({ cur, day, update }) {
       </a>
     </div>
   );
+
+  if (isEmptyWorkout(ficha)) {
+    return (
+      <section className="card empty">
+        <p>Nenhum treino montado ainda.</p>
+        <a className="cta" href="#treino/editar">Montar o treino</a>
+      </section>
+    );
+  }
 
   if (w.rest) {
     return (

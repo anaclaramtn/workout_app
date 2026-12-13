@@ -13,23 +13,22 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 
 - **Calorias do dia:** nas Configurações, uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
-- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/diet/`](assets/diet/README.md) (meta inicial e molhos; as refeições começam vazias) e [`assets/workout/`](assets/workout/README.md) (treino).
+- **Começa vazio:** a dieta começa com as refeições sem alimentos e o treino com a semana sem exercícios. Tudo é montado pelo app. Em [`assets/diet/`](assets/diet/README.md) ficam só a meta inicial e os molhos.
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
-Depois que uma ficha é editada no app, ela fica salva no aparelho e mudanças nos markdowns não aparecem mais nela. Em "Editar → Voltar ao padrão" ela volta a seguir os arquivos. O backup em arquivo (salvar e restaurar) fica na mesma tela.
+As fichas ficam salvas no aparelho. Em "Editar → Esvaziar a ficha" (ou nas Configurações) ela volta a ficar vazia. O backup em arquivo (salvar e restaurar) fica na mesma tela.
 
 ## Arquitetura
 
 ```
 assets/
   diet/         meta inicial da dieta (dieta.md) e molhos (molhos/)
-  workout/      plano de treino padrão e aquecimentos
   exercises/    fotos dos exercícios, uma pasta por exercício
 src/
   app/          casca do app: abas, rotas (#dieta, #treino, #…/editar), cabeçalho
   core/         sem React: datas, armazenamento (createStore), texto
   ui/           componentes visuais compartilhados: ícones, botões, campos, folha (Sheet)
-  content/      lê os markdowns de assets/ e monta a ficha padrão
+  content/      lê os markdowns de assets/ (meta, molhos) e as fotos dos exercícios
   features/
     day/        o que foi marcado em cada dia e o progresso da semana
     diet/       model.js (formato e calorias), store.js (ficha salva), telas,
@@ -47,7 +46,7 @@ Cada feature tem a lógica em arquivos `.js` com funções puras (sem React), o 
 
 ```sh
 npm install
-npm run dev        # abre em http://localhost:5173 e atualiza ao salvar um .md
+npm run dev        # abre em http://localhost:5173 e atualiza ao salvar
 npm run build      # gera o site em dist/
 npm run preview    # serve o dist/ (para testar o PWA)
 ```

@@ -6,9 +6,9 @@ Cada pasta tem as fotos de um exercício. Ao tocar no nome do exercício na aba 
 
 O nome da pasta é o nome do exercício em letras minúsculas, sem acentos e com `-` no lugar de espaços. O que está entre parênteses pode ficar de fora:
 
-| No `plano.md`                          | Pasta                      |
+| Nome do exercício no app               | Pasta                      |
 |----------------------------------------|----------------------------|
-| `★ Agachamento livre`                  | `agachamento-livre/`       |
+| `Agachamento livre`                    | `agachamento-livre/`       |
 | `Bird dog (perdigueiro)`               | `bird-dog/`                |
 | `Extensão lombar no banco 45°`         | `extensao-lombar-no-banco-45/` |
 

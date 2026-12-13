@@ -54,7 +54,7 @@ function Overview({ w }) {
         </div>
       </EdSection>
 
-      <DataCard store={workoutStore} nome="a ficha de treino" origem="assets/workout" />
+      <DataCard store={workoutStore} nome="a ficha de treino" />
     </>
   );
 }

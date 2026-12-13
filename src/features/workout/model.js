@@ -11,33 +11,16 @@
 import { parse } from '../../core/dates.js';
 
 export const WORKOUT_VERSION = 1;
-const STAR = /^\s*★\s*/;
 
-export function workoutFromSeed(plan) {
+/** Ficha inicial: a semana sem treinos, para a pessoa montar no editor. */
+export function emptyWorkout() {
   const dias = {};
-  for (let i = 0; i < 7; i++) {
-    const d = plan?.dias['dow:' + i];
-    dias[i] = d
-      ? {
-          titulo: d.titulo,
-          sub: d.sub,
-          secoes: d.secoes.map((s) => ({
-            id: 's' + s.idx,
-            titulo: s.titulo,
-            minimo: s.minimo ?? null,
-            exercicios: s.exercicios.map((e) => ({
-              id: e.id, // mesmo id de antes: os dias já marcados continuam valendo
-              nome: e.nome.replace(STAR, ''),
-              series: e.series,
-              obs: e.obs,
-              principal: STAR.test(e.nome),
-            })),
-          })),
-        }
-      : null;
-  }
-  return { v: WORKOUT_VERSION, nome: plan?.nome || 'Plano', descanso: plan?.descanso || 'Dia de descanso.', dias };
+  for (let i = 0; i < 7; i++) dias[i] = null;
+  return { v: WORKOUT_VERSION, nome: 'Meu treino', descanso: 'Dia de descanso.', dias };
 }
+
+/** Nenhum dia da semana tem treino? */
+export const isEmptyWorkout = (w) => Object.values(w.dias).every((d) => !d);
 
 export function normalizeWorkout(w) {
   const arr = (v) => (Array.isArray(v) ? v : []);
