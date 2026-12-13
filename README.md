@@ -17,7 +17,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 - **Começa vazio:** a dieta começa com as refeições sem alimentos e o treino com a semana sem exercícios. Tudo é montado pelo app. Em [`assets/diet/`](assets/diet/README.md) ficam só a meta inicial e os molhos.
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
-As fichas ficam salvas no aparelho. Em "Editar → Esvaziar a ficha" (ou nas Configurações) ela volta a ficar vazia. O backup em arquivo (salvar e restaurar) fica na mesma tela.
+As fichas ficam salvas no aparelho. Em "Editar → Esvaziar a ficha" ela volta a ficar vazia. O backup em arquivo (salvar e restaurar) fica na mesma tela.
 
 ## Arquitetura
 
