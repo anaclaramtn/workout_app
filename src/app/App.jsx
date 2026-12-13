@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './Header.jsx';
 import { useRoute } from './route.js';
+import { BackupReminder } from './BackupReminder.jsx';
 import { Dumbbell, Utensils } from '../ui/icons.jsx';
 import { today } from '../core/dates.js';
 import { loadDay, saveDay } from '../features/day/dayLog.js';
@@ -87,6 +88,7 @@ export default function App() {
         </div>
       </nav>
       <main className="wrap" role="tabpanel">
+        {!fullPage && <BackupReminder />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&
             (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}

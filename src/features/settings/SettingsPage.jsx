@@ -1,17 +1,34 @@
+import { useEffect, useState } from 'react';
 import { Chip } from '../../ui/controls.jsx';
+import { backupInfo, persistenceStatus, requestPersistence } from '../../core/backup.js';
+import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { Check, Undo } from '../../ui/icons.jsx';
 import { BackupButtons } from '../../app/BackupButtons.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
+import { CaloriesSection } from './CaloriesSection.jsx';
 
-/** #config: só o essencial (aparência, dados e créditos). */
+/** #config: aparência, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
   const prefs = prefsStore.use();
   dietStore.use();
   workoutStore.use();
   const set = (k, v) => prefsStore.update((p) => { p[k] = v; });
+  const info = backupInfo.use();
+  const [persist, setPersist] = useState(undefined);
+  useEffect(() => {
+    persistenceStatus().then(setPersist);
+  }, []);
+
+  const ultimo = info.ultimo
+    ? (() => {
+        const d = parse(info.ultimo);
+        const n = diffDays(today(), info.ultimo);
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} (${n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`})`;
+      })()
+    : 'nunca';
 
   const fichas = [
     [dietStore, 'a ficha de dieta', 'Voltar a dieta ao padrão'],
@@ -47,13 +64,37 @@ export default function SettingsPage() {
         </div>
       </EdSection>
 
+      <CaloriesSection />
+
       <EdSection title="Dados">
         <p className="ed-status">
           Tudo fica salvo só neste aparelho. Salve um backup de vez em quando para não perder nada ao trocar ou limpar o celular.
         </p>
+        <dl className="facts">
+          <div>
+            <dt>Último backup</dt>
+            <dd>{ultimo}</dd>
+          </div>
+          <div>
+            <dt>Proteção contra limpeza</dt>
+            <dd>
+              {persist === true && 'Ativa: o navegador não apaga os dados quando falta espaço'}
+              {persist === false && (
+                <>
+                  Não concedida pelo navegador.{' '}
+                  <button type="button" className="link-btn" onClick={() => requestPersistence().then(setPersist)}>
+                    Pedir de novo
+                  </button>
+                </>
+              )}
+              {persist === null && 'Este navegador não oferece'}
+            </dd>
+          </div>
+        </dl>
         <div className="ed-actions">
           <BackupButtons />
         </div>
+        <p className="sec-hint">O app lembra você de salvar um backup a cada 2 semanas.</p>
         {fichas.length > 0 && (
           <div className="ed-actions">
             {fichas.map(([s, nome, label]) => (
