@@ -1,7 +1,10 @@
 # Meu dia
 
-App (PWA) para acompanhar dieta e treino pelo celular. React + Vite; os dados ficam no `localStorage` do aparelho.
+> **Um projeto pessoal, feito com o [Claude](https://claude.ai).** Este app foi construído junto com o Claude (assistente de IA da Anthropic) com um único objetivo: me ajudar a acompanhar melhor a minha dieta no dia a dia. Não é um produto comercial nem um serviço de saúde. É uma ferramenta feita sob medida para a minha rotina.
 
+App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. React + Vite; os dados ficam só no `localStorage` do aparelho, sem conta e sem servidor.
+
+- **Calorias do dia:** nas Configurações, uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
 - **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/recipes/`](assets/recipes/README.md) (meta inicial e molhos; as refeições começam vazias) e [`assets/workout/`](assets/workout/README.md) (treino).
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
