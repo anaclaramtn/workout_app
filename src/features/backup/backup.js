@@ -1,7 +1,7 @@
 // Backup em arquivo (dias marcados, fichas editadas e preferências), lembrete de backup
 // e pedido de armazenamento permanente ao navegador.
-import { allKeys, createStore, readJSON, writeJSON } from './storage.js';
-import { diffDays, today } from './dates.js';
+import { allKeys, createStore, readJSON, writeJSON } from '../../core/storage.js';
+import { diffDays, today } from '../../core/dates.js';
 
 const OURS = /^(d:\d{4}-\d{2}-\d{2}|ficha:|pref:)/;
 const INFO = 'pref:backup';

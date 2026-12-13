@@ -4,7 +4,7 @@ import { dietStore } from './store.js';
 import { counterTotal, dayKcal, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
-import Molhos from './Molhos.jsx';
+import Sauces from './Sauces.jsx';
 
 export default function DietPage({ day, update }) {
   const diet = dietStore.use();
@@ -90,7 +90,7 @@ export default function DietPage({ day, update }) {
         </section>
       )}
 
-      <Molhos />
+      <Sauces />
     </>
   );
 }

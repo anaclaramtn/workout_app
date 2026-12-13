@@ -1,9 +1,9 @@
-import { recipes } from '../../content/seed.js';
+import { sauces } from '../../content/seed.js';
 import { Leaf } from '../../ui/icons.jsx';
 
 /** Seção "Molhos para salada", no fim da aba Dieta. */
-export default function Molhos() {
-  if (!recipes.length) return null;
+export default function Sauces() {
+  if (!sauces.length) return null;
   return (
     <section className="block" id="molhos" aria-labelledby="molhos-title">
       <div className="block-head">
@@ -13,7 +13,7 @@ export default function Molhos() {
           <span className="m-sub">Valores aproximados por porção</span>
         </div>
       </div>
-      {recipes.map((r) => (
+      {sauces.map((r) => (
         <article className="card sauce" key={r.id}>
           <div className="sauce-head">
             <h3>{r.titulo}</h3>

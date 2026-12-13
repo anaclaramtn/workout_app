@@ -4,7 +4,7 @@ import { fold, uid } from '../../../core/text.js';
 import { Chip } from '../../../ui/controls.jsx';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
 import { Copy, Moon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
-import { DataCard } from '../../../app/DataCard.jsx';
+import { DataCard } from '../../backup/DataCard.jsx';
 import { updateDay, workoutStore } from '../store.js';
 import { ExerciseSearch } from './ExerciseSearch.jsx';
 

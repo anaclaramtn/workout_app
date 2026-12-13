@@ -1,4 +1,4 @@
-# Receitas e dieta
+# Dieta
 
 A aba **Dieta** começa com as refeições vazias (Café da manhã, Almoço, Lanche da tarde e Jantar). Os alimentos são adicionados pelo app, em **Editar dieta**: pela busca (Tabela TACO e Open Food Facts) ou como item manual. As calorias de cada refeição são sempre a soma dos alimentos.
 

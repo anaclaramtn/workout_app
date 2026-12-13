@@ -1,5 +1,5 @@
-import { backupDue, backupInfo, exportBackup, snoozeBackup } from '../core/backup.js';
-import { Download } from '../ui/icons.jsx';
+import { backupDue, backupInfo, exportBackup, snoozeBackup } from './backup.js';
+import { Download } from '../../ui/icons.jsx';
 
 /** Aviso discreto quando faz tempo desde o último backup. "Depois" adia por 3 dias. */
 export function BackupReminder() {

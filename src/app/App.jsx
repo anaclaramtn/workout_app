@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './Header.jsx';
 import { useRoute } from './route.js';
-import { BackupReminder } from './BackupReminder.jsx';
+import { BackupReminder } from '../features/backup/BackupReminder.jsx';
 import { Dumbbell, Utensils } from '../ui/icons.jsx';
 import { today } from '../core/dates.js';
 import { loadDay, saveDay } from '../features/day/dayLog.js';

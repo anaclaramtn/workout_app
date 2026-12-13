@@ -1,14 +1,14 @@
 // Conteúdo padrão (o "modelo" das fichas), lido dos markdowns de assets/ durante o build.
 // A ficha que a pessoa edita no app fica salva no aparelho e parte daqui.
 import { marked } from 'marked';
-import { parseRecipe, parseBlocks, parsePlan, splitFrontmatter } from './parse.js';
+import { parseSauce, parseBlocks, parsePlan, splitFrontmatter } from './parse.js';
 import { slug } from '../core/text.js';
 
 const notReadme = ([path]) => !/\/readme\.md$/i.test(path);
 const sorted = (files) => Object.entries(files).filter(notReadme).sort(([a], [b]) => a.localeCompare(b));
 
-const dietaFile = import.meta.glob('/assets/recipes/dieta.md', { query: '?raw', import: 'default', eager: true });
-const recipeFiles = import.meta.glob('/assets/recipes/molhos/*.md', { query: '?raw', import: 'default', eager: true });
+const dietaFile = import.meta.glob('/assets/diet/dieta.md', { query: '?raw', import: 'default', eager: true });
+const sauceFiles = import.meta.glob('/assets/diet/molhos/*.md', { query: '?raw', import: 'default', eager: true });
 const blockFiles = import.meta.glob('/assets/workout/aquecimentos.md', { query: '?raw', import: 'default', eager: true });
 const planFiles = import.meta.glob('/assets/workout/*.md', { query: '?raw', import: 'default', eager: true });
 
@@ -19,7 +19,7 @@ export const seedMeta = {
   nota: dieta.body.trim(),
 };
 
-export const recipes = sorted(recipeFiles).map(([path, raw]) => parseRecipe(raw, path));
+export const sauces = sorted(sauceFiles).map(([path, raw]) => parseSauce(raw, path));
 
 const blocks = parseBlocks(Object.values(blockFiles)[0] || '');
 

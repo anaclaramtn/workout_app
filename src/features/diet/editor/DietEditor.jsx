@@ -3,7 +3,7 @@ import { fmt } from '../../../core/dates.js';
 import { uid } from '../../../core/text.js';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
 import { MealIcon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
-import { DataCard } from '../../../app/DataCard.jsx';
+import { DataCard } from '../../backup/DataCard.jsx';
 import { dietStore, updateMeal } from '../store.js';
 import { baseKcal, optionKcal, usesFixed } from '../model.js';
 import { kcalFor } from '../nutrition/index.js';

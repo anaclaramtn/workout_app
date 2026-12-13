@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Chip } from '../../ui/controls.jsx';
-import { backupInfo, persistenceStatus, requestPersistence } from '../../core/backup.js';
+import { backupInfo, persistenceStatus, requestPersistence } from '../backup/backup.js';
 import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { Check, Undo } from '../../ui/icons.jsx';
-import { BackupButtons } from '../../app/BackupButtons.jsx';
+import { BackupButtons } from '../backup/BackupButtons.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
-import { CaloriesSection } from './CaloriesSection.jsx';
+import { CaloriesSection } from '../calories/CaloriesSection.jsx';
 
 /** #config: aparência, calorias do dia, dados e créditos. */
 export default function SettingsPage() {

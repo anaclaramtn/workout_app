@@ -13,7 +13,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 
 - **Calorias do dia:** nas Configurações, uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
-- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/recipes/`](assets/recipes/README.md) (meta inicial e molhos; as refeições começam vazias) e [`assets/workout/`](assets/workout/README.md) (treino).
+- **Ficha padrão:** é o ponto de partida das fichas. Fica em [`assets/diet/`](assets/diet/README.md) (meta inicial e molhos; as refeições começam vazias) e [`assets/workout/`](assets/workout/README.md) (treino).
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
 Depois que uma ficha é editada no app, ela fica salva no aparelho e mudanças nos markdowns não aparecem mais nela. Em "Editar → Voltar ao padrão" ela volta a seguir os arquivos. O backup em arquivo (salvar e restaurar) fica na mesma tela.
@@ -21,9 +21,13 @@ Depois que uma ficha é editada no app, ela fica salva no aparelho e mudanças n
 ## Arquitetura
 
 ```
+assets/
+  diet/         meta inicial da dieta (dieta.md) e molhos (molhos/)
+  workout/      plano de treino padrão e aquecimentos
+  exercises/    fotos dos exercícios, uma pasta por exercício
 src/
-  app/          casca do app: abas, rotas (#dieta, #treino, #…/editar), cabeçalho, backup
-  core/         sem React: datas, armazenamento (createStore), texto, backup
+  app/          casca do app: abas, rotas (#dieta, #treino, #…/editar), cabeçalho
+  core/         sem React: datas, armazenamento (createStore), texto
   ui/           componentes visuais compartilhados: ícones, botões, campos, folha (Sheet)
   content/      lê os markdowns de assets/ e monta a ficha padrão
   features/
@@ -32,9 +36,12 @@ src/
                 editor/ (editor + busca de alimentos), nutrition/ (TACO e Open Food Facts)
     workout/    model.js, store.js, telas, editor/ (editor + busca),
                 exercises/ (API do wger)
+    calories/   estimativa das calorias diárias (cálculo + seção das Configurações)
+    backup/     salvar e restaurar em arquivo, lembrete de backup, proteção contra limpeza
+    settings/   tela de Configurações e preferências de aparência
 ```
 
-Cada feature tem um `model.js` com funções puras (sem React), um `store.js` com a ficha salva e as telas por cima. Os editores e a tabela TACO só são baixados quando abertos.
+Cada feature tem a lógica em arquivos `.js` com funções puras (sem React), o que fica salvo num `store` e as telas por cima. Nomes de arquivos e de código ficam em inglês; os textos da tela, em português. Os editores e a tabela TACO só são baixados quando abertos.
 
 ## Rodar no computador
 

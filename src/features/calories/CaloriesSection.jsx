@@ -2,7 +2,7 @@ import { Chip } from '../../ui/controls.jsx';
 import { EdSection, NumberField } from '../../ui/form.jsx';
 import { Check } from '../../ui/icons.jsx';
 import { dietStore } from '../diet/store.js';
-import { calcular, faltando, INTENSIDADES, MINIMO, perfilStore, RITMOS, SEXOS } from './calorias.js';
+import { calcular, faltando, INTENSIDADES, MINIMO, perfilStore, RITMOS, SEXOS } from './calories.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 const kg = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });

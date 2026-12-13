@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { exportBackup, importBackup } from '../core/backup.js';
-import { Download, Upload } from '../ui/icons.jsx';
+import { exportBackup, importBackup } from './backup.js';
+import { Download, Upload } from '../../ui/icons.jsx';
 
 /** Salvar e restaurar o backup em arquivo (fichas, preferências e todos os dias marcados). */
 export function BackupButtons() {

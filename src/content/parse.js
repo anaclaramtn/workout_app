@@ -42,9 +42,9 @@ function listItemText(item) {
   return item.text.replace(/^\[[ xX]\]\s+/, '').trim();
 }
 
-/* ---------- Molhos (assets/recipes/molhos) ---------- */
+/* ---------- Molhos (assets/diet/molhos) ---------- */
 
-export function parseRecipe(raw, path) {
+export function parseSauce(raw, path) {
   const { meta, body } = splitFrontmatter(raw);
   return {
     id: idFromPath(path),

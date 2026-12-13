@@ -1,5 +1,5 @@
-import { Undo } from '../ui/icons.jsx';
-import { EdSection } from '../ui/form.jsx';
+import { Undo } from '../../ui/icons.jsx';
+import { EdSection } from '../../ui/form.jsx';
 import { BackupButtons } from './BackupButtons.jsx';
 
 /**
