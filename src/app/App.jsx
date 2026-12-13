@@ -76,19 +76,22 @@ export default function App() {
   return (
     <>
       <Header cur={cur} setCur={setCur} slim={fullPage && (route.tab === 'config' ? (route.view === 'calendario' ? 'Calendário' : 'Configurações') : 'Editando a ficha')} />
-      <nav className="tabs" role="tablist" ref={navRef}>
-        <div className="wrap">
-          <div className="seg">
-            {TABS.map(([id, label, Icon]) => (
-              <a key={id} href={'#' + id} role="tab" aria-selected={route.tab === id}>
-                <Icon size={18} />
-                {label}
-              </a>
-            ))}
+      {/* Abas Dieta/Treino só nas telas do dia; editores e configurações têm o botão de voltar */}
+      {!fullPage && (
+        <nav className="tabs" role="tablist" ref={navRef}>
+          <div className="wrap">
+            <div className="seg">
+              {TABS.map(([id, label, Icon]) => (
+                <a key={id} href={'#' + id} role="tab" aria-selected={route.tab === id}>
+                  <Icon size={18} />
+                  {label}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      </nav>
-      <main className="wrap" role="tabpanel">
+        </nav>
+      )}
+      <main className="wrap" role={fullPage ? undefined : 'tabpanel'}>
         {!fullPage && <BackupReminder />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&
