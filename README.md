@@ -1,6 +1,6 @@
 # Meu dia
 
-> **Um projeto pessoal, feito com o [Claude](https://claude.ai).** Este app foi construído junto com o Claude (assistente de IA da Anthropic) com um único objetivo: me ajudar a acompanhar melhor a minha dieta no dia a dia. Não é um produto comercial nem um serviço de saúde. É uma ferramenta feita sob medida para a minha rotina.
+> **Um projeto pessoal, desenvolvido por mim com o auxílio do [Claude](https://claude.ai).** Este app tem um único objetivo: me ajudar a acompanhar melhor a minha dieta no dia a dia. As decisões são minhas: o que o app faz, como cada tela funciona e o que entra em cada versão. Eu acompanho e testo cada mudança. O Claude (assistente de IA da Anthropic) entra como apoio para escrever e revisar o código. Não é um produto comercial nem um serviço de saúde. É uma ferramenta feita sob medida para a minha rotina.
 
 App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. React + Vite; os dados ficam só no `localStorage` do aparelho, sem conta e sem servidor.
 
