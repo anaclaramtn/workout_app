@@ -3,14 +3,18 @@ import { Chip } from '../../ui/controls.jsx';
 import { backupInfo, persistenceStatus, requestPersistence } from '../backup/backup.js';
 import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
-import { Calendar as CalendarIcon, Check } from '../../ui/icons.jsx';
+import { Calendar as CalendarIcon, Check, Undo } from '../../ui/icons.jsx';
 import { BackupButtons } from '../backup/BackupButtons.jsx';
+import { dietStore } from '../diet/store.js';
+import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
 import { CaloriesSection } from '../calories/CaloriesSection.jsx';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
   const prefs = prefsStore.use();
+  dietStore.use();
+  workoutStore.use();
   const set = (k, v) => prefsStore.update((p) => { p[k] = v; });
   const info = backupInfo.use();
   const [persist, setPersist] = useState(undefined);
@@ -25,6 +29,11 @@ export default function SettingsPage() {
         return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} (${n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`})`;
       })()
     : 'nunca';
+
+  const fichas = [
+    [dietStore, 'a dieta', 'Esvaziar a dieta'],
+    [workoutStore, 'o treino', 'Esvaziar o treino'],
+  ].filter(([s]) => s.isCustom());
 
   return (
     <>
@@ -95,6 +104,20 @@ export default function SettingsPage() {
           <BackupButtons />
         </div>
         <p className="sec-hint">O app lembra você de salvar um backup a cada 2 semanas.</p>
+        {fichas.length > 0 && (
+          <div className="ed-actions">
+            {fichas.map(([s, nome, label]) => (
+              <button
+                key={s.key}
+                type="button"
+                className="add-btn danger"
+                onClick={() => window.confirm(`Esvaziar ${nome} e começar do zero? Tudo o que você montou será apagado (salve um backup antes, se quiser guardar).`) && s.reset()}
+              >
+                <Undo size={18} /> {label}
+              </button>
+            ))}
+          </div>
+        )}
       </EdSection>
 
       <EdSection title="Sobre">
