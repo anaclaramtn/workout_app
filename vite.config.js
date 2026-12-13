@@ -1,14 +1,31 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+// Versão mostrada em Configurações → Sobre: commit publicado (Vercel) ou o do git local
+const commit = (() => {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim();
+  } catch {
+    return 'local';
+  }
+})();
+const builtAt = new Date().toISOString().slice(0, 10);
 
 export default defineConfig({
   // Caminhos relativos: o site funciona em qualquer endereço ou subpasta.
   base: './',
+  define: {
+    __APP_VERSION__: JSON.stringify(`${commit} · ${builtAt}`),
+  },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // O registro fica em src/main.jsx, que também procura versão nova ao abrir o app
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Meu dia',
@@ -28,6 +45,11 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Versão nova entra em uso assim que é baixada (sem esperar o app ser fechado de vez,
+        // o que quase nunca acontece num app instalado no celular)
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,webp,gif}'],
         runtimeCaching: [
           {
