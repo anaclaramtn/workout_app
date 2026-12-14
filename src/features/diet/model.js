@@ -25,8 +25,8 @@ export const MARGEM_LIMITE = 200; // entre as duas: perto da meta (amarelo); al�
 
 /**
  * Situação do dia em relação à meta:
- *  - 'ok':    diferença de até 100 kcal, para cima ou para baixo
- *  - 'perto': diferença entre 100 e 200 kcal (acima ou abaixo)
+ *  - 'ok':    diferença de até 100 kcal, para cima ou para baixo (meta cumprida, verde)
+ *  - 'perto': diferença entre 100 e 200 kcal (meta cumprida também, amarelo)
  *  - 'muito': mais de 200 kcal acima
  *  - 'falta': mais de 200 kcal abaixo (o dia ainda está em andamento)
  */

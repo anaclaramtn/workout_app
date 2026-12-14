@@ -6,6 +6,9 @@ import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE, MARGEM_OK, mealSta
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 
+/** +150 kcal / −140 kcal */
+const signed = (n) => `${n > 0 ? '+' : '−'}${fmt(Math.abs(n))} kcal`;
+
 export default function DietPage({ day, update }) {
   const diet = dietStore.use();
   const meta = diet.metaKcal;
@@ -34,9 +37,6 @@ export default function DietPage({ day, update }) {
           <p className="fuel-num">
             <b>{fmt(total)}</b>
             <span>de {fmt(meta)} kcal</span>
-          </p>
-          <p className={'fuel-left' + cls}>
-            {st.tipo === 'ok' ? 'na meta ✓' : st.diff < 0 ? `faltam ${fmt(-st.diff)}` : `${fmt(st.diff)} acima`}
             <button
               type="button"
               className="info-btn"
@@ -47,13 +47,19 @@ export default function DietPage({ day, update }) {
               <Info size={16} />
             </button>
           </p>
+          <div className="fuel-status">
+            <p className={'fuel-left' + cls}>
+              {st.tipo === 'ok' || st.tipo === 'perto' ? 'meta cumprida ✓' : st.tipo === 'muito' ? signed(st.diff) : `faltam ${fmt(-st.diff)}`}
+            </p>
+            {st.tipo === 'perto' && <span className="fuel-diff">{signed(st.diff)}</span>}
+          </div>
         </div>
         {info && (
           <p className="fuel-info">
             As calorias dos alimentos são aproximadas (tabelas e porções medidas a olho), então o app considera uma margem de
-            erro. Até {MARGEM_OK} kcal acima ou abaixo da meta, o dia conta como cumprido e a barra fica verde. Entre{' '}
-            {MARGEM_OK} e {MARGEM_LIMITE} kcal de diferença, fica amarela: perto da meta. Só fica vermelha passando mais de{' '}
-            {MARGEM_LIMITE} kcal acima.
+            erro. Até {MARGEM_LIMITE} kcal acima ou abaixo da meta, ela conta como cumprida: com até {MARGEM_OK} kcal de
+            diferença a barra fica verde, e entre {MARGEM_OK} e {MARGEM_LIMITE} fica amarela, mostrando a diferença. Só fica
+            vermelha passando mais de {MARGEM_LIMITE} kcal acima.
           </p>
         )}
         <div

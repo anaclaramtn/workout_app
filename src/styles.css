@@ -903,7 +903,7 @@ a.add-btn { text-decoration: none; }
 .ruler.warn i::after { background: #d9a21b; }
 .ruler.over i, .ruler.over i::after { background: var(--danger); }
 .info-btn {
-  width: 28px; height: 28px; display: inline-grid; place-items: center; padding: 0; margin-right: -6px;
+  width: 28px; height: 28px; display: inline-grid; place-items: center; padding: 0;
   border: 0; background: none; color: var(--faint);
 }
 .info-btn[aria-expanded="true"] { color: var(--accent); }
@@ -911,3 +911,11 @@ a.add-btn { text-decoration: none; }
   margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; font-size: .84rem; line-height: 1.45;
   background: var(--surface); border: 1px solid var(--line); color: var(--muted);
 }
+.fuel-status { display: flex; flex-direction: column; align-items: flex-end; }
+.fuel-diff { font-size: .8rem; font-weight: 600; color: var(--amber); }
+.fuel-num span { white-space: nowrap; }
+.fuel-left.warn { color: var(--green); font-style: normal; font-weight: 600; }
+.fuel-top { flex-wrap: wrap; row-gap: 2px; }
+.fuel-status { margin-left: auto; }
+.fuel-num { align-items: baseline; }
+.fuel-num .info-btn { align-self: center; margin: 0 0 0 -4px; }
