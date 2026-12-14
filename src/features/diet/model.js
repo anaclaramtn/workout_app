@@ -1,7 +1,7 @@
 // Ficha de dieta: formato salvo e cálculos de calorias. Funções puras, sem React.
 //
 // {
-//   v: 3, metaKcal: 1400, margemKcal: 100, nota: 'Valores aproximados',
+//   v: 3, metaKcal: 1400, nota: 'Valores aproximados',
 //   refeicoes: [
 //     { id, tipo: 'refeicao', titulo, kcal (valor antigo fixo ou null), notas: [],
 //       base: [Item],                       // vai em todas as opções
@@ -16,22 +16,26 @@
 
 export const DIET_VERSION = 3;
 
-/** Margem de erro das calorias do dia: os valores dos alimentos são aproximados. */
-export const MARGEM_PADRAO = 100;
+/**
+ * Margens de erro das calorias do dia (regra fixa do app): as calorias dos alimentos
+ * são aproximadas (tabelas, porções a olho), então pequenas diferenças não contam.
+ */
+export const MARGEM_OK = 100; // até isso, para cima ou para baixo: meta cumprida (verde)
+export const MARGEM_LIMITE = 200; // entre as duas: perto da meta (amarelo); além, acima = vermelho
 
 /**
- * Situação do dia em relação à meta, com margem de erro:
- *  - 'falta': ainda abaixo da meta além da margem
- *  - 'ok':    até `margem` acima ou abaixo da meta (o dia conta como cumprido)
- *  - 'acima': passou da margem, mas até o dobro dela (aviso leve)
- *  - 'muito': passou mais que o dobro da margem (vermelho)
+ * Situação do dia em relação à meta:
+ *  - 'ok':    diferença de até 100 kcal, para cima ou para baixo
+ *  - 'perto': diferença entre 100 e 200 kcal (acima ou abaixo)
+ *  - 'muito': mais de 200 kcal acima
+ *  - 'falta': mais de 200 kcal abaixo (o dia ainda está em andamento)
  */
-export function calorieStatus(total, meta, margem = MARGEM_PADRAO) {
+export function calorieStatus(total, meta) {
   const diff = total - meta;
-  if (diff < -margem) return { tipo: 'falta', diff };
-  if (diff <= margem) return { tipo: 'ok', diff };
-  if (diff <= margem * 2) return { tipo: 'acima', diff };
-  return { tipo: 'muito', diff };
+  const d = Math.abs(diff);
+  if (d <= MARGEM_OK) return { tipo: 'ok', diff };
+  if (d <= MARGEM_LIMITE) return { tipo: 'perto', diff };
+  return { tipo: diff > 0 ? 'muito' : 'falta', diff };
 }
 
 /** Contador de frutas do dia (toca no quadradinho de quantas comeu). Não entra na soma de calorias. */
@@ -52,7 +56,6 @@ export function normalizeDiet(d) {
   return {
     v: DIET_VERSION,
     metaKcal: Number(d?.metaKcal) || 1400,
-    margemKcal: d?.margemKcal != null && Number(d.margemKcal) >= 0 ? Number(d.margemKcal) : MARGEM_PADRAO,
     nota: d?.nota || '',
     refeicoes: lista.map((m) =>
       m.tipo === 'contador'
@@ -92,7 +95,6 @@ export function emptyDiet(metaKcal = 1400, nota = 'Valores aproximados') {
   return {
     v: DIET_VERSION,
     metaKcal,
-    margemKcal: MARGEM_PADRAO,
     nota,
     refeicoes: [
       meal('cafe-da-manha', 'Café da manhã', 'Tomei o café da manhã'),

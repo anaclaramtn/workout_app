@@ -63,13 +63,8 @@ function Overview({ diet }) {
       <EdSection title="Meta do dia">
         <div className="ed-grid">
           <NumberField label="Meta diária" value={diet.metaKcal} onChange={(v) => set((d) => { d.metaKcal = v || 0; })} suffix="kcal" />
-          <NumberField label="Margem de erro" value={diet.margemKcal} onChange={(v) => set((d) => { d.margemKcal = v ?? 0; })} suffix="kcal" />
-          <TextField label="Aviso abaixo do resumo" value={diet.nota} onChange={(v) => set((d) => { d.nota = v; })} placeholder="Ex.: Valores aproximados" className="wide" />
+          <TextField label="Aviso abaixo do resumo" value={diet.nota} onChange={(v) => set((d) => { d.nota = v; })} placeholder="Ex.: Valores aproximados" />
         </div>
-        <p className="sec-hint">
-          As calorias dos alimentos são aproximadas. Até {fmt(diet.margemKcal)} kcal acima ou abaixo da meta, o dia conta como
-          na meta; só fica vermelho depois de {fmt(diet.margemKcal * 2)} kcal acima.
-        </p>
       </EdSection>
 
       <EdSection title="Refeições" hint="Toque numa refeição para mudar alimentos, opções e calorias.">

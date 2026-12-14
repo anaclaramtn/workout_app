@@ -103,6 +103,12 @@ export function MealIcon({ id, titulo = '', ...p }) {
 }
 
 /* Edição */
+export const Info = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 7.5v.5" />
+  </Svg>
+);
 export const Calendar = (p) => ( // folha de calendário
   <Svg {...p}>
     <rect x="4" y="5" width="16" height="15" rx="2" />

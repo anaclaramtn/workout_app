@@ -1,7 +1,8 @@
 import { fmt } from '../../core/dates.js';
-import { Pencil } from '../../ui/icons.jsx';
+import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
-import { calorieStatus, counterTotal, dayKcal, mealState } from './model.js';
+import { useState } from 'react';
+import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE, MARGEM_OK, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 
@@ -9,8 +10,9 @@ export default function DietPage({ day, update }) {
   const diet = dietStore.use();
   const meta = diet.metaKcal;
   const total = dayKcal(diet, day);
-  const st = calorieStatus(total, meta, diet.margemKcal);
-  const cls = { ok: ' ok', acima: ' warn', muito: ' over' }[st.tipo] || '';
+  const st = calorieStatus(total, meta);
+  const cls = { ok: ' ok', perto: ' warn', muito: ' over' }[st.tipo] || '';
+  const [info, setInfo] = useState(false);
   const pct = Math.min(100, (total / meta) * 100);
 
   const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador' && m.marcar[0]);
@@ -34,12 +36,26 @@ export default function DietPage({ day, update }) {
             <span>de {fmt(meta)} kcal</span>
           </p>
           <p className={'fuel-left' + cls}>
-            {st.tipo === 'falta' && `faltam ${fmt(-st.diff)}`}
-            {st.tipo === 'ok' && 'na meta ✓'}
-            {st.tipo === 'acima' && `${fmt(st.diff)} acima`}
-            {st.tipo === 'muito' && `${fmt(st.diff)} acima`}
+            {st.tipo === 'ok' ? 'na meta ✓' : st.diff < 0 ? `faltam ${fmt(-st.diff)}` : `${fmt(st.diff)} acima`}
+            <button
+              type="button"
+              className="info-btn"
+              aria-label="Como a meta é calculada"
+              aria-expanded={info}
+              onClick={() => setInfo((v) => !v)}
+            >
+              <Info size={16} />
+            </button>
           </p>
         </div>
+        {info && (
+          <p className="fuel-info">
+            As calorias dos alimentos são aproximadas (tabelas e porções medidas a olho), então o app considera uma margem de
+            erro. Até {MARGEM_OK} kcal acima ou abaixo da meta, o dia conta como cumprido e a barra fica verde. Entre{' '}
+            {MARGEM_OK} e {MARGEM_LIMITE} kcal de diferença, fica amarela: perto da meta. Só fica vermelha passando mais de{' '}
+            {MARGEM_LIMITE} kcal acima.
+          </p>
+        )}
         <div
           className={'ruler' + cls}
           style={{ '--p': pct }}

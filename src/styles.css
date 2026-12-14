@@ -893,8 +893,21 @@ a.add-btn { text-decoration: none; }
 .sheet-back { display: inline-block; margin: 2px 0 4px; }
 .portion .cta { margin-top: 16px; }
 
-/* Resumo de calorias: margem de erro */
-.fuel-left.ok { color: var(--accent); font-style: normal; font-weight: 600; }
+/* Resumo de calorias: margem de erro (verde até 100 kcal, amarelo até 200, vermelho acima disso) */
+.fuel-left { display: inline-flex; align-items: center; gap: 4px; }
+.fuel-left.ok { color: var(--green); font-style: normal; font-weight: 600; }
 .fuel-left.warn { color: var(--amber); }
-.ruler.warn i { background: var(--amber); }
-.ruler.over i { background: var(--danger); }
+.ruler.ok i { background: var(--green); }
+.ruler.ok i::after { background: var(--green); }
+.ruler.warn i { background: #d9a21b; }
+.ruler.warn i::after { background: #d9a21b; }
+.ruler.over i, .ruler.over i::after { background: var(--danger); }
+.info-btn {
+  width: 28px; height: 28px; display: inline-grid; place-items: center; padding: 0; margin-right: -6px;
+  border: 0; background: none; color: var(--faint);
+}
+.info-btn[aria-expanded="true"] { color: var(--accent); }
+.fuel-info {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; font-size: .84rem; line-height: 1.45;
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+}
