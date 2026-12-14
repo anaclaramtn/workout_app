@@ -49,7 +49,7 @@ export default function DietPage({ day, update }) {
           </p>
           <div className="fuel-status">
             <p className={'fuel-left' + cls}>
-              {st.tipo === 'ok' || st.tipo === 'perto' ? 'meta cumprida ✓' : st.tipo === 'muito' ? signed(st.diff) : `faltam ${fmt(-st.diff)}`}
+              {st.tipo === 'ok' || st.tipo === 'perto' ? 'meta cumprida' : st.tipo === 'muito' ? signed(st.diff) : `faltam ${fmt(-st.diff)}`}
             </p>
             {st.tipo === 'perto' && <span className="fuel-diff">{signed(st.diff)}</span>}
           </div>
