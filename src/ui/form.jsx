@@ -112,7 +112,6 @@ export function EditorBar({ back, title, sub }) {
         <h2>{title}</h2>
         {sub && <span className="m-sub">{sub}</span>}
       </div>
-      <a className="done-link" href={back}>Pronto</a>
     </div>
   );
 }

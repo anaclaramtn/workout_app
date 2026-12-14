@@ -3,8 +3,7 @@ import { DOW } from '../../../core/dates.js';
 import { fold, uid } from '../../../core/text.js';
 import { Chip } from '../../../ui/controls.jsx';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
-import { Copy, Moon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
-import { DataCard } from '../../backup/DataCard.jsx';
+import { ArrowDown, Copy, Moon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
 import { updateDay, workoutStore } from '../store.js';
 import { ExerciseSearch } from './ExerciseSearch.jsx';
 
@@ -54,7 +53,6 @@ function Overview({ w }) {
         </div>
       </EdSection>
 
-      <DataCard store={workoutStore} nome="a ficha de treino" />
     </>
   );
 }
@@ -65,6 +63,7 @@ function DayEditor({ w, dow }) {
   const day = w.dias[dow];
   const set = (fn) => updateDay(dow, fn);
   const [busca, setBusca] = useState(null); // id da seção recebendo o exercício
+  const [open, setOpen] = useState(null); // exercício aberto para editar
 
   const setRest = (rest) => {
     if (rest) {
@@ -161,36 +160,22 @@ function DayEditor({ w, dow }) {
             />
           </div>
 
-          <div className="ed-items">
-            {s.exercicios.map((e, ei) => {
-              const setEx = (fn) => setSec(s.id, (x) => fn(x.exercicios.find((y) => y.id === e.id)));
-              return (
-                <div className="ed-ex" key={e.id}>
-                  <div className="ed-ex-head">
-                    {e.wger?.imagens?.[0] && <img className="ed-thumb" src={e.wger.imagens[0]} alt="" />}
-                    <TextField className="grow" value={e.nome} aria-label="Nome do exercício" placeholder="Nome do exercício" onChange={(v) => setEx((x) => { x.nome = v; })} />
-                  </div>
-                  <div className="ed-grid">
-                    <TextField label="Séries" value={e.series} placeholder="Ex.: 3x12" onChange={(v) => setEx((x) => { x.series = v; })} />
-                    <TextField label="Observação" value={e.obs} placeholder="Ex.: carga moderada" onChange={(v) => setEx((x) => { x.obs = v; })} />
-                  </div>
-                  <div className="ed-ex-foot">
-                    <label className="ed-check">
-                      <input type="checkbox" checked={!!e.principal} onChange={(ev) => setEx((x) => { x.principal = ev.target.checked; })} />
-                      Principal
-                    </label>
-                    <RowActions list={s.exercicios} index={ei} onChange={(list) => setSec(s.id, (x) => { x.exercicios = list; })} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <ExerciseList
+            items={s.exercicios}
+            open={open}
+            setOpen={setOpen}
+            onChange={(list) => setSec(s.id, (x) => { x.exercicios = list; })}
+          />
 
           <div className="ed-actions">
             <AddButton icon={<Search size={18} />} onClick={() => setBusca(s.id)}>Buscar exercício</AddButton>
             <AddButton
               icon={<Plus size={18} />}
-              onClick={() => setSec(s.id, (x) => { x.exercicios.push({ id: uid('e'), nome: '', series: '', obs: '', principal: false }); })}
+              onClick={() => {
+                const id = uid('e');
+                setSec(s.id, (x) => { x.exercicios.push({ id, nome: '', series: '', obs: '', principal: false }); });
+                setOpen(id);
+              }}
             >
               Exercício manual
             </AddButton>
@@ -219,5 +204,63 @@ function DayEditor({ w, dow }) {
         />
       )}
     </>
+  );
+}
+
+/* ---------- Exercícios: uma linha cada, abre ao tocar (como os alimentos no editor da dieta) ---------- */
+
+function ExerciseList({ items, open, setOpen, onChange }) {
+  const setEx = (id, fn) => onChange(items.map((e) => (e.id === id ? { ...e, ...fn(e) } : e)));
+  const move = (i, d) => {
+    const next = [...items];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    onChange(next);
+  };
+
+  if (!items.length) return <p className="foods-empty">Nenhum exercício nesta seção ainda.</p>;
+  return (
+    <ul className="food-list">
+      {items.map((e, i) => {
+        const isOpen = open === e.id;
+        const sub = [e.principal && 'Principal', e.obs].filter(Boolean).join(' · ');
+        return (
+          <li key={e.id} className={'food' + (isOpen ? ' open' : '')}>
+            <button type="button" className="food-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : e.id)}>
+              {e.wger?.imagens?.[0] && <img className="ed-thumb" src={e.wger.imagens[0]} alt="" />}
+              <span className="food-main">
+                <b>{e.nome || 'Exercício sem nome'}</b>
+                {sub && <small>{sub}</small>}
+              </span>
+              {e.series && <span className="ex-series">{e.series}</span>}
+              <ArrowDown size={18} className="food-chev" />
+            </button>
+            {isOpen && (
+              <div className="food-edit">
+                <TextField label="Exercício" value={e.nome} placeholder="Ex.: Agachamento livre" onChange={(v) => setEx(e.id, () => ({ nome: v }))} />
+                <div className="ed-grid">
+                  <TextField label="Séries" value={e.series} placeholder="Ex.: 3x12" onChange={(v) => setEx(e.id, () => ({ series: v }))} />
+                  <TextField label="Observação" value={e.obs} placeholder="Opcional" onChange={(v) => setEx(e.id, () => ({ obs: v }))} />
+                </div>
+                <label className="ed-check">
+                  <input type="checkbox" checked={!!e.principal} onChange={(ev) => setEx(e.id, () => ({ principal: ev.target.checked }))} />
+                  Exercício principal do dia
+                </label>
+                <div className="food-actions">
+                  <button type="button" className="link-btn" disabled={i === 0} onClick={() => move(i, -1)}>Subir</button>
+                  <button type="button" className="link-btn" disabled={i === items.length - 1} onClick={() => move(i, 1)}>Descer</button>
+                  <button
+                    type="button"
+                    className="link-btn danger"
+                    onClick={() => { onChange(items.filter((x) => x.id !== e.id)); setOpen(null); }}
+                  >
+                    Remover
+                  </button>
+                </div>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

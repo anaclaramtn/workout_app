@@ -1,4 +1,4 @@
-// Rotas por hash: #dieta, #treino, #config, #config/calendario, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
+// Rotas por hash: #dieta, #treino, #config, #config/calendario, #config/calorias, #dieta/editar, #dieta/editar/<refeição>, #treino/editar/<dia>
 import { useEffect, useState } from 'react';
 
 export function parseRoute(hash = location.hash) {

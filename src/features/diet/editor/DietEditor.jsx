@@ -3,7 +3,6 @@ import { fmt } from '../../../core/dates.js';
 import { uid } from '../../../core/text.js';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
 import { ArrowDown, MealIcon, Pencil, Plus } from '../../../ui/icons.jsx';
-import { DataCard } from '../../backup/DataCard.jsx';
 import { dietStore, updateMeal } from '../store.js';
 import { baseKcal, optionKcal, usesFixed } from '../model.js';
 import { kcalFor } from '../nutrition/index.js';
@@ -93,7 +92,6 @@ function Overview({ diet }) {
         </div>
       </EdSection>
 
-      <DataCard store={dietStore} nome="a ficha de dieta" />
     </>
   );
 }

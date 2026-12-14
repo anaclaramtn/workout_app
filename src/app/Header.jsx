@@ -1,13 +1,13 @@
 import { DOW, DOW_S, MESES, addDays, diffDays, parse, pad, today } from '../core/dates.js';
 import { progress } from '../features/day/dayLog.js';
-import { ChevronLeft, ChevronRight, Settings } from '../ui/icons.jsx';
+import { Settings } from '../ui/icons.jsx';
 
 /**
  * Topo como a página de um diário: dia da semana grande, data e a semana em colunas
- * que se enchem conforme o dia é cumprido. Nos editores e configurações (slim: texto
- * do aviso) mostra só o nome do app, porque a ficha vale para todos os dias.
+ * que se enchem conforme o dia é cumprido (tocar num dia abre ele). Só nas telas do dia;
+ * editores e configurações têm a própria barra.
  */
-export function Header({ cur, setCur, slim }) {
+export function Header({ cur, setCur }) {
   const t = today();
   const dd = diffDays(cur, t);
   const d = parse(cur);
@@ -17,13 +17,12 @@ export function Header({ cur, setCur, slim }) {
   if (d.getFullYear() !== new Date().getFullYear()) data += ` de ${d.getFullYear()}`;
 
   return (
-    <header className={'top' + (slim ? ' slim' : '')}>
+    <header className="top">
       <div className="wrap">
         <div className="top-row">
           <span className="brand">Everyday</span>
           <div className="top-actions">
-            {slim && <span className="slim-note">{slim}</span>}
-            {!slim && dd !== 0 && (
+            {dd !== 0 && (
               <button type="button" className="today-btn" onClick={() => setCur(t)}>
                 Ir para hoje
               </button>
@@ -34,27 +33,18 @@ export function Header({ cur, setCur, slim }) {
           </div>
         </div>
 
-        {!slim && (
-          <>
+        <>
             <div className="dateline">
               <div className="date" aria-live="polite">
-                <span className="date-rel">{rel}</span>
                 <h1 className="date-main">{DOW[d.getDay()]}</h1>
-                <span className="date-sub">{data}</span>
-              </div>
-              <div className="date-nav">
-                <button type="button" className="sq-btn" aria-label="Dia anterior" onClick={() => setCur(addDays(cur, -1))}>
-                  <ChevronLeft size={20} />
-                </button>
-                <button type="button" className="sq-btn" aria-label="Próximo dia" onClick={() => setCur(addDays(cur, 1))}>
-                  <ChevronRight size={20} />
-                </button>
+                <span className="date-sub">
+                  <b className="date-rel">{rel}</b>, {data}
+                </span>
               </div>
             </div>
 
             <WeekStrip cur={cur} setCur={setCur} />
-          </>
-        )}
+        </>
       </div>
     </header>
   );

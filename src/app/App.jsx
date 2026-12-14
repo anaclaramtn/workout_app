@@ -16,6 +16,7 @@ const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
 const WorkoutEditor = lazy(() => import('../features/workout/editor/WorkoutEditor.jsx'));
 const SettingsPage = lazy(() => import('../features/settings/SettingsPage.jsx'));
 const CalendarPage = lazy(() => import('../features/calendar/CalendarPage.jsx'));
+const CaloriesPage = lazy(() => import('../features/calories/CaloriesPage.jsx'));
 
 const TABS = [
   ['dieta', 'Dieta', Utensils],
@@ -75,7 +76,8 @@ export default function App() {
 
   return (
     <>
-      <Header cur={cur} setCur={setCur} slim={fullPage && (route.tab === 'config' ? (route.view === 'calendario' ? 'Calendário' : 'Configurações') : 'Editando a ficha')} />
+      {/* Subpáginas (editores, configurações) têm a própria barra com voltar e título */}
+      {!fullPage && <Header cur={cur} setCur={setCur} />}
       {/* Abas Dieta/Treino só nas telas do dia; editores e configurações têm o botão de voltar */}
       {!fullPage && (
         <nav className="tabs" role="tablist" ref={navRef}>
@@ -91,14 +93,15 @@ export default function App() {
           </div>
         </nav>
       )}
-      <main className="wrap" role={fullPage ? undefined : 'tabpanel'}>
+      <main className={'wrap' + (fullPage ? ' sub' : '')} role={fullPage ? undefined : 'tabpanel'}>
         {!fullPage && <BackupReminder />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&
             (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}
           {route.tab === 'treino' &&
             (route.editing ? <WorkoutEditor dow={route.param} /> : <WorkoutPage cur={cur} day={day} update={update} />)}
-          {route.tab === 'config' && (route.view === 'calendario' ? <CalendarPage setCur={setCur} /> : <SettingsPage />)}
+          {route.tab === 'config' &&
+            (route.view === 'calendario' ? <CalendarPage setCur={setCur} /> : route.view === 'calorias' ? <CaloriesPage /> : <SettingsPage />)}
         </Suspense>
       </main>
     </>

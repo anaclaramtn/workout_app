@@ -1,6 +1,6 @@
 import { Chip } from '../../ui/controls.jsx';
 import { EdSection, NumberField } from '../../ui/form.jsx';
-import { Check } from '../../ui/icons.jsx';
+import { Calculator, Check } from '../../ui/icons.jsx';
 import { dietStore } from '../diet/store.js';
 import { calcular, faltando, INTENSIDADES, MINIMO, perfilStore, RITMOS, SEXOS } from './calories.js';
 
@@ -13,7 +13,32 @@ function tempo(semanas) {
   return `${meses} meses (${semanas} semanas)`;
 }
 
-/** Seção das configurações: estima as calorias do dia e permite usar o valor como meta da dieta. */
+/** Configurações: só o resultado (ou o convite para calcular) e o link para a página do cálculo. */
+export function CaloriesSummary() {
+  const p = perfilStore.use();
+  const diet = dietStore.use();
+  const r = calcular(p);
+  const emUso = r && diet.metaKcal === r.meta;
+  return (
+    <EdSection title="Calorias do dia">
+      {r ? (
+        <div className="kcal-result">
+          <span className="kcal-big">{fmt(r.meta)}<small> kcal por dia</small></span>
+          <span className="kcal-goal">{emUso ? 'é a meta da dieta' : `a meta da dieta está em ${fmt(diet.metaKcal)} kcal`}</span>
+        </div>
+      ) : (
+        <p className="ed-status">Calcule quantas calorias comer por dia, pelo seu peso, altura, idade e treinos.</p>
+      )}
+      <div className="ed-actions">
+        <a className="add-btn" href="#config/calorias">
+          <Calculator size={18} /> {r ? 'Ajustar o cálculo' : 'Calcular'}
+        </a>
+      </div>
+    </EdSection>
+  );
+}
+
+/** Página do cálculo: estima as calorias do dia e permite usar o valor como meta da dieta. */
 export function CaloriesSection() {
   const p = perfilStore.use();
   const diet = dietStore.use();
@@ -23,7 +48,7 @@ export function CaloriesSection() {
   const emUso = r && diet.metaKcal === r.meta;
 
   return (
-    <EdSection title="Calorias do dia" hint="Uma estimativa para orientar a meta da dieta; não substitui um nutricionista.">
+    <EdSection hint="Uma estimativa para orientar a meta da dieta; não substitui um nutricionista.">
       <p className="field-label sub">Sexo</p>
       <div className="chips">
         {SEXOS.map(([k, label]) => (
@@ -84,6 +109,8 @@ export function CaloriesSection() {
             </span>
           </div>
 
+          <details className="kcal-details">
+            <summary>Ver como foi calculado</summary>
           <dl className="facts">
             <div>
               <dt>Gasto em repouso</dt>
@@ -114,6 +141,7 @@ export function CaloriesSection() {
               </div>
             )}
           </dl>
+          </details>
 
           {r.limitada && (
             <p className="kcal-warn">

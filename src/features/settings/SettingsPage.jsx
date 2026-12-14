@@ -8,7 +8,7 @@ import { BackupButtons } from '../backup/BackupButtons.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
-import { CaloriesSection } from '../calories/CaloriesSection.jsx';
+import { CaloriesSummary } from '../calories/CaloriesSection.jsx';
 import { ImportSection } from '../import/ImportSection.jsx';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
@@ -74,7 +74,7 @@ export default function SettingsPage() {
         </div>
       </EdSection>
 
-      <CaloriesSection />
+      <CaloriesSummary />
 
       <ImportSection />
 

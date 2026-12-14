@@ -998,3 +998,27 @@ a.add-btn { text-decoration: none; }
   background: color-mix(in srgb, var(--amber) 12%, transparent); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); }
 .imp-warn p { margin: 0; font-weight: 600; color: var(--amber); }
 .import-empty { margin: 0; font-size: .9rem; color: var(--danger); }
+
+/* ---------- Telas mais enxutas ---------- */
+
+/* Subpáginas: a barra com voltar e título é o topo, e fica presa ao rolar */
+main.sub { padding-top: 0; }
+main.sub > .ed-bar {
+  position: sticky; top: 0; z-index: 5; margin: 0 -18px 14px; padding: 10px 18px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
+
+/* Topo do dia: sem setas, "Hoje, 13 de dezembro" numa linha */
+.date-sub .date-rel { font-family: var(--body); font-style: normal; font-size: inherit; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--accent); }
+.dateline { margin-top: 2px; }
+
+/* Editor do treino: exercícios em linhas */
+.ex-series { flex: none; font-family: var(--display); font-weight: 600; color: var(--accent); white-space: nowrap; }
+.food-row .ed-thumb { width: 36px; height: 36px; flex: none; }
+.food-edit .ed-check { margin-top: 12px; }
+.food-edit > .f:first-child { margin-top: 0; }
+
+/* Calorias: detalhes do cálculo recolhidos */
+.kcal-details { margin-top: 10px; }
+.kcal-details summary { cursor: pointer; padding: 8px 0; font-size: .9rem; font-weight: 600; color: var(--accent); }
