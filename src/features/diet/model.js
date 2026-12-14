@@ -1,7 +1,7 @@
 // Ficha de dieta: formato salvo e cálculos de calorias. Funções puras, sem React.
 //
 // {
-//   v: 1, metaKcal: 1400, nota: 'Valores aproximados',
+//   v: 2, metaKcal: 1400, nota: 'Valores aproximados',
 //   refeicoes: [
 //     { id, tipo: 'refeicao', titulo, kcal (valor antigo fixo ou null), notas: [],
 //       base: [Item],                       // vai em todas as opções
@@ -14,16 +14,26 @@
 // Item  = { id, texto, kcal, alimento?: { fonte, nome, kcal100, gramas } }
 // Caixa = { id, label, kcal, obs, conta }   (conta: id de um contador que ela soma)
 
-export const DIET_VERSION = 1;
+export const DIET_VERSION = 2;
+
+/** Contador de frutas do dia (toca no quadradinho de quantas comeu). */
+export const fruitCounter = () => ({
+  id: 'frutas', tipo: 'contador', titulo: 'Frutas do dia', notas: [], kcalCada: 65, max: 8, idealMin: 2, idealMax: 3,
+});
 
 /** Garante os campos esperados numa ficha salva (versões antigas, backup editado à mão). */
 export function normalizeDiet(d) {
   const arr = (v) => (Array.isArray(v) ? v : []);
+  const refeicoes = arr(d?.refeicoes);
+  // v2: fichas salvas antes ganham o contador de frutas uma vez (se apagado depois, não volta)
+  if ((Number(d?.v) || 1) < 2 && !refeicoes.some((m) => m.tipo === 'contador' && /fruta/i.test(m.titulo || m.id))) {
+    refeicoes.push(fruitCounter());
+  }
   return {
     v: DIET_VERSION,
     metaKcal: Number(d?.metaKcal) || 1400,
     nota: d?.nota || '',
-    refeicoes: arr(d?.refeicoes).map((m) =>
+    refeicoes: refeicoes.map((m) =>
       m.tipo === 'contador'
         ? { notas: [], kcalCada: 0, max: 8, idealMin: null, idealMax: null, ...m }
         : {
@@ -67,6 +77,7 @@ export function emptyDiet(metaKcal = 1400, nota = 'Valores aproximados') {
       meal('almoco', 'Almoço', 'Almocei'),
       meal('lanche', 'Lanche da tarde', 'Lanchei'),
       meal('jantar', 'Jantar', 'Jantei'),
+      fruitCounter(),
     ],
   };
 }

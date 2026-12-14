@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { fmt } from '../../../core/dates.js';
 import { uid } from '../../../core/text.js';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
-import { MealIcon, Pencil, Plus, Search } from '../../../ui/icons.jsx';
+import { ArrowDown, MealIcon, Pencil, Plus } from '../../../ui/icons.jsx';
 import { DataCard } from '../../backup/DataCard.jsx';
 import { dietStore, updateMeal } from '../store.js';
 import { baseKcal, optionKcal, usesFixed } from '../model.js';
@@ -104,7 +104,7 @@ function resumo(m) {
   const lo = Math.min(...ks);
   const hi = Math.max(...ks);
   const kcal = hi ? (lo === hi ? `~${fmt(lo)} kcal` : `${fmt(lo)}–${fmt(hi)} kcal`) : 'sem calorias';
-  return n > 1 ? `${n} opções · ${kcal}` : kcal;
+  return n > 1 ? `${n} variações · ${kcal}` : kcal;
 }
 
 /* ---------- Refeição ---------- */
@@ -113,40 +113,39 @@ function MealEditor({ meal, diet }) {
   const set = (fn) => updateMeal(meal.id, fn);
   const counters = diet.refeicoes.filter((m) => m.tipo === 'contador');
   const [principal, ...outras] = meal.marcar;
+  const temVariacoes = meal.opcoes.length > 0;
 
   const addOption = () =>
     set((m) => {
-      m.opcoes.push({ id: uid('o'), nome: `Opção ${m.opcoes.length + 1}`, kcal: null, itens: [], extras: [] });
+      m.opcoes.push({ id: uid('o'), nome: `Variação ${m.opcoes.length + 1}`, kcal: null, itens: [], extras: [] });
     });
 
   return (
     <>
       <EditorBar back="#dieta/editar" title={meal.titulo || 'Refeição'} sub={resumo(meal)} />
 
-      <EdSection>
-        <TextField label="Nome da refeição" value={meal.titulo} onChange={(v) => set((m) => { m.titulo = v; })} />
-        <TextField
-          label="Observações (uma por linha)"
-          multiline
-          value={meal.notas.join('\n')}
-          onChange={(v) => set((m) => { m.notas = v.split('\n'); })}
+      <EdSection
+        title="Alimentos"
+        actions={<span className="sec-kcal">{fmt(baseKcal(meal))} kcal</span>}
+        hint={temVariacoes ? 'Entram em todas as variações abaixo.' : undefined}
+      >
+        <FoodList
+          items={meal.base}
+          onChange={(list) => set((m) => { m.base = list; })}
+          empty="Nenhum alimento ainda. Toque em Adicionar alimento para buscar ou digitar."
         />
+        {usesFixed(meal.kcal, meal.base) && <LegacyKcal kcal={meal.kcal} onClear={() => set((m) => { m.kcal = null; })} />}
       </EdSection>
 
       <EdSection
-        title="Sempre nesta refeição"
-        hint={meal.opcoes.length ? 'Vale para todas as opções abaixo.' : 'Alimentos da refeição.'}
+        title="Variações do cardápio"
+        hint="Opcional. Para alternar entre cardápios, ex.: Tapioca ou Cuscuz. No dia, você escolhe qual comeu."
       >
-        <ItemsEditor items={meal.base} onChange={(list) => set((m) => { m.base = list; })} />
-        <KcalTotal kcal={baseKcal(meal)} legacy={usesFixed(meal.kcal, meal.base)} onClear={() => set((m) => { m.kcal = null; })} />
-      </EdSection>
-
-      <EdSection title="Opções para escolher" hint="Ex.: tipos de proteína ou de café da manhã. Com uma opção só, ela vira o cardápio fixo.">
         {meal.opcoes.length > 1 && (
           <TextField
             label="Nome da escolha"
             value={meal.rotulo}
-            placeholder="Opção"
+            placeholder="Ex.: Proteína"
             onChange={(v) => set((m) => { m.rotulo = v; })}
           />
         )}
@@ -155,31 +154,41 @@ function MealEditor({ meal, diet }) {
           return (
             <div className="ed-box" key={o.id}>
               <div className="ed-box-head">
-                <TextField label={`Opção ${i + 1}`} value={o.nome} onChange={(v) => setOpt((x) => { x.nome = v; })} />
+                <TextField label={`Variação ${i + 1}`} value={o.nome} onChange={(v) => setOpt((x) => { x.nome = v; })} />
                 <RowActions
                   list={meal.opcoes}
                   index={i}
                   onChange={(list) => set((m) => { m.opcoes = list; })}
-                  confirmDelete={`Apagar a opção "${o.nome}"?`}
+                  confirmDelete={`Apagar a variação "${o.nome}"?`}
                 />
               </div>
-              <ItemsEditor items={o.itens} onChange={(list) => setOpt((x) => { x.itens = list; })} />
-              <KcalTotal kcal={optionKcal(o)} legacy={usesFixed(o.kcal, o.itens)} onClear={() => setOpt((x) => { x.kcal = null; })} />
-              <p className="field-label sub">Extras para marcar nesta opção</p>
+              <p className="box-kcal">{fmt(optionKcal(o))} kcal nesta variação</p>
+              <FoodList items={o.itens} onChange={(list) => setOpt((x) => { x.itens = list; })} empty="Sem alimentos nesta variação." />
+              {usesFixed(o.kcal, o.itens) && <LegacyKcal kcal={o.kcal} onClear={() => setOpt((x) => { x.kcal = null; })} />}
+              <p className="field-label sub">Extras desta variação</p>
               <ChecksEditor checks={o.extras} counters={counters} onChange={(list) => setOpt((x) => { x.extras = list; })} />
             </div>
           );
         })}
         <div className="ed-actions">
-          <AddButton icon={<Plus size={18} />} onClick={addOption}>Opção</AddButton>
+          <AddButton icon={<Plus size={18} />} onClick={addOption}>Adicionar variação</AddButton>
         </div>
       </EdSection>
 
-      <EdSection title="Para marcar no dia">
+      <EdSection title="Extras para marcar" hint="Opcional. Cada extra vira uma caixinha no card, ex.: salada, sobremesa, whey.">
+        <ChecksEditor
+          checks={outras}
+          counters={counters}
+          onChange={(list) => set((m) => { m.marcar = [m.marcar[0] || newCheck('Fiz a refeição'), ...list]; })}
+        />
+      </EdSection>
+
+      <EdSection title="Detalhes">
+        <TextField label="Nome da refeição" value={meal.titulo} onChange={(v) => set((m) => { m.titulo = v; })} />
         <TextField
-          label="Botão principal"
+          label="Texto do botão de feito"
           value={principal?.label}
-          placeholder="Fiz a refeição"
+          placeholder="Ex.: Almocei"
           onChange={(v) =>
             set((m) => {
               if (m.marcar[0]) m.marcar[0].label = v;
@@ -187,36 +196,33 @@ function MealEditor({ meal, diet }) {
             })
           }
         />
-        <p className="field-label sub">Complementos (salada, fruta, extras)</p>
-        <ChecksEditor
-          checks={outras}
-          counters={counters}
-          onChange={(list) => set((m) => { m.marcar = [m.marcar[0] || newCheck('Fiz a refeição'), ...list]; })}
+        <TextField
+          label="Observações (uma por linha)"
+          multiline
+          value={meal.notas.join('\n')}
+          onChange={(v) => set((m) => { m.notas = v.split('\n'); })}
         />
       </EdSection>
     </>
   );
 }
 
-/** Total de calorias de uma lista: sempre a soma dos alimentos (ou o valor antigo fixo, até haver alimentos com kcal). */
-function KcalTotal({ kcal, legacy, onClear }) {
+/** Valor fixo de calorias de fichas antigas: vale até haver alimentos com calorias. */
+function LegacyKcal({ kcal, onClear }) {
   return (
     <p className="kcal-total">
-      Total: <b>{fmt(kcal)} kcal</b>
-      {legacy ? (
-        <>
-          {' '}(valor fixo antigo; some ao adicionar alimentos com calorias){' '}
-          <button type="button" className="link-btn" onClick={onClear}>Zerar</button>
-        </>
-      ) : (
-        ' (soma dos alimentos)'
-      )}
+      Usando o valor fixo antigo de <b>{fmt(kcal)} kcal</b>; some ao adicionar alimentos com calorias.{' '}
+      <button type="button" className="link-btn" onClick={onClear}>Zerar</button>
     </p>
   );
 }
 
-/** Lista de alimentos/itens com kcal; os que vieram da busca recalculam pelas gramas. */
-function ItemsEditor({ items, onChange }) {
+const foodName = (it) => it.alimento?.nome || it.texto || 'Sem nome';
+const foodSub = (it) => (it.alimento ? `${fmt(it.alimento.gramas || 0)} g · ${it.alimento.fonte}` : 'digitado à mão');
+
+/** Alimentos de uma lista: linhas simples (nome, quantidade, kcal); tocar abre a edição. */
+function FoodList({ items, onChange, empty }) {
+  const [open, setOpen] = useState(null);
   const [busca, setBusca] = useState(false);
   const setItem = (id, fn) => onChange(items.map((it) => (it.id === id ? fn({ ...it }) || it : it)));
 
@@ -230,39 +236,72 @@ function ItemsEditor({ items, onChange }) {
       return x;
     });
 
+  const move = (i, d) => {
+    const next = [...items];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    onChange(next);
+  };
+
   return (
-    <div className="ed-items">
-      {items.map((it, i) => (
-        <div className="ed-food" key={it.id}>
-          <TextField
-            className="grow"
-            value={it.texto}
-            placeholder="Ex.: 1 ovo cozido"
-            aria-label="Item"
-            onChange={(v) => setItem(it.id, (x) => { x.texto = v; return x; })}
-          />
-          <div className="ed-food-nums">
-            {it.alimento && (
-              <NumberField value={it.alimento.gramas} onChange={(g) => setGramas(it, g)} suffix="g" aria-label="Gramas" />
-            )}
-            <NumberField
-              value={it.kcal}
-              onChange={(v) => setItem(it.id, (x) => { x.kcal = v; return x; })}
-              suffix="kcal"
-              placeholder="—"
-              aria-label="Calorias"
-            />
-            <RowActions list={items} index={i} onChange={onChange} />
-          </div>
-          {it.alimento && <span className="ed-src">{it.alimento.fonte} · {fmt(Math.round(it.alimento.kcal100))} kcal/100 g</span>}
-        </div>
-      ))}
-      <div className="ed-actions">
-        <AddButton icon={<Search size={18} />} onClick={() => setBusca(true)}>Buscar alimento</AddButton>
-        <AddButton icon={<Plus size={18} />} onClick={() => onChange([...items, { id: uid('i'), texto: '', kcal: null }])}>
-          Item manual
-        </AddButton>
-      </div>
+    <div className="foods">
+      {items.length === 0 && <p className="foods-empty">{empty}</p>}
+      {items.length > 0 && (
+        <ul className="food-list">
+          {items.map((it, i) => {
+            const isOpen = open === it.id;
+            return (
+              <li key={it.id} className={'food' + (isOpen ? ' open' : '')}>
+                <button type="button" className="food-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : it.id)}>
+                  <span className="food-main">
+                    <b>{foodName(it)}</b>
+                    <small>{foodSub(it)}</small>
+                  </span>
+                  <span className="food-k">
+                    {it.kcal != null && it.kcal !== '' ? <>{fmt(Math.round(it.kcal))}<small> kcal</small></> : <small>sem kcal</small>}
+                  </span>
+                  <ArrowDown size={18} className="food-chev" />
+                </button>
+                {isOpen && (
+                  <div className="food-edit">
+                    <div className="ed-grid">
+                      {it.alimento && (
+                        <NumberField label="Quantidade" value={it.alimento.gramas} onChange={(g) => setGramas(it, g)} suffix="g" />
+                      )}
+                      <NumberField
+                        label="Calorias"
+                        value={it.kcal}
+                        onChange={(v) => setItem(it.id, (x) => { x.kcal = v; return x; })}
+                        suffix="kcal"
+                      />
+                    </div>
+                    <TextField
+                      label={it.alimento ? 'Como aparece no card' : 'Alimento'}
+                      value={it.texto}
+                      placeholder="Ex.: 1 ovo cozido"
+                      onChange={(v) => setItem(it.id, (x) => { x.texto = v; return x; })}
+                    />
+                    {it.alimento && <p className="ed-src">{it.alimento.fonte} · {fmt(Math.round(it.alimento.kcal100))} kcal em 100 g</p>}
+                    <div className="food-actions">
+                      <button type="button" className="link-btn" disabled={i === 0} onClick={() => move(i, -1)}>Subir</button>
+                      <button type="button" className="link-btn" disabled={i === items.length - 1} onClick={() => move(i, 1)}>Descer</button>
+                      <button
+                        type="button"
+                        className="link-btn danger"
+                        onClick={() => { onChange(items.filter((x) => x.id !== it.id)); setOpen(null); }}
+                      >
+                        Remover
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <button type="button" className="add-food-btn" onClick={() => setBusca(true)}>
+        <Plus size={18} /> Adicionar alimento
+      </button>
       {busca && <FoodSearch onPick={(it) => onChange([...items, it])} onClose={() => setBusca(false)} />}
     </div>
   );
@@ -304,7 +343,7 @@ function ChecksEditor({ checks, counters, onChange }) {
         </div>
       ))}
       <div className="ed-actions">
-        <AddButton icon={<Plus size={18} />} onClick={() => onChange([...checks, newCheck()])}>Caixa</AddButton>
+        <AddButton icon={<Plus size={18} />} onClick={() => onChange([...checks, newCheck()])}>Adicionar extra</AddButton>
       </div>
     </div>
   );

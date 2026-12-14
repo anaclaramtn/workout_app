@@ -64,14 +64,6 @@ export const Moon = (p) => (
   </Svg>
 );
 
-/* Molhos: galheteiro */
-export const Leaf = (p) => (
-  <Svg {...p}>
-    <path d="M10 3h4M10.5 3v4L7 11v10h10V11l-3.5-4V3" />
-    <path d="M7 15h10" />
-  </Svg>
-);
-
 /* Refeições: o sol ao longo do dia */
 export const Coffee = (p) => ( // nascer do sol
   <Svg {...p}>

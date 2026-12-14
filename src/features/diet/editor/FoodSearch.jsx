@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { fmt } from '../../../core/dates.js';
 import { uid } from '../../../core/text.js';
 import { Sheet } from '../../../ui/Sheet.jsx';
-import { NumberField } from '../../../ui/form.jsx';
-import { Search } from '../../../ui/icons.jsx';
+import { NumberField, TextField } from '../../../ui/form.jsx';
+import { Chip } from '../../../ui/controls.jsx';
+import { Pencil, Search } from '../../../ui/icons.jsx';
 import { kcalFor, searchOpenFoodFacts, searchTaco } from '../nutrition/index.js';
 
 /**
  * Busca um alimento (TACO + Open Food Facts), escolhe a quantidade em gramas
- * e devolve um item pronto para a ficha: { id, texto, kcal, alimento }.
+ * e devolve um item pronto para a ficha: { id, texto, kcal, alimento }. Também aceita
+ * um alimento digitado à mão: { id, texto, kcal }.
  */
 export function FoodSearch({ onPick, onClose }) {
   const [q, setQ] = useState('');
@@ -16,11 +18,12 @@ export function FoodSearch({ onPick, onClose }) {
   const [off, setOff] = useState({ state: 'idle', list: [] });
   const [sel, setSel] = useState(null);
   const [gramas, setGramas] = useState(100);
+  const [manual, setManual] = useState(null); // { nome, kcal } quando digitando à mão
   const input = useRef(null);
 
   useEffect(() => {
     input.current?.focus();
-  }, [sel]);
+  }, [sel, manual]);
 
   // TACO: local e instantâneo
   useEffect(() => {
@@ -63,29 +66,69 @@ export function FoodSearch({ onPick, onClose }) {
     close();
   };
 
+  const addManual = (close) => {
+    onPick({ id: uid('i'), texto: manual.nome.trim(), kcal: manual.kcal });
+    close();
+  };
+
   const Result = ({ f }) => (
     <button type="button" className="result" onClick={() => { setSel(f); setGramas(100); }}>
       <span className="r-main">
         <span className="r-name">{f.nome}</span>
-        <span className="r-sub">{[f.marca, f.fonte].filter(Boolean).join(' · ')}</span>
+        {f.marca && <span className="r-sub">{f.marca}</span>}
       </span>
       <span className="r-k">{fmt(Math.round(f.kcal100))} kcal<small>/100 g</small></span>
     </button>
   );
 
+  const back = (
+    <button type="button" className="link-btn sheet-back" onClick={() => { setSel(null); setManual(null); }}>
+      ← Voltar à busca
+    </button>
+  );
+
+  let title = 'Adicionar alimento';
+  let sub = 'Busque pelo nome ou digite à mão';
+  if (sel) [title, sub] = ['Quanto?', sel.marca ? `${sel.nome} (${sel.marca})` : sel.nome];
+  if (manual) [title, sub] = ['Digitar à mão', 'Para o que não aparece na busca'];
+
   return (
-    <Sheet title={sel ? 'Quantidade' : 'Buscar alimento'} sub={sel ? sel.nome : 'Calorias por 100 g'} onClose={onClose}>
+    <Sheet title={title} sub={sub} onClose={onClose}>
       {(close) =>
         sel ? (
           <div className="portion">
-            <NumberField label="Quantas gramas?" value={gramas} onChange={setGramas} suffix="g" />
+            {back}
+            <p className="field-label sub">Quantidade</p>
+            <div className="chips">
+              {[50, 100, 150, 200, 300].map((g) => (
+                <Chip key={g} pressed={gramas === g} onClick={() => setGramas(g)}>{g} g</Chip>
+              ))}
+            </div>
+            <NumberField label="Ou digite" value={gramas} onChange={setGramas} suffix="g" />
             <p className="portion-k">
               <b>{fmt(kcalFor(sel, gramas))} kcal</b> <span>({fmt(Math.round(sel.kcal100))} kcal em 100 g)</span>
             </p>
-            <div className="ed-actions">
-              <button type="button" className="add-btn" onClick={() => setSel(null)}>Voltar à busca</button>
-              <button type="button" className="cta small" disabled={!gramas} onClick={() => add(close)}>Adicionar</button>
-            </div>
+            <button type="button" className="cta" disabled={!gramas} onClick={() => add(close)}>Adicionar à refeição</button>
+          </div>
+        ) : manual ? (
+          <div className="portion">
+            {back}
+            <TextField
+              label="Alimento"
+              value={manual.nome}
+              placeholder="Ex.: 1 colher de azeite"
+              onChange={(v) => setManual((m) => ({ ...m, nome: v }))}
+            />
+            <NumberField
+              label="Calorias"
+              value={manual.kcal}
+              onChange={(v) => setManual((m) => ({ ...m, kcal: v }))}
+              suffix="kcal"
+              placeholder="Opcional"
+            />
+            <button type="button" className="cta" disabled={!manual.nome.trim()} onClick={() => addManual(close)}>
+              Adicionar à refeição
+            </button>
           </div>
         ) : (
           <>
@@ -101,14 +144,20 @@ export function FoodSearch({ onPick, onClose }) {
               />
             </div>
 
+            <button type="button" className="manual-btn" onClick={() => setManual({ nome: q.trim(), kcal: null })}>
+              <Pencil size={16} /> Não achou? Digitar à mão
+            </button>
+
+            {!q.trim() && <p className="r-empty">Digite o nome do alimento para ver as calorias.</p>}
+
             {q.trim() && (
               <div className="results">
-                <p className="field-label">Alimentos básicos · TACO</p>
-                {taco.length ? taco.map((f) => <Result key={f.id} f={f} />) : <p className="r-empty">Nada encontrado na TACO.</p>}
+                <p className="field-label">Alimentos comuns</p>
+                {taco.length ? taco.map((f) => <Result key={f.id} f={f} />) : <p className="r-empty">Nada encontrado aqui.</p>}
 
-                <p className="field-label">Produtos · Open Food Facts</p>
+                <p className="field-label">Produtos de marca</p>
                 {off.state === 'loading' && <p className="r-empty">Buscando…</p>}
-                {off.state === 'error' && <p className="r-empty">{off.msg}. Use os alimentos da TACO acima.</p>}
+                {off.state === 'error' && <p className="r-empty">{off.msg}. Use os alimentos comuns acima.</p>}
                 {off.state === 'idle' && <p className="r-empty">Digite pelo menos 3 letras.</p>}
                 {off.state === 'ok' &&
                   (off.list.length ? off.list.map((f) => <Result key={f.id} f={f} />) : <p className="r-empty">Nenhum produto encontrado.</p>)}

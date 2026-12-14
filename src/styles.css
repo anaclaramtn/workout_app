@@ -272,6 +272,7 @@
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; font-size: 100%; }
+html[data-text="pequeno"] { font-size: 93.75%; }
 html[data-text="grande"] { font-size: 112.5%; }
 body {
   margin: 0;
@@ -563,18 +564,6 @@ main { padding: 16px 18px calc(48px + env(safe-area-inset-bottom)); }
 .rest h2 { font-size: 1.7rem; }
 .rest p { font-family: var(--display); font-style: italic; color: var(--muted); }
 
-/* ---------- Molhos (fim da Dieta) ---------- */
-.block { margin-top: 30px; }
-.block-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.block-head h2 { font-size: 1.3rem; }
-.sauce { padding: 14px 16px; }
-.sauce-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.sauce-head h3 { font-size: 1.05rem; }
-.md { margin-top: 6px; color: var(--muted); font-size: .92rem; }
-.md > :first-child { margin-top: 0; }
-.md > :last-child { margin-bottom: 0; }
-.md ul, .md ol { padding-left: 20px; }
-
 /* ---------- Folha (fotos, buscas) ---------- */
 body:has(dialog[open]) { overflow: hidden; }
 dialog.sheet {
@@ -746,7 +735,7 @@ header.top.slim { padding-bottom: 0; }
 
 /* ---------- Cor em destaque: a cor escolhida aparece no app todo ---------- */
 .brand, .date-main, .fuel-num b, .w-title, .sec-num, .reps, .kc, .entry-head h2,
-.tally-info b, .portion-k b, .fuel-stats dd, .block-head h2, .ed-bar h2 { color: var(--accent); }
+.tally-info b, .portion-k b, .fuel-stats dd, .ed-bar h2 { color: var(--accent); }
 .date-sub, .hero .w-sub { color: color-mix(in srgb, var(--accent) 60%, var(--muted)); }
 .sq-btn { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); color: var(--accent); }
 .today-btn, .done-link { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
@@ -868,3 +857,37 @@ a.add-btn { text-decoration: none; }
 .cal-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .cal-stats dd { margin: 0; font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--accent); }
 .cal-stats dt { font-size: .78rem; color: var(--muted); }
+
+/* Editor de refeição: lista de alimentos */
+.sec-kcal { font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.box-kcal { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+.foods { margin-top: 6px; }
+.foods-empty { padding: 14px 0 4px; font-size: .9rem; font-style: italic; color: var(--muted); }
+.food-list { list-style: none; margin: 0; padding: 0; }
+.food { border-bottom: 1px dashed var(--line); }
+.food-row {
+  width: 100%; min-height: 56px; padding: 8px 0; display: flex; align-items: center; gap: 10px;
+  border: 0; background: none; color: var(--text); text-align: left; font: inherit;
+}
+.food-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.food-main b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.food-main small { font-size: .8rem; color: var(--muted); }
+.food-k { font-family: var(--display); font-size: 1.1rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.food-k small { font-family: var(--body); font-size: .75rem; font-weight: 400; color: var(--muted); }
+.food-chev { flex: none; color: var(--faint); transition: transform .2s; }
+.food.open .food-chev { transform: rotate(180deg); }
+.food-edit { padding: 0 0 12px; }
+.food-edit .ed-grid .f { margin-top: 0; }
+.food-actions { display: flex; gap: 18px; margin-top: 12px; }
+.food-actions .link-btn:disabled { opacity: .35; text-decoration: none; }
+.link-btn.danger { color: var(--danger); margin-left: auto; }
+.add-food-btn {
+  width: 100%; min-height: 48px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1.5px solid var(--primary); border-radius: 8px; background: transparent; color: var(--accent); font-weight: 700; font-size: .95rem;
+}
+.manual-btn {
+  display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 2px; padding: 4px 0;
+  border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .88rem;
+}
+.sheet-back { display: inline-block; margin: 2px 0 4px; }
+.portion .cta { margin-top: 16px; }

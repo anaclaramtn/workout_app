@@ -19,6 +19,7 @@ export const COLORS = [
   ['oliva', 'Oliva', '#5a6b1f'],
 ];
 export const TEXT_SIZES = [
+  ['pequeno', 'Pequeno'],
   ['normal', 'Normal'],
   ['grande', 'Grande'],
 ];

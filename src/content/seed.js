@@ -1,14 +1,10 @@
 // Conteúdo padrão (o "modelo" das fichas), lido dos markdowns de assets/ durante o build.
 // A ficha que a pessoa edita no app fica salva no aparelho e parte daqui.
 import { marked } from 'marked';
-import { parseSauce, splitFrontmatter } from './parse.js';
+import { splitFrontmatter } from './parse.js';
 import { slug } from '../core/text.js';
 
-const notReadme = ([path]) => !/\/readme\.md$/i.test(path);
-const sorted = (files) => Object.entries(files).filter(notReadme).sort(([a], [b]) => a.localeCompare(b));
-
 const dietaFile = import.meta.glob('/assets/diet/dieta.md', { query: '?raw', import: 'default', eager: true });
-const sauceFiles = import.meta.glob('/assets/diet/molhos/*.md', { query: '?raw', import: 'default', eager: true });
 
 const dieta = splitFrontmatter(Object.values(dietaFile)[0] || '');
 
@@ -16,8 +12,6 @@ export const seedMeta = {
   kcal: Number(dieta.meta.meta_kcal) || 1400,
   nota: dieta.body.trim(),
 };
-
-export const sauces = sorted(sauceFiles).map(([path, raw]) => parseSauce(raw, path));
 
 /* ---------- Fotos dos exercícios (assets/exercises/<pasta>/) ---------- */
 
