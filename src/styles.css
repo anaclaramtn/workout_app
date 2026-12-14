@@ -1071,10 +1071,6 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .receipt li:not(:has(.lead)) .r-txt::before { content: none; }
 .receipt .r-val { flex: none; margin-left: auto; }
 
-/* Resumo de calorias: barra simples, sem régua nem escala */
-.ruler { height: 10px; margin-top: 12px; border: 0; border-radius: 5px; background: color-mix(in srgb, var(--accent) 12%, var(--line)); overflow: hidden; }
-.ruler i { top: 0; height: 100%; border-radius: 5px; }
-.ruler i::after { display: none; }
 .page-tools { margin-top: 4px; }
 
 /* Treino: "como fazer" vira um ícone ao lado do nome */

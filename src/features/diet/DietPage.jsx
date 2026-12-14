@@ -74,6 +74,11 @@ export default function DietPage({ day, update }) {
         >
           <i />
         </div>
+        <div className="ruler-scale" aria-hidden="true">
+          <span>0</span>
+          <span>{fmt(Math.round(meta / 2))}</span>
+          <span>{fmt(meta)}</span>
+        </div>
         <dl className="fuel-stats">
           <div>
             <dt>refeições</dt>
