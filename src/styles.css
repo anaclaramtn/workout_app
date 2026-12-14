@@ -892,3 +892,9 @@ a.add-btn { text-decoration: none; }
 }
 .sheet-back { display: inline-block; margin: 2px 0 4px; }
 .portion .cta { margin-top: 16px; }
+
+/* Resumo de calorias: margem de erro */
+.fuel-left.ok { color: var(--accent); font-style: normal; font-weight: 600; }
+.fuel-left.warn { color: var(--amber); }
+.ruler.warn i { background: var(--amber); }
+.ruler.over i { background: var(--danger); }

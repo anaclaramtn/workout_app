@@ -1,7 +1,7 @@
 import { fmt } from '../../core/dates.js';
 import { Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
-import { counterTotal, dayKcal, mealState } from './model.js';
+import { calorieStatus, counterTotal, dayKcal, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 
@@ -9,7 +9,8 @@ export default function DietPage({ day, update }) {
   const diet = dietStore.use();
   const meta = diet.metaKcal;
   const total = dayKcal(diet, day);
-  const over = total > meta;
+  const st = calorieStatus(total, meta, diet.margemKcal);
+  const cls = { ok: ' ok', acima: ' warn', muito: ' over' }[st.tipo] || '';
   const pct = Math.min(100, (total / meta) * 100);
 
   const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador' && m.marcar[0]);
@@ -32,12 +33,15 @@ export default function DietPage({ day, update }) {
             <b>{fmt(total)}</b>
             <span>de {fmt(meta)} kcal</span>
           </p>
-          <p className={'fuel-left' + (over ? ' over' : '')}>
-            {over ? `${fmt(total - meta)} acima` : `faltam ${fmt(meta - total)}`}
+          <p className={'fuel-left' + cls}>
+            {st.tipo === 'falta' && `faltam ${fmt(-st.diff)}`}
+            {st.tipo === 'ok' && 'na meta ✓'}
+            {st.tipo === 'acima' && `${fmt(st.diff)} acima`}
+            {st.tipo === 'muito' && `${fmt(st.diff)} acima`}
           </p>
         </div>
         <div
-          className={'ruler' + (over ? ' over' : '')}
+          className={'ruler' + cls}
           style={{ '--p': pct }}
           role="progressbar"
           aria-label="Calorias do dia"
