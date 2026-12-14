@@ -1118,3 +1118,133 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .perf-day small { font-size: .62rem; font-weight: 700; opacity: .8; }
 .perf-stat { margin-top: 6px; font-size: .8rem; font-weight: 600; opacity: .92; }
 .perf-go { flex: none; opacity: .85; }
+
+/* ---------- Modo escuro mais calmo ----------
+   No escuro a cor escolhida fica clara e brilhante; usada em todos os títulos e bordas, polui.
+   Aqui títulos, números e bordas ficam neutros, e a cor fica só no que é ação ou estado:
+   botões, links, aba atual, o que está marcado e as barras de progresso. (O modo claro não muda.) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand,
+  :root:not([data-theme="light"]) .date-main,
+  :root:not([data-theme="light"]) .fuel-num b,
+  :root:not([data-theme="light"]) .w-title,
+  :root:not([data-theme="light"]) .sec-num,
+  :root:not([data-theme="light"]) .kc,
+  :root:not([data-theme="light"]) .entry-head h2,
+  :root:not([data-theme="light"]) .tally-info b,
+  :root:not([data-theme="light"]) .portion-k b,
+  :root:not([data-theme="light"]) .fuel-stats dd,
+  :root:not([data-theme="light"]) .ed-bar h2,
+  :root:not([data-theme="light"]) .kcal-big,
+  :root:not([data-theme="light"]) .kcal-total b,
+  :root:not([data-theme="light"]) .cal-title,
+  :root:not([data-theme="light"]) .cal-stats dd,
+  :root:not([data-theme="light"]) .sec-kcal,
+  :root:not([data-theme="light"]) .food-k,
+  :root:not([data-theme="light"]) .ex-series,
+  :root:not([data-theme="light"]) .imp-list li em,
+  :root:not([data-theme="light"]) .water-title,
+  :root:not([data-theme="light"]) .reps { color: var(--text);}
+  :root:not([data-theme="light"]) .date-sub,
+  :root:not([data-theme="light"]) .hero .w-sub,
+  :root:not([data-theme="light"]) .receipt .r-val,
+  :root:not([data-theme="light"]) .see-ico,
+  :root:not([data-theme="light"]) .rest-icon { color: var(--muted);}
+  :root:not([data-theme="light"]) .sq-btn { border-color: var(--rule); color: var(--text);}
+  :root:not([data-theme="light"]) .day { border-color: var(--line);}
+  :root:not([data-theme="light"]) .day.sel .num { color: var(--text);}
+  :root:not([data-theme="light"]) nav.tabs { border-bottom-color: var(--line);}
+  :root:not([data-theme="light"]) .entry,
+  :root:not([data-theme="light"]) .tl-item.done .entry,
+  :root:not([data-theme="light"]) .card.done { border-color: var(--line); border-top: 1px solid var(--line);}
+  :root:not([data-theme="light"]) .hero { border-top: 1px solid var(--line);}
+  :root:not([data-theme="light"]) .block-sec,
+  :root:not([data-theme="light"]) .block-sec.done { border-left: 1px solid var(--line);}
+  :root:not([data-theme="light"]) .chip { border-color: var(--rule);}
+  :root:not([data-theme="light"]) .done-btn { border-color: var(--rule); color: var(--text); border-width: 1px;}
+  :root:not([data-theme="light"]) .toggle .sq,
+  :root:not([data-theme="light"]) .chk input { border-color: var(--faint);}
+  :root:not([data-theme="light"]) .toggle[aria-pressed="true"] { color: var(--text);}
+  :root:not([data-theme="light"]) .tick { border-color: var(--rule); color: var(--muted);}
+  :root:not([data-theme="light"]) .tick.ideal { border-color: var(--faint);}
+  :root:not([data-theme="light"]) .m-ico,
+  :root:not([data-theme="light"]) .m-icon,
+  :root:not([data-theme="light"]) .pill { border-color: var(--rule); color: var(--muted);}
+  :root:not([data-theme="light"]) .water { border-color: var(--line); background: transparent;}
+  :root:not([data-theme="light"]) .water-ico { background: var(--surface-2); color: var(--muted);}
+  :root:not([data-theme="light"]) .reminder { border-color: var(--line); border-left-color: var(--primary); background: var(--surface);}
+  :root:not([data-theme="light"]) .reminder b { color: var(--text);}
+}
+:root[data-theme="dark"] .brand,
+:root[data-theme="dark"] .date-main,
+:root[data-theme="dark"] .fuel-num b,
+:root[data-theme="dark"] .w-title,
+:root[data-theme="dark"] .sec-num,
+:root[data-theme="dark"] .kc,
+:root[data-theme="dark"] .entry-head h2,
+:root[data-theme="dark"] .tally-info b,
+:root[data-theme="dark"] .portion-k b,
+:root[data-theme="dark"] .fuel-stats dd,
+:root[data-theme="dark"] .ed-bar h2,
+:root[data-theme="dark"] .kcal-big,
+:root[data-theme="dark"] .kcal-total b,
+:root[data-theme="dark"] .cal-title,
+:root[data-theme="dark"] .cal-stats dd,
+:root[data-theme="dark"] .sec-kcal,
+:root[data-theme="dark"] .food-k,
+:root[data-theme="dark"] .ex-series,
+:root[data-theme="dark"] .imp-list li em,
+:root[data-theme="dark"] .water-title,
+:root[data-theme="dark"] .reps { color: var(--text);}
+:root[data-theme="dark"] .date-sub,
+:root[data-theme="dark"] .hero .w-sub,
+:root[data-theme="dark"] .receipt .r-val,
+:root[data-theme="dark"] .see-ico,
+:root[data-theme="dark"] .rest-icon { color: var(--muted);}
+:root[data-theme="dark"] .sq-btn { border-color: var(--rule); color: var(--text);}
+:root[data-theme="dark"] .day { border-color: var(--line);}
+:root[data-theme="dark"] .day.sel .num { color: var(--text);}
+:root[data-theme="dark"] nav.tabs { border-bottom-color: var(--line);}
+:root[data-theme="dark"] .entry,
+:root[data-theme="dark"] .tl-item.done .entry,
+:root[data-theme="dark"] .card.done { border-color: var(--line); border-top: 1px solid var(--line);}
+:root[data-theme="dark"] .hero { border-top: 1px solid var(--line);}
+:root[data-theme="dark"] .block-sec,
+:root[data-theme="dark"] .block-sec.done { border-left: 1px solid var(--line);}
+:root[data-theme="dark"] .chip { border-color: var(--rule);}
+:root[data-theme="dark"] .done-btn { border-color: var(--rule); color: var(--text); border-width: 1px;}
+:root[data-theme="dark"] .toggle .sq,
+:root[data-theme="dark"] .chk input { border-color: var(--faint);}
+:root[data-theme="dark"] .toggle[aria-pressed="true"] { color: var(--text);}
+:root[data-theme="dark"] .tick { border-color: var(--rule); color: var(--muted);}
+:root[data-theme="dark"] .tick.ideal { border-color: var(--faint);}
+:root[data-theme="dark"] .m-ico,
+:root[data-theme="dark"] .m-icon,
+:root[data-theme="dark"] .pill { border-color: var(--rule); color: var(--muted);}
+:root[data-theme="dark"] .water { border-color: var(--line); background: transparent;}
+:root[data-theme="dark"] .water-ico { background: var(--surface-2); color: var(--muted);}
+:root[data-theme="dark"] .reminder { border-color: var(--line); border-left-color: var(--primary); background: var(--surface);}
+:root[data-theme="dark"] .reminder b { color: var(--text);}
+/* ...mas o que está marcado continua com a cor */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tl-item.done .m-ico { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+  :root:not([data-theme="light"]) .done-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"] { border-color: var(--primary);}
+  :root:not([data-theme="light"]) .tick.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+  :root:not([data-theme="light"]) .toggle[aria-pressed="true"] .sq,
+  :root:not([data-theme="light"]) .chk input:checked { background: var(--primary); border-color: var(--primary);}
+  :root:not([data-theme="light"]) .day.sel { border-color: var(--accent);}
+  :root:not([data-theme="light"]) .day.full .num,
+  :root:not([data-theme="light"]) .day.full .dow,
+  :root:not([data-theme="light"]) .day.full.sel .num { color: var(--on-primary);}
+}
+:root[data-theme="dark"] .tl-item.done .m-ico { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+:root[data-theme="dark"] .done-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+:root[data-theme="dark"] .chip[aria-pressed="true"] { border-color: var(--primary);}
+:root[data-theme="dark"] .tick.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary);}
+:root[data-theme="dark"] .toggle[aria-pressed="true"] .sq,
+:root[data-theme="dark"] .chk input:checked { background: var(--primary); border-color: var(--primary);}
+:root[data-theme="dark"] .day.sel { border-color: var(--accent);}
+:root[data-theme="dark"] .day.full .num,
+:root[data-theme="dark"] .day.full .dow,
+:root[data-theme="dark"] .day.full.sel .num { color: var(--on-primary);}
