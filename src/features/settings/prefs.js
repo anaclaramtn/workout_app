@@ -7,17 +7,17 @@ export const THEMES = [
   ['dark', 'Escuro'],
 ];
 export const COLORS = [
-  ['azul', 'Azul', '#1f4e8c'],
-  ['verde', 'Verde', '#1f7a5a'],
-  ['roxo', 'Roxo', '#5b3fa8'],
-  ['rosa', 'Rosa', '#b03a6e'],
-  ['laranja', 'Laranja', '#b5541c'],
-  ['grafite', 'Grafite', '#2f3a4a'],
+  ['marinho', 'Marinho', '#1d3557'],
   ['petroleo', 'Petróleo', '#156b75'],
-  ['indigo', 'Índigo', '#3a3fa0'],
-  ['vinho', 'Vinho', '#8e2433'],
   ['oliva', 'Oliva', '#5a6b1f'],
+  ['mostarda', 'Mostarda', '#86620f'],
+  ['terracota', 'Terracota', '#a0482a'],
+  ['vinho', 'Vinho', '#8e2433'],
+  ['cafe', 'Café', '#5e4130'],
+  ['grafite', 'Grafite', '#2f3a4a'],
 ];
+/** Cores que saíram: quem usava passa para a mais parecida. */
+const OLD_COLORS = { azul: 'marinho', indigo: 'marinho', verde: 'petroleo', roxo: 'vinho', rosa: 'vinho', laranja: 'terracota' };
 export const TEXT_SIZES = [
   ['pequeno', 'Pequeno'],
   ['normal', 'Normal'],
@@ -26,10 +26,10 @@ export const TEXT_SIZES = [
 
 export const prefsStore = createStore(
   'pref:app',
-  () => ({ tema: 'auto', cor: 'azul', texto: 'normal' }),
+  () => ({ tema: 'auto', cor: 'marinho', texto: 'normal' }),
   (p) => ({
     tema: THEMES.some(([k]) => k === p?.tema) ? p.tema : 'auto',
-    cor: COLORS.some(([k]) => k === p?.cor) ? p.cor : 'azul',
+    cor: COLORS.some(([k]) => k === p?.cor) ? p.cor : OLD_COLORS[p?.cor] || 'marinho',
     texto: TEXT_SIZES.some(([k]) => k === p?.texto) ? p.texto : 'normal',
   }),
 );
@@ -40,7 +40,7 @@ export function applyPrefs(p = prefsStore.get()) {
   if (p.tema === 'auto') delete root.dataset.theme;
   else root.dataset.theme = p.tema;
   root.dataset.text = p.texto;
-  if (p.cor === 'azul') delete root.dataset.color;
+  if (p.cor === 'marinho') delete root.dataset.color; // Marinho é o padrão do CSS
   else root.dataset.color = p.cor;
   // Barra do sistema (PWA instalado) com a cor do papel do tema atual
   // (--bg é uma mistura de cores: lê o valor final pintando um elemento de teste)
