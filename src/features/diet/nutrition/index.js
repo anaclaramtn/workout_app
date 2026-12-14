@@ -8,7 +8,19 @@
 import { fold } from '../../../core/text.js';
 
 let taco;
-const loadTaco = () => (taco ||= import('./taco.json').then((m) => m.default.filter((f) => !hiddenRaw(f, m.default))));
+const loadTaco = () =>
+  (taco ||= import('./taco.json').then((m) => [...m.default.filter((f) => !hiddenRaw(f, m.default)), ...EXTRAS]));
+
+/* ---------- O que falta na TACO ----------
+   A TACO só tem leite de vaca em pó (362 kcal/100 g o desnatado). Quem procurava "leite
+   desnatado" para o café ou o shake acabava escolhendo o pó, e 200 ml viravam ~720 kcal.
+   Aqui entra o leite líquido, pela média dos rótulos de leite UHT vendidos no Brasil
+   (por 100 ml, que pesam praticamente 100 g). */
+const EXTRAS = [
+  { n: 'Leite, de vaca, desnatado, líquido', k: 34, p: 3.2, c: 4.8, g: 0.2, fonte: 'Rótulos (média)' },
+  { n: 'Leite, de vaca, semidesnatado, líquido', k: 45, p: 3.1, c: 4.7, g: 1.5, fonte: 'Rótulos (média)' },
+  { n: 'Leite, de vaca, integral, líquido', k: 59, p: 3.0, c: 4.6, g: 3.2, fonte: 'Rótulos (média)' },
+];
 
 /* ---------- Só o que se come pronto ----------
    A TACO traz muitos alimentos crus (arroz cru, frango cru...), com calorias bem diferentes
@@ -39,9 +51,11 @@ export async function searchTaco(query, limit = 25) {
     const name = fold(f.n);
     if (!words.every((w) => name.includes(w))) continue;
     // Prefere nomes que começam com a busca, depois os mais curtos
-    const score = (name.startsWith(words[0]) ? 0 : 100) + name.length;
+    // O pó vai para o fim, a não ser que a busca peça "pó" (leite em pó é raro; o líquido, comum)
+    const po = / po(,|$)/.test(name) && !words.includes('po') ? 50 : 0;
+    const score = (name.startsWith(words[0]) ? 0 : 100) + name.length + po;
     out.push({
-      score, id: 'taco:' + f.n, fonte: 'TACO', nome: f.n, marca: '',
+      score, id: 'taco:' + f.n, fonte: f.fonte || 'TACO', nome: f.n, marca: '',
       kcal100: f.k, proteina: f.p, carbo: f.c, gordura: f.g,
     });
   }

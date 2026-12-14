@@ -167,7 +167,7 @@ export function FoodSearch({ onPick, onClose }) {
 
             <p className="credit">
               Dados: Tabela TACO (NEPA/UNICAMP) e{' '}
-              <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL). Valores aproximados.
+              <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL). Leite líquido pela média dos rótulos. Valores aproximados.
             </p>
           </>
         )
