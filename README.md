@@ -39,7 +39,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 - **Beba água:** no fim da dieta, um lembrete de cerca de 1,5 L por dia para mulheres e 2 L para homens, em bebidas, e, em "Saiba por quê", o que os estudos dizem sobre fome, metabolismo e retenção de líquidos, com as fontes.
 
 ### Treino
-- **Treino do dia:** os exercícios de cada dia da semana, em blocos, com séries e o progresso do dia.
+- **Treino do dia:** os exercícios de cada dia da semana, em blocos, com séries e o progresso do dia. Todo dia de treino começa com "Mobilidade / aquecimento", para marcar quando foi feita.
 - **Como fazer:** fotos e descrição de cada exercício, do catálogo do wger ou da pasta [`assets/exercises/`](assets/exercises/README.md).
 - **Editar pelo app:** "Editar treino" monta a semana, com busca de exercícios no wger.
 

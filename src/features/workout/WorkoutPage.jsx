@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check as CheckIcon, Moon, Pencil } from '../../ui/icons.jsx';
 import { workoutStore } from './store.js';
 import { isEmptyWorkout, sectionsProgress, workoutFor } from './model.js';
+import { Toggle } from '../../ui/controls.jsx';
 import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
 export default function WorkoutPage({ cur, day, update }) {
@@ -72,6 +73,20 @@ export default function WorkoutPage({ cur, day, update }) {
         </button>
       </section>
       {editLink}
+
+      {/* Em todo dia de treino, antes dos blocos: a mobilidade/aquecimento */}
+      <section className={'card block-sec mob' + (day.treino.mob ? ' done' : '')}>
+        <div className="sec-head">
+          <span className="sec-num" aria-hidden="true">00</span>
+          <h3 className="sec-title">Mobilidade / aquecimento</h3>
+          {day.treino.mob && <span className="sec-count ok"><CheckIcon size={14} /> feita</span>}
+        </div>
+        <Toggle
+          pressed={!!day.treino.mob}
+          onClick={() => update((d) => { d.treino.mob = !d.treino.mob; })}
+          label="Fiz a mobilidade e o aquecimento"
+        />
+      </section>
 
       {secoes.map((s, si) => (
         <section className={'card block-sec' + (s.completa ? ' done' : '')} key={s.id}>

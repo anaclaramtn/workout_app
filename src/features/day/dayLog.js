@@ -5,7 +5,7 @@ import { dietProgressItems } from '../diet/model.js';
 import { workoutStore } from '../workout/store.js';
 import { workoutFor } from '../workout/model.js';
 
-const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, ex: {} } });
+const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, mob: false, ex: {} } });
 
 export function loadDay(date) {
   const v = readJSON('d:' + date);
@@ -14,6 +14,7 @@ export function loadDay(date) {
     if (v.dieta && typeof v.dieta === 'object') day.dieta = v.dieta;
     if (v.treino && typeof v.treino === 'object') {
       day.treino.feito = !!v.treino.feito;
+      day.treino.mob = !!v.treino.mob; // mobilidade/aquecimento antes do treino
       if (v.treino.ex && typeof v.treino.ex === 'object') day.treino.ex = v.treino.ex;
     }
   }
