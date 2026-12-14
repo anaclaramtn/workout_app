@@ -1259,3 +1259,5 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 @keyframes week-in-r { from { transform: translateX(40%); opacity: 0; } }
 @keyframes week-in-l { from { transform: translateX(-40%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .week.from-right, .week.from-left { animation: none; } }
+.water-src { line-height: 2.2; }
+.water-src a { padding: 8px 0; }

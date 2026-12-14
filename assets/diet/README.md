@@ -10,6 +10,4 @@ Esta pasta guarda só a meta inicial de calorias. Edite os arquivos `.md`, salve
 ---
 meta_kcal: 1400
 ---
-
-Valores aproximados      ← nota exibida embaixo da barra de calorias
 ```
