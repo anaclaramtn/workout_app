@@ -37,10 +37,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #131312;
-    --bg: color-mix(in srgb, var(--primary) 14%, var(--paper));
-    --surface: color-mix(in srgb, var(--primary) 9%, #1b1b19);
-    --surface-2: color-mix(in srgb, var(--primary) 16%, #252421);
+    --paper: #0d0d0c;
+    --bg: color-mix(in srgb, var(--primary) 4%, var(--paper));
+    --surface: color-mix(in srgb, var(--primary) 4%, #181816);
+    --surface-2: color-mix(in srgb, var(--primary) 8%, #232220);
     --text: #ece7de;
     --muted: #aaa398;
     --faint: #7f796f;
@@ -63,10 +63,10 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #131312;
-  --bg: color-mix(in srgb, var(--primary) 14%, var(--paper));
-  --surface: color-mix(in srgb, var(--primary) 9%, #1b1b19);
-  --surface-2: color-mix(in srgb, var(--primary) 16%, #252421);
+  --paper: #0d0d0c;
+  --bg: color-mix(in srgb, var(--primary) 4%, var(--paper));
+  --surface: color-mix(in srgb, var(--primary) 4%, #181816);
+  --surface-2: color-mix(in srgb, var(--primary) 8%, #232220);
   --text: #ece7de;
   --muted: #aaa398;
   --faint: #7f796f;
