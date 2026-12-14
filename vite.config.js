@@ -28,8 +28,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Meu dia',
-        short_name: 'Meu dia',
+        name: 'Everyday',
+        short_name: 'Everyday',
         description: 'Dieta e treino do dia',
         lang: 'pt-BR',
         start_url: './',

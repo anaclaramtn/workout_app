@@ -17,10 +17,10 @@ export function initBackupInfo() {
 export function exportBackup() {
   const data = {};
   for (const k of allKeys()) if (OURS.test(k) && k !== INFO) data[k] = readJSON(k);
-  const blob = new Blob([JSON.stringify({ app: 'meu-dia', v: 1, data }, null, 1)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'everyday', v: 1, data }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `meu-dia-backup-${today()}.json`;
+  a.download = `everyday-backup-${today()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -31,7 +31,8 @@ export function exportBackup() {
 /** Lê o arquivo e grava as chaves. Devolve quantas foram restauradas. */
 export async function importBackup(file) {
   const json = JSON.parse(await file.text());
-  if (json?.app !== 'meu-dia' || typeof json.data !== 'object') throw new Error('Arquivo não é um backup do Meu dia.');
+  // 'meu-dia': backups salvos antes da troca de nome continuam valendo
+  if (!['everyday', 'meu-dia'].includes(json?.app) || typeof json.data !== 'object') throw new Error('Arquivo não é um backup do Everyday.');
   let n = 0;
   for (const [k, v] of Object.entries(json.data)) {
     if (OURS.test(k) && k !== INFO && v && typeof v === 'object') {

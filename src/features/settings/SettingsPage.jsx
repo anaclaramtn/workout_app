@@ -121,7 +121,7 @@ export default function SettingsPage() {
       </EdSection>
 
       <EdSection title="Sobre">
-        <p className="ed-status">Meu dia: dieta e treino do dia. Valores de calorias são aproximados.</p>
+        <p className="ed-status">Everyday: dieta e treino do dia. Valores de calorias são aproximados.</p>
         <p className="sec-hint">Versão {__APP_VERSION__}</p>
         <p className="credit">
           Alimentos: Tabela TACO (NEPA/UNICAMP) e{' '}

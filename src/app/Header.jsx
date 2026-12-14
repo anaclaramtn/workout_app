@@ -20,7 +20,7 @@ export function Header({ cur, setCur, slim }) {
     <header className={'top' + (slim ? ' slim' : '')}>
       <div className="wrap">
         <div className="top-row">
-          <span className="brand">Meu dia</span>
+          <span className="brand">Everyday</span>
           <div className="top-actions">
             {slim && <span className="slim-note">{slim}</span>}
             {!slim && dd !== 0 && (
