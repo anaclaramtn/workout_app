@@ -6,21 +6,26 @@ import { dietStore } from '../diet/store.js';
 import { baseKcal, fruitCounter, normalizeDiet, optionKcal } from '../diet/model.js';
 import { workoutStore } from '../workout/store.js';
 import { normalizeWorkout } from '../workout/model.js';
-import { copyTemplate, downloadTemplate } from './template.js';
+import { buildTemplate, copyTemplate, downloadTemplate } from './template.js';
+import { calcular, perfilStore } from '../calories/calories.js';
+import { MARGEM_OK } from '../diet/model.js';
 import { DAY_NAMES, fillKcal, parsePlan } from './plan.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 
 /** Configurações: montar a dieta e o treino a partir de um modelo preenchido por uma IA. */
 export function ImportSection() {
+  const perfil = perfilStore.use();
+  const calc = calcular(perfil); // o modelo leva a meta do dia: sem o cálculo, não sai
   const [info, setInfo] = useState(false);
   const [copied, setCopied] = useState(null); // true | false (não deu) | null
   const [open, setOpen] = useState(false);
 
   const copy = async () => {
-    const ok = await copyTemplate();
+    const text = buildTemplate(calc);
+    const ok = await copyTemplate(text);
     setCopied(ok);
-    if (!ok) downloadTemplate();
+    if (!ok) downloadTemplate(text);
     setTimeout(() => setCopied(null), 2500);
   };
 
@@ -44,15 +49,22 @@ export function ImportSection() {
       </p>
       {info && (
         <ol className="info-panel steps">
+          <li>
+            Calcule as suas <b>Calorias do dia</b> (logo acima). O modelo leva essa meta para a IA montar a dieta dentro
+            dela; salada e frutas não contam.
+          </li>
           <li>Toque em <b>Copiar modelo</b> (ou <b>Baixar modelo</b>, para ter o arquivo).</li>
           <li>
             Abra uma IA (ChatGPT, Claude, Gemini…) e cole o modelo. Logo abaixo, cole a sua lista: o que você come em
             cada refeição e o que faz em cada dia de treino, do jeito que estiver escrito.
           </li>
-          <li>Peça: <i>“preencha o modelo com a minha lista”</i>.</li>
+          <li>
+            Peça: <i>“preencha o modelo com a minha lista”</i>. A IA ajusta o que não couber na meta (ex.: fast-food
+            todo dia, porções grandes, tudo junto no café) e explica cada mudança no começo da resposta.
+          </li>
           <li>Copie a resposta da IA, volte aqui e toque em <b>Importar</b>. Cole o texto (ou escolha o arquivo).</li>
           <li>
-            Confira a prévia. Alimentos que vieram sem calorias são procurados na Tabela TACO; os que não forem
+            Confira a prévia: o que a IA mudou e por quê, e se o dia fica dentro da meta. Alimentos que vieram sem calorias são procurados na Tabela TACO; os que não forem
             encontrados ficam sem valor, para você completar em Editar dieta.
           </li>
           <li>
@@ -61,17 +73,28 @@ export function ImportSection() {
           </li>
         </ol>
       )}
+      {!calc && (
+        <p className="imp-lock">
+          Para gerar o modelo, primeiro calcule as suas calorias do dia: a meta vai junto para a IA.{' '}
+          <a className="link-btn" href="#config/calorias">Calcular agora</a>
+        </p>
+      )}
       <div className="ed-actions">
-        <button type="button" className="add-btn" onClick={copy}>
-          <Copy size={18} /> {copied ? 'Modelo copiado' : 'Copiar modelo'}
-        </button>
-        <button type="button" className="add-btn" onClick={downloadTemplate}>
-          <Download size={18} /> Baixar modelo
-        </button>
+        {calc && (
+          <>
+            <button type="button" className="add-btn" onClick={copy}>
+              <Copy size={18} /> {copied ? 'Modelo copiado' : 'Copiar modelo'}
+            </button>
+            <button type="button" className="add-btn" onClick={() => downloadTemplate(buildTemplate(calc))}>
+              <Download size={18} /> Baixar modelo
+            </button>
+          </>
+        )}
         <button type="button" className="add-btn" onClick={() => setOpen(true)}>
           <Upload size={18} /> Importar
         </button>
       </div>
+      {calc && <p className="sec-hint">O modelo vai com a meta de {fmt(calc.meta)} kcal por dia.</p>}
       {copied === false && <p className="sec-hint">Não deu para copiar aqui, então o modelo foi baixado como arquivo.</p>}
       {open && <ImportSheet onClose={() => setOpen(false)} />}
     </EdSection>
@@ -152,10 +175,16 @@ function ImportSheet({ onClose }) {
                 “# Treino: Segunda — Inferiores”.
               </p>
             )}
+            {plan.ajustes.length > 0 && (
+              <div className="imp-ajustes">
+                <p>O que a IA mudou na sua lista</p>
+                <ul>{plan.ajustes.map((a, i) => <li key={i}>{a}</li>)}</ul>
+              </div>
+            )}
             {plan.meals && (
               <>
                 <h3 className="imp-h">Dieta <span>substitui a atual</span></h3>
-                {plan.meta && <p className="imp-meta">Meta: {fmt(plan.meta)} kcal por dia</p>}
+                <DayTotal meals={plan.meals} meta={plan.meta || dietStore.get().metaKcal} />
                 <ul className="imp-list">
                   {plan.meals.map((m) => {
                     const b = baseKcal(m);
@@ -228,5 +257,30 @@ function ImportSheet({ onClose }) {
         )
       }
     </Sheet>
+  );
+}
+
+/** Total do dia (menor e maior combinação de opções) comparado com a meta e a margem. */
+function DayTotal({ meals, meta }) {
+  let min = 0;
+  let max = 0;
+  for (const m of meals) {
+    const ks = m.opcoes.map(optionKcal);
+    min += baseKcal(m) + (ks.length ? Math.min(...ks) : 0);
+    max += baseKcal(m) + (ks.length ? Math.max(...ks) : 0);
+  }
+  const dentro = (k) => Math.abs(k - meta) <= MARGEM_OK;
+  const ok = dentro(min) && dentro(max);
+  return (
+    <p className={'imp-total' + (ok ? ' ok' : ' warn')}>
+      Dia: {min === max ? fmt(min) : `${fmt(min)} a ${fmt(max)}`} kcal · meta {fmt(meta)} kcal
+      <span>
+        {ok
+          ? 'dentro da meta'
+          : max > meta + MARGEM_OK
+            ? 'passa da meta em alguma combinação; ajuste depois em Editar dieta'
+            : 'abaixo da meta em alguma combinação; confira os alimentos sem calorias'}
+      </span>
+    </p>
   );
 }

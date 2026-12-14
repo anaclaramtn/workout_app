@@ -48,7 +48,7 @@ function doneLabel(titulo) {
 }
 
 /**
- * Lê o texto. Devolve { meta, meals, days, avisos } — meals/days ficam null quando o texto
+ * Lê o texto. Devolve { meta, meals, days, avisos, ajustes } — meals/days ficam null quando o texto
  * não tem aquela parte (aí a ficha atual não é mexida).
  */
 export function parsePlan(text) {
@@ -68,8 +68,22 @@ export function parsePlan(text) {
     return id;
   };
 
+  const ajustes = []; // o que a IA disse que mudou na lista
+  let emAjuste = false;
   const lines = String(text).split(/\r?\n/);
   lines.forEach((raw, i) => {
+    const aj = raw.match(/^\s*>\s*\**\s*ajuste\s*:?\**\s*(.+)$/i);
+    if (aj) {
+      emAjuste = !/\(exemplo\)/i.test(aj[1]);
+      if (emAjuste) ajustes.push(clean(aj[1]));
+      return;
+    }
+    // continuação de um ajuste: linha ">" recuada logo abaixo dele
+    if (emAjuste && /^\s*>\s{2,}\S/.test(raw)) {
+      ajustes[ajustes.length - 1] += ' ' + clean(raw.replace(/^\s*>/, ''));
+      return;
+    }
+    emAjuste = false;
     if (/^\s*(>|```|\/\/)/.test(raw)) return;
     const line = clean(raw);
     if (!line || /^[-—–=_*]{3,}$/.test(line)) return;
@@ -176,7 +190,7 @@ export function parsePlan(text) {
     }
   }
 
-  return { meta, meals: meals.length ? meals : null, days, avisos };
+  return { meta, meals: meals.length ? meals : null, days, avisos, ajustes };
 }
 
 /* ---------- Calorias pela TACO ---------- */
