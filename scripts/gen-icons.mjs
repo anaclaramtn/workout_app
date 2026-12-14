@@ -1,12 +1,12 @@
-// Gera os ícones PNG do PWA (anel de progresso, como as bolinhas da semana).
+// Gera os ícones PNG do PWA: anel de progresso verde-oliva sobre preto.
 // Uso: npm run icons
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-const BG = [0x1f, 0x4e, 0x8c];
-const TRACK = [0x5f, 0x86, 0xbd];
-const GREEN = [0x4f, 0xb4, 0x87];
-const WHITE = [0xff, 0xff, 0xff];
+const BG = [0x12, 0x12, 0x10]; // preto
+const TRACK = [0x34, 0x3b, 0x1d]; // oliva bem escuro (parte do anel que falta)
+const GREEN = [0x8f, 0xa1, 0x3a]; // verde-oliva
+const WHITE = [0xd8, 0xdf, 0xb0]; // centro: oliva claro
 
 function colorAt(x, y, s) {
   const dx = x - s / 2, dy = y - s / 2;

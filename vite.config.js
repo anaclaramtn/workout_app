@@ -36,7 +36,7 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f4f1ea',
+        background_color: '#121210', // tela de abertura do app instalado, igual ao fundo do ícone
         theme_color: '#f4f1ea',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
