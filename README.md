@@ -58,7 +58,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 - Tudo fica salvo no `localStorage` do aparelho: não há conta, servidor nem rastreamento.
 - O app começa vazio: a dieta com as refeições sem alimentos e o treino com a semana sem exercícios. Em [`assets/diet/`](assets/diet/README.md) fica só a meta inicial.
 - **Backup:** nas Configurações dá para salvar e restaurar um arquivo com as fichas, as preferências e os dias marcados. Um aviso lembra quando faz tempo desde o último backup.
-- "Esvaziar a ficha", nas Configurações, volta a dieta ou o treino ao começo.
+- "Esvaziar a dieta" e "Esvaziar o treino", nas Configurações, volta a dieta ou o treino ao começo.
 - A internet só é usada para buscar produtos no Open Food Facts e exercícios no wger.
 
 ## Tecnologias
