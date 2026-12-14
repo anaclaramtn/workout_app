@@ -16,6 +16,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 - **Frutas do dia:** um contador na aba Dieta para marcar quantas frutas você comeu (não entra na soma de calorias).
 - **Editar pelo app:** os botões "Editar dieta" e "Editar treino" mudam as fichas direto no celular, com busca de alimentos (calorias da Tabela TACO e do Open Food Facts) e de exercícios (catálogo do wger, com imagens).
 - **Começa vazio:** a dieta começa com as refeições sem alimentos e o treino com a semana sem exercícios. Tudo é montado pelo app. Em [`assets/diet/`](assets/diet/README.md) fica só a meta inicial.
+- **Montar com IA:** nas Configurações, um modelo de texto para colar numa IA junto com a lista do que você come e do seu treino. A resposta é importada com uma prévia antes de substituir, e os alimentos que vierem sem calorias são procurados na Tabela TACO.
 - **Fotos dos exercícios:** uma pasta por exercício em [`assets/exercises/`](assets/exercises/README.md)
 
 As fichas ficam salvas no aparelho. Em "Editar → Esvaziar a ficha" (ou nas Configurações) ela volta a ficar vazia. O backup em arquivo (salvar e restaurar) fica na mesma tela.
@@ -40,6 +41,7 @@ src/
     calendar/   calendário do mês com o progresso de cada dia
     calories/   estimativa das calorias diárias (cálculo + seção das Configurações)
     backup/     salvar e restaurar em arquivo, lembrete de backup, proteção contra limpeza
+    import/     modelo para a IA preencher e importação da dieta e do treino
     settings/   tela de Configurações e preferências de aparência
 ```
 

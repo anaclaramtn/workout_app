@@ -9,6 +9,7 @@ import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
 import { CaloriesSection } from '../calories/CaloriesSection.jsx';
+import { ImportSection } from '../import/ImportSection.jsx';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
@@ -74,6 +75,8 @@ export default function SettingsPage() {
       </EdSection>
 
       <CaloriesSection />
+
+      <ImportSection />
 
       <EdSection title="Dados">
         <p className="ed-status">
