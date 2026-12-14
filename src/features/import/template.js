@@ -31,26 +31,46 @@ export function buildTemplate(r) {
 >   - frutas não entram nas refeições: o app tem um contador de frutas do dia à parte.
 >
 > INSTRUÇÕES PARA A IA
-> 1. Preencha este modelo com a dieta e o treino da lista que está no fim (ou na mensagem).
->    Os exemplos abaixo são só ilustração: troque pelos dados da lista.
-> 2. A dieta precisa caber na meta: a soma de uma refeição de cada tipo (qualquer opção escolhida)
+> 1. No fim desta mensagem a pessoa conta o que come e como treina, do jeito dela: pode ser uma
+>    lista, um texto corrido, frases soltas, áudio transcrito, tudo misturado e sem quantidades.
+>    Exemplos do que pode vir:
+>      "no café costumo comer pão com ovo ou tapioca, às vezes cuscuz com queijo"
+>      "almoço é sempre arroz, feijão e salada, a carne varia entre frango, carne moída e peixe"
+>      "à tarde belisco bolacha" / "janto o que sobrou do almoço" / "fim de semana como pizza"
+>      "faço musculação segunda, quarta e sexta: perna na segunda, braço na quarta..."
+>    Interprete tudo e transforme no formato abaixo. Os exemplos do modelo são só ilustração:
+>    troque pelos dados da pessoa. Não faça perguntas: decida o mais provável e registre a
+>    decisão numa linha "> AJUSTE:" (item 7).
+> 2. Hábitos com alternativas ("ou", "às vezes", "depende do dia", "varia entre") viram OPÇÕES
+>    da refeição ("## Opção: Nome"). O que ela come sempre, em qualquer opção, fica antes da
+>    primeira opção. Ex.: "arroz, feijão e uma carne que varia" → arroz e feijão fixos +
+>    uma opção para cada carne, com "Escolha: Proteína".
+> 3. Monte de 2 a 4 opções por refeição, quando fizer sentido, a partir do que a pessoa contou:
+>    se ela citou só uma coisa para uma refeição, sugira mais 1 ou 2 opções no mesmo estilo
+>    (mesmos tipos de alimento, mesmo preparo, nada que ela não comeria) e avise no AJUSTE.
+> 4. Sem quantidade, use porções caseiras comuns convertidas em gramas (ex.: 1 pão francês = 50 g,
+>    1 concha de feijão = 140 g, 1 filé de frango = 120 g) e ajuste as porções para caber na meta.
+> 5. A dieta precisa caber na meta: a soma de uma refeição de cada tipo (qualquer opção escolhida)
 >    deve ficar entre ${fmt(meta - margem)} e ${fmt(meta + margem)} kcal. Divida a meta entre as refeições.
-> 3. Opções da mesma refeição devem ter calorias parecidas (diferença de até ~50 kcal), para que
+>    Opções da mesma refeição devem ter calorias parecidas (diferença de até ~50 kcal), para que
 >    qualquer escolha mantenha o dia na meta.
-> 4. Se a lista tiver algo que não cabe na meta ou não é saudável para comer todo dia
->    (ex.: fast-food, fritura, refrigerante, doce todos os dias, porções muito grandes),
->    NÃO copie sem pensar: ajuste (troque, diminua a porção, transforme em opção ocasional)
->    e avise.
-> 5. Toda mudança na lista da pessoa tem que ser explícita. No começo da resposta, escreva
->    uma linha "> AJUSTE:" para cada mudança, dizendo o que mudou e por quê. Exemplos:
->    > AJUSTE: Café da manhã: as 5 coisas da lista viraram 3 opções diferentes (Tapioca, Pão com ovo,
->      Iogurte com aveia), porque comer tudo junto daria cerca de 900 kcal, bem acima da meta.
+> 6. Se algo não cabe na meta ou não é saudável para todo dia (ex.: fast-food, fritura,
+>    refrigerante, doce todos os dias, porções muito grandes, "belisco o dia todo"), NÃO copie
+>    sem pensar: ajuste (troque, diminua a porção, transforme em opção ocasional) e avise.
+> 7. Toda mudança, suposição ou sugestão tem que ser explícita. No começo da resposta, escreva
+>    uma linha "> AJUSTE:" para cada uma, dizendo o que foi feito e por quê. Exemplos:
+>    > AJUSTE: Café da manhã: "pão com ovo ou tapioca, às vezes cuscuz" virou 3 opções
+>      (Pão com ovo, Tapioca, Cuscuz com queijo), com porções para dar ~300 kcal cada.
+>    > AJUSTE: Café da manhã: as 5 coisas da lista juntas dariam ~900 kcal, bem acima da meta;
+>      viraram 3 opções diferentes em vez de uma refeição só.
+>    > AJUSTE: Lanche: você citou só iogurte; sugeri também "Pão integral com queijo" no mesmo estilo.
 >    > AJUSTE: Almoço: troquei batata frita por batata cozida (de ~310 para ~130 kcal), porque
 >      fritura todo dia não cabe na meta.
 >    > AJUSTE: Jantar: McDonald's todo dia ficaria em ~1.100 kcal só no jantar; virou uma opção
->      de jantar leve e o lanche ficou como sugestão para 1 vez por semana, fora da ficha.
->    Se não precisou mudar nada, escreva "> AJUSTE: nenhum, a lista já cabia na meta.".
-> 6. Depois das linhas de ajuste, responda só com o modelo preenchido, sem outros comentários
+>      de jantar leve e o lanche ficou como algo ocasional, fora da ficha.
+>    > AJUSTE: Treino: você não disse as séries; usei 3x10 a 3x12, que é o comum para musculação.
+>    Se não precisou mudar nada, escreva "> AJUSTE: nenhum, o que você contou já cabia na meta.".
+> 8. Depois das linhas de ajuste, responda só com o modelo preenchido, sem outros comentários
 >    e sem blocos de código. Linhas que começam com ">" não são importadas pelo app.
 >
 > FORMATO DA DIETA
@@ -74,7 +94,7 @@ export function buildTemplate(r) {
 > "- Exercício | séries | observação", ex.: "- Agachamento livre | 4x10 | carga moderada".
 >   Escreva "principal" na observação do exercício principal do dia.
 >
-> Se a lista tiver só a dieta, apague a parte do treino (e vice-versa).
+> Se a pessoa falar só da dieta, apague a parte do treino (e vice-versa).
 
 > AJUSTE: (exemplo) Café da manhã: pão francês com manteiga e tapioca viraram duas opções, porque juntos passavam da meta.
 
@@ -115,7 +135,8 @@ Escolha: Proteína
 - Supino com halteres | 3x10
 - Remada baixa | 3x12
 
-> MINHA LISTA (cole abaixo o que você come e o seu treino, do jeito que estiver escrito):
+> SOBRE MIM: escreva abaixo, do seu jeito, o que você costuma comer em cada refeição (o que
+> varia, o que é sempre igual, o que come às vezes) e como é o seu treino. Pode ser lista ou texto.
 
 `;
 }

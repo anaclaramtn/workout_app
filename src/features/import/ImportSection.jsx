@@ -55,12 +55,13 @@ export function ImportSection() {
           </li>
           <li>Toque em <b>Copiar modelo</b> (ou <b>Baixar modelo</b>, para ter o arquivo).</li>
           <li>
-            Abra uma IA (ChatGPT, Claude, Gemini…) e cole o modelo. Logo abaixo, cole a sua lista: o que você come em
-            cada refeição e o que faz em cada dia de treino, do jeito que estiver escrito.
+            Abra uma IA (ChatGPT, Claude, Gemini…) e cole o modelo. Logo abaixo, escreva do seu jeito o que você costuma
+            comer em cada refeição e como é o seu treino. Pode ser lista ou texto, ex.: <i>“no café como pão com ovo ou
+            tapioca, às vezes cuscuz”</i>. O que varia vira opções da refeição.
           </li>
           <li>
-            Peça: <i>“preencha o modelo com a minha lista”</i>. A IA ajusta o que não couber na meta (ex.: fast-food
-            todo dia, porções grandes, tudo junto no café) e explica cada mudança no começo da resposta.
+            Peça: <i>“preencha o modelo”</i>. A IA monta as opções, calcula as porções, ajusta o que não couber na meta
+            (ex.: fast-food todo dia, porções grandes) e explica cada mudança e suposição no começo da resposta.
           </li>
           <li>Copie a resposta da IA, volte aqui e toque em <b>Importar</b>. Cole o texto (ou escolha o arquivo).</li>
           <li>
