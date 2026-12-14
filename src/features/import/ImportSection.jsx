@@ -8,7 +8,7 @@ import { workoutStore } from '../workout/store.js';
 import { normalizeWorkout } from '../workout/model.js';
 import { buildTemplate, copyTemplate, downloadTemplate } from './template.js';
 import { calcular, perfilStore } from '../calories/calories.js';
-import { MARGEM_OK } from '../diet/model.js';
+import { margens } from '../diet/model.js';
 import { DAY_NAMES, fillKcal, parsePlan } from './plan.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
@@ -269,7 +269,8 @@ function DayTotal({ meals, meta }) {
     min += baseKcal(m) + (ks.length ? Math.min(...ks) : 0);
     max += baseKcal(m) + (ks.length ? Math.max(...ks) : 0);
   }
-  const dentro = (k) => Math.abs(k - meta) <= MARGEM_OK;
+  const { ok: margem } = margens(meta);
+  const dentro = (k) => Math.abs(k - meta) <= margem;
   const ok = dentro(min) && dentro(max);
   return (
     <p className={'imp-total' + (ok ? ' ok' : ' warn')}>
@@ -277,7 +278,7 @@ function DayTotal({ meals, meta }) {
       <span>
         {ok
           ? 'dentro da meta'
-          : max > meta + MARGEM_OK
+          : max > meta + margem
             ? 'passa da meta em alguma combinação; ajuste depois em Editar dieta'
             : 'abaixo da meta em alguma combinação; confira os alimentos sem calorias'}
       </span>

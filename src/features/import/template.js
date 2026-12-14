@@ -6,6 +6,8 @@
 // O modelo leva a meta de calorias calculada em Configurações → Calorias do dia, então
 // só pode ser copiado/baixado depois desse cálculo.
 
+import { MARGEM_OK_PCT, margens } from '../diet/model.js';
+
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 const kg = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 
@@ -19,11 +21,11 @@ function objetivo(r) {
 /** Monta o modelo com a meta do dia (r = resultado do cálculo de calorias). */
 export function buildTemplate(r) {
   const meta = r.meta;
-  const margem = 100;
+  const margem = margens(meta).ok;
   return `> EVERYDAY: MODELO DE DIETA E TREINO
 >
 > META DA PESSOA: ${fmt(meta)} kcal por dia, para ${objetivo(r)}.
-> (Calculada no app pelo peso, altura, idade e treinos. Margem aceita: ${margem} kcal para cima ou para baixo.)
+> (Calculada no app pelo peso, altura, idade e treinos. Margem aceita: ${MARGEM_OK_PCT}% da meta, ${fmt(margem)} kcal, para cima ou para baixo.)
 > Salada (folhas e legumes crus) e frutas NÃO contam calorias no app:
 >   - salada entra como extra sem calorias ("+ Salada");
 >   - frutas não entram nas refeições: o app tem um contador de frutas do dia à parte.

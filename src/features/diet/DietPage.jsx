@@ -2,7 +2,7 @@ import { fmt } from '../../core/dates.js';
 import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
 import { useState } from 'react';
-import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE, MARGEM_OK, mealState } from './model.js';
+import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 
@@ -57,9 +57,10 @@ export default function DietPage({ day, update }) {
         {info && (
           <p className="fuel-info">
             As calorias dos alimentos são aproximadas (tabelas e porções medidas a olho), então o app considera uma margem de
-            erro. Até {MARGEM_LIMITE} kcal acima ou abaixo da meta, ela conta como cumprida: com até {MARGEM_OK} kcal de
-            diferença a barra fica verde, e entre {MARGEM_OK} e {MARGEM_LIMITE} fica amarela, mostrando a diferença. Só fica
-            vermelha passando mais de {MARGEM_LIMITE} kcal acima.
+            erro proporcional à meta. Até {MARGEM_OK_PCT}% de diferença ({fmt(margens(meta).ok)} kcal na sua meta), para cima ou
+            para baixo, a meta conta como cumprida e a barra fica verde. Entre {MARGEM_OK_PCT}% e {MARGEM_LIMITE_PCT}% (até{' '}
+            {fmt(margens(meta).limite)} kcal), fica amarela, mostrando a diferença. Passando mais de {MARGEM_LIMITE_PCT}% acima, fica
+            vermelha.
           </p>
         )}
         <div

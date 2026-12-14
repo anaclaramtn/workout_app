@@ -17,24 +17,32 @@
 export const DIET_VERSION = 3;
 
 /**
- * Margens de erro das calorias do dia (regra fixa do app): as calorias dos alimentos
- * são aproximadas (tabelas, porções a olho), então pequenas diferenças não contam.
+ * Margens de erro das calorias do dia (regra fixa do app), em porcentagem da meta: as calorias
+ * dos alimentos são aproximadas (tabelas, porções a olho), então pequenas diferenças não contam,
+ * e a folga cresce junto com a meta (100 kcal pesam mais numa meta de 1.300 do que numa de 2.500).
  */
-export const MARGEM_OK = 100; // até isso, para cima ou para baixo: meta cumprida (verde)
-export const MARGEM_LIMITE = 200; // entre as duas: perto da meta (amarelo); além, acima = vermelho
+export const MARGEM_OK_PCT = 7; // até isso, para cima ou para baixo: meta cumprida (verde)
+export const MARGEM_LIMITE_PCT = 12; // entre as duas: perto da meta (amarelo); além, acima = vermelho
+
+/** As duas margens em kcal para uma meta: { ok, limite }. */
+export const margens = (meta) => ({
+  ok: Math.round((meta * MARGEM_OK_PCT) / 100),
+  limite: Math.round((meta * MARGEM_LIMITE_PCT) / 100),
+});
 
 /**
  * Situação do dia em relação à meta:
- *  - 'ok':    diferença de até 100 kcal, para cima ou para baixo (meta cumprida, verde)
- *  - 'perto': diferença entre 100 e 200 kcal (meta cumprida também, amarelo)
- *  - 'muito': mais de 200 kcal acima
- *  - 'falta': mais de 200 kcal abaixo (o dia ainda está em andamento)
+ *  - 'ok':    diferença de até 7% da meta, para cima ou para baixo (meta cumprida, verde)
+ *  - 'perto': diferença entre 7% e 12% (amarelo, mostra a diferença)
+ *  - 'muito': mais de 12% acima (vermelho)
+ *  - 'falta': mais de 12% abaixo (o dia ainda está em andamento)
  */
 export function calorieStatus(total, meta) {
   const diff = total - meta;
   const d = Math.abs(diff);
-  if (d <= MARGEM_OK) return { tipo: 'ok', diff };
-  if (d <= MARGEM_LIMITE) return { tipo: 'perto', diff };
+  const m = margens(meta);
+  if (d <= m.ok) return { tipo: 'ok', diff };
+  if (d <= m.limite) return { tipo: 'perto', diff };
   return { tipo: diff > 0 ? 'muito' : 'falta', diff };
 }
 
