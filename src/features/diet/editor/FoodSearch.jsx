@@ -153,6 +153,7 @@ export function FoodSearch({ onPick, onClose }) {
             {q.trim() && (
               <div className="results">
                 <p className="field-label">Alimentos comuns</p>
+                <p className="r-note">Já prontos (cozidos, grelhados, assados). Crus só os que se comem assim, como frutas e salada.</p>
                 {taco.length ? taco.map((f) => <Result key={f.id} f={f} />) : <p className="r-empty">Nada encontrado aqui.</p>}
 
                 <p className="field-label">Produtos de marca</p>

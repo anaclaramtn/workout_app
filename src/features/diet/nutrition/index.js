@@ -8,7 +8,26 @@
 import { fold } from '../../../core/text.js';
 
 let taco;
-const loadTaco = () => (taco ||= import('./taco.json').then((m) => m.default));
+const loadTaco = () => (taco ||= import('./taco.json').then((m) => m.default.filter((f) => !hiddenRaw(f, m.default))));
+
+/* ---------- Só o que se come pronto ----------
+   A TACO traz muitos alimentos crus (arroz cru, frango cru...), com calorias bem diferentes
+   das do prato pronto: 100 g de arroz cru têm ~360 kcal; cozido, ~128. Eles ficam de fora da
+   busca. Ficam só os crus que se comem assim: frutas, folhas e legumes de salada, aveia,
+   castanhas, coco. */
+const RAW = /(^|, )crua?s?(,|$)/;
+const PREP = /^(crua?s?|cozid[oa]s?|grelhad[oa]s?|assad[oa]s?|frit[oa]s?|refogad[oa]s?|ensopad[oa]s?|cozid[oa]s? .*|.*minutos?)$/;
+/** Nome sem o modo de preparo: "Arroz, tipo 1, cru" e "Arroz, tipo 1, cozido" → "arroz, tipo 1". */
+const baseName = (n) => fold(n).split(',').map((x) => x.trim()).filter((x) => !PREP.test(x)).join(', ');
+/** Comidas que só se comem cozidas, mesmo quando a TACO não tem a versão pronta. */
+const ALWAYS_COOKED = /^(arroz|carne|frango|porco|peru|ovo|atum|corimba|corvina|lambari|pescadinha|porquinho|sardinha|tucunare|macarrao|lasanha|pastel|canjica|grao-de-bico|guandu|mandioca|inhame|cara|batata|milho, verde)\b/;
+let comPreparo;
+function hiddenRaw(f, all) {
+  const n = fold(f.n);
+  if (!RAW.test(n)) return false;
+  comPreparo ||= new Set(all.filter((x) => !RAW.test(fold(x.n))).map((x) => baseName(x.n)));
+  return comPreparo.has(baseName(f.n)) || ALWAYS_COOKED.test(n);
+}
 
 /** Alimentos da TACO que contêm todas as palavras buscadas. */
 export async function searchTaco(query, limit = 25) {
