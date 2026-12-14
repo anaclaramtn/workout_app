@@ -313,10 +313,11 @@ header.top .wrap { padding: 0 18px; }
 .date { display: flex; flex-direction: column; min-width: 0; }
 .date-rel { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
 .date-main {
-  font-size: clamp(2.3rem, 11vw, 3rem); line-height: 1; margin-top: 4px; font-weight: 600;
+  /* line-height com folga e padding embaixo: o overflow (para as reticências) não corta g, q, ç */
+  font-size: clamp(2.3rem, 11vw, 3rem); line-height: 1.15; margin-top: 2px; padding-bottom: .08em; font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.date-sub { font-family: var(--display); font-style: italic; font-size: 1.05rem; color: var(--muted); margin-top: 4px; }
+.date-sub { font-family: var(--display); font-style: italic; font-size: 1.05rem; color: var(--muted); margin-top: 0; }
 .date-nav { display: flex; gap: 6px; padding-bottom: 4px; }
 
 /* Semana: colunas que se enchem de baixo para cima */
