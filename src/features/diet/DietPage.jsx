@@ -56,7 +56,7 @@ export default function DietPage({ day, update }) {
         </div>
         {info && (
           <p className="fuel-info">
-            As calorias dos alimentos são aproximadas (tabelas e porções medidas a olho), então o app considera uma margem de
+            Os valores são aproximados: as calorias dos alimentos vêm de tabelas e as porções são medidas a olho. Por isso o app considera uma margem de
             erro proporcional à meta. Até {MARGEM_OK_PCT}% de diferença ({fmt(margens(meta).ok)} kcal na sua meta), para cima ou
             para baixo, a meta conta como cumprida e a barra fica verde. Entre {MARGEM_OK_PCT}% e {MARGEM_LIMITE_PCT}% (até{' '}
             {fmt(margens(meta).limite)} kcal), fica amarela, mostrando a diferença. Passando mais de {MARGEM_LIMITE_PCT}% acima, fica
@@ -74,11 +74,6 @@ export default function DietPage({ day, update }) {
         >
           <i />
         </div>
-        <div className="ruler-scale" aria-hidden="true">
-          <span>0</span>
-          <span>{fmt(Math.round(meta / 2))}</span>
-          <span>{fmt(meta)}</span>
-        </div>
         <dl className="fuel-stats">
           <div>
             <dt>refeições</dt>
@@ -93,13 +88,11 @@ export default function DietPage({ day, update }) {
         </dl>
       </section>
       <div className="page-tools">
-        {diet.nota && <p className="footnote">{diet.nota}</p>}
         <a className="edit-link" href="#dieta/editar">
           <Pencil size={15} /> Editar dieta
         </a>
       </div>
 
-      {/* O dia como uma linha do tempo: cada refeição é uma parada */}
       <ol className="timeline">
         {diet.refeicoes.map((m) =>
           m.tipo === 'contador' ? (

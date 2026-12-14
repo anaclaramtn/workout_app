@@ -33,14 +33,10 @@ export function ExerciseRow({ ex, guide, checked, onToggle, onOpen }) {
     <>
       <span className="name-row">
         <Inline className="name" text={ex.nome} />
+        {guide && <span className="see-ico" title="Como fazer"><ImageIcon size={15} /></span>}
         {ex.principal && <span className="tag">Principal</span>}
       </span>
       {ex.obs && <Inline className="obs" text={ex.obs} />}
-      {guide && (
-        <span className="see">
-          <ImageIcon size={14} /> como fazer
-        </span>
-      )}
     </>
   );
 
@@ -50,7 +46,7 @@ export function ExerciseRow({ ex, guide, checked, onToggle, onOpen }) {
         <input id={id} type="checkbox" checked={checked} onChange={(e) => onToggle(e.target.checked)} aria-label={ex.nome} />
       </label>
       {guide ? (
-        <button type="button" className="txt chk-open" onClick={onOpen}>{body}</button>
+        <button type="button" className="txt chk-open" aria-label={`${ex.nome}: ver como fazer`} onClick={onOpen}>{body}</button>
       ) : (
         <label className="txt" htmlFor={id}>{body}</label>
       )}

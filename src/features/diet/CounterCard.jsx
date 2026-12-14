@@ -28,9 +28,9 @@ export function CounterCard({ diet, meal, day, setMeal }) {
 
   return (
     <li className={'tl-item' + (ok ? ' done' : '')}>
-      <span className="tl-node" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={18} /></span>
       <section className="entry">
         <div className="entry-head">
+          <span className="m-ico" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={16} /></span>
           <h2>{meal.titulo}</h2>
           {meal.kcalCada > 0 && <span className="kc">{meal.kcalCada}<small> kcal cada</small></span>}
         </div>

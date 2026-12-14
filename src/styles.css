@@ -1034,3 +1034,54 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .imp-total span { font-size: .8rem; font-weight: 400; color: var(--muted); }
 .imp-total.ok span { color: var(--green); font-weight: 600; }
 .imp-total.warn span { color: var(--amber); font-weight: 600; }
+
+/* ---------- Prioridades médias: menos repetição na tela do dia ---------- */
+
+/* Refeições sem a linha do tempo: o ícone vai junto do título e o card usa a largura toda */
+.timeline::before { display: none; }
+.tl-item { display: block; }
+.tl-node { display: none; }
+.entry-head { align-items: center; }
+.entry-head h2 { flex: 1; min-width: 0; }
+.m-ico {
+  flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); color: var(--accent);
+}
+.tl-item.done .m-ico { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* Refeição feita: recolhida numa linha, toque para abrir */
+.entry-head.as-btn { width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.fold-chev { flex: none; color: var(--faint); transition: transform .2s; }
+.entry-head[aria-expanded="true"] .fold-chev { transform: rotate(180deg); }
+.fold-sub { margin: 4px 0 0 38px; font-size: .85rem; color: var(--muted); }
+.tl-item.folded .entry { padding-top: 12px; padding-bottom: 12px; }
+
+/* Opções numa linha só, rolando para o lado */
+.chips.scroll {
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  margin: 0 -16px; padding: 0 16px 2px; scroll-padding: 0 16px;
+}
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chips.scroll .chip { flex: none; }
+.entry .field { margin-top: 10px; }
+
+/* Alimentos: sem pontilhados; as kcal alinhadas à direita */
+.receipt { border-top: 0; padding-top: 0; margin-top: 10px; }
+.receipt li { justify-content: space-between; gap: 12px; }
+.receipt li:not(:has(.lead)) .r-txt::before { content: none; }
+.receipt .r-val { flex: none; margin-left: auto; }
+
+/* Resumo de calorias: barra simples, sem régua nem escala */
+.ruler { height: 10px; margin-top: 12px; border: 0; border-radius: 5px; background: color-mix(in srgb, var(--accent) 12%, var(--line)); overflow: hidden; }
+.ruler i { top: 0; height: 100%; border-radius: 5px; }
+.ruler i::after { display: none; }
+.page-tools { margin-top: 4px; }
+
+/* Treino: "como fazer" vira um ícone ao lado do nome */
+.see-ico { display: inline-grid; place-items: center; color: var(--accent); opacity: .8; }
+.entry-head.as-btn { min-height: 44px; margin: -8px 0; }
+/* O ícone acompanha o fim do nome, mesmo quando o nome quebra de linha */
+.name-row { display: block; }
+.name-row .name { display: inline; }
+.name-row .see-ico { display: inline-block; vertical-align: -2px; margin-left: 5px; }
+.name-row .tag { display: inline-block; margin-left: 6px; vertical-align: 1px; }

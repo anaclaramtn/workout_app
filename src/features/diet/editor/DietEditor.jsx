@@ -62,7 +62,6 @@ function Overview({ diet }) {
       <EdSection title="Meta do dia">
         <div className="ed-grid">
           <NumberField label="Meta diária" value={diet.metaKcal} onChange={(v) => set((d) => { d.metaKcal = v || 0; })} suffix="kcal" />
-          <TextField label="Aviso abaixo do resumo" value={diet.nota} onChange={(v) => set((d) => { d.nota = v; })} placeholder="Ex.: Valores aproximados" />
         </div>
       </EdSection>
 

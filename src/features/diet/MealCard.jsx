@@ -1,8 +1,13 @@
+import { useState } from 'react';
 import { Chip, DoneButton, Inline, Toggle } from '../../ui/controls.jsx';
-import { MealIcon, Plus } from '../../ui/icons.jsx';
+import { ArrowDown, Check, MealIcon, Plus } from '../../ui/icons.jsx';
 import { currentOption, mealKcal } from './model.js';
 
-/** Uma parada da linha do tempo do dia. Os itens aparecem como um cupom, com as kcal na margem. */
+/**
+ * Card de uma refeição do dia: opções, alimentos com as kcal e o botão de feito.
+ * Depois de feita, a refeição se recolhe numa linha (toque para abrir de novo), para o que
+ * ainda falta ficar em destaque.
+ */
 export function MealCard({ diet, meal, ms, setMeal }) {
   const opt = currentOption(meal, ms);
   const { exibir } = mealKcal(meal, ms);
@@ -15,20 +20,39 @@ export function MealCard({ diet, meal, ms, setMeal }) {
   const feito = !!(principal && ms.marcados[principal.id]);
   const secundarias = [...(opt ? opt.extras : []), ...outras];
   const itens = [...meal.base, ...(opt ? opt.itens : [])];
+  const [aberta, setAberta] = useState(false);
+  const recolhida = feito && !aberta;
 
   return (
-    <li className={'tl-item' + (feito ? ' done' : '')}>
-      <span className="tl-node" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={18} /></span>
+    <li className={'tl-item' + (feito ? ' done' : '') + (recolhida ? ' folded' : '')}>
       <section className="entry">
-        <div className="entry-head">
-          <h2>{meal.titulo}</h2>
-          {exibir > 0 && <span className="kc">{exibir}<small> kcal</small></span>}
-        </div>
+        {feito ? (
+          <button type="button" className="entry-head as-btn" aria-expanded={!recolhida} onClick={() => setAberta((v) => !v)}>
+            <span className="m-ico" aria-hidden="true"><Check size={16} /></span>
+            <h2>{meal.titulo}</h2>
+            {exibir > 0 && <span className="kc">{exibir}<small> kcal</small></span>}
+            <ArrowDown size={18} className="fold-chev" />
+          </button>
+        ) : (
+          <div className="entry-head">
+            <span className="m-ico" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={16} /></span>
+            <h2>{meal.titulo}</h2>
+            {exibir > 0 && <span className="kc">{exibir}<small> kcal</small></span>}
+          </div>
+        )}
+        {recolhida && (
+          <p className="fold-sub">
+            Feito{opt && meal.opcoes.length > 1 ? ` · ${opt.nome}` : ''}
+            {secundarias.filter((c) => ms.marcados[c.id]).map((c) => ` · ${c.label}`).join('')}
+          </p>
+        )}
+        {!recolhida && (
+          <>
 
         {meal.opcoes.length > 1 && (
           <div className="field">
-            <p className="field-label">{meal.rotulo || 'Opção'}</p>
-            <div className="chips">
+            {meal.rotulo && <p className="field-label">{meal.rotulo}</p>}
+            <div className="chips scroll">
               {meal.opcoes.map((o) => (
                 <Chip key={o.id} pressed={o.id === opt.id} onClick={() => setMeal(meal, (s) => { s.escolha = o.id; })}>
                   {o.nome}
@@ -44,12 +68,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
             {itens.map((it) => (
               <li key={it.id}>
                 <Inline className="r-txt" text={it.texto} />
-                {it.kcal != null && (
-                  <>
-                    <span className="lead" aria-hidden="true" />
-                    <span className="r-val">{Math.round(it.kcal)}</span>
-                  </>
-                )}
+                {it.kcal != null && <span className="r-val">{Math.round(it.kcal)}</span>}
               </li>
             ))}
           </ul>
@@ -75,6 +94,8 @@ export function MealCard({ diet, meal, ms, setMeal }) {
               <Toggle key={c.id} pressed={!!ms.marcados[c.id]} onClick={() => toggle(c.id)} label={c.label} extra={kc(c)} />
             ))}
           </div>
+        )}
+          </>
         )}
       </section>
     </li>

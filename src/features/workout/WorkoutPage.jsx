@@ -33,7 +33,6 @@ export default function WorkoutPage({ cur, day, update }) {
           <span className="rest-icon"><Moon size={30} /></span>
           <h2>Dia de descanso</h2>
           {w.msg && <p>{w.msg}</p>}
-          {w.phase && <span className="kicker">{w.phase}</span>}
         </section>
         {editLink}
       </>
@@ -43,14 +42,12 @@ export default function WorkoutPage({ cur, day, update }) {
   const secoes = sectionsProgress(w.secoes, day.treino.ex);
   const total = secoes.reduce((t, s) => t + s.meta, 0);
   const marked = secoes.reduce((t, s) => t + Math.min(s.feitos, s.meta), 0);
-  const pct = total ? Math.round((marked / total) * 100) : 0;
   const feito = day.treino.feito;
   const setEx = (id, v) => update((d) => { d.treino.ex[id] = v; });
 
   return (
     <>
       <section className={'card hero' + (feito ? ' done' : '')}>
-        <span className="kicker">{w.phase}</span>
         <h2 className="w-title">{w.titulo}</h2>
         {w.sub && <p className="w-sub">{w.sub}</p>}
 
@@ -61,7 +58,6 @@ export default function WorkoutPage({ cur, day, update }) {
           </div>
           <div className="progress-text">
             <span>{marked} de {total} exercícios</span>
-            <span>{pct}%</span>
           </div>
         </div>
 

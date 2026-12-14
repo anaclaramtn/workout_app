@@ -12,7 +12,6 @@ export function DoneButton({ pressed, onClick, children }) {
     <button type="button" className="done-btn" aria-pressed={pressed} onClick={onClick}>
       <span className="box">{pressed && <CheckIcon size={16} />}</span>
       <Inline text={children} />
-      {pressed && <span className="stamp">feito</span>}
     </button>
   );
 }
