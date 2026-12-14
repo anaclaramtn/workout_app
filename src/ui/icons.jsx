@@ -109,6 +109,12 @@ export const Info = (p) => (
     <path d="M12 11v5M12 7.5v.5" />
   </Svg>
 );
+export const Droplet = (p) => ( // gota de água
+  <Svg {...p}>
+    <path d="M12 3.5c3.2 4 5.5 7.2 5.5 10a5.5 5.5 0 0 1-11 0c0-2.8 2.3-6 5.5-10z" />
+    <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
+  </Svg>
+);
 export const ShareIOS = (p) => ( // compartilhar do iPhone: quadrado com seta para cima
   <Svg {...p}>
     <path d="M12 3v12M8 7l4-4 4 4" />

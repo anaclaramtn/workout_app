@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
+import { WaterNote } from './WaterNote.jsx';
 
 /** +150 kcal / −140 kcal */
 const signed = (n) => `${n > 0 ? '+' : '−'}${fmt(Math.abs(n))} kcal`;
@@ -113,6 +114,8 @@ export default function DietPage({ day, update }) {
           <a className="cta" href="#dieta/editar">Montar a dieta</a>
         </section>
       )}
+
+      <WaterNote />
 
     </>
   );
