@@ -1249,3 +1249,13 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 :root[data-theme="dark"] .day.full .dow,
 :root[data-theme="dark"] .day.full.sel .num { color: var(--on-primary);}
 .r-note { margin: -4px 0 6px; font-size: .78rem; font-style: italic; color: var(--faint); }
+
+/* Semana: arrastar para o lado troca de semana */
+.week-viewport { overflow: hidden; touch-action: pan-y; margin: 0 -4px; padding: 0 4px; user-select: none; -webkit-user-select: none; }
+.week.dragging { transition: none; }
+.week { transition: transform .2s ease, opacity .2s ease; }
+.week.from-right { animation: week-in-r .22s ease-out; }
+.week.from-left { animation: week-in-l .22s ease-out; }
+@keyframes week-in-r { from { transform: translateX(40%); opacity: 0; } }
+@keyframes week-in-l { from { transform: translateX(-40%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .week.from-right, .week.from-left { animation: none; } }
