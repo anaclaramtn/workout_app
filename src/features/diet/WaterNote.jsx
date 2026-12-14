@@ -19,12 +19,17 @@ export function WaterNote() {
       <div className="water-body">
         <p className="water-title">Beba água ao longo do dia</p>
         <p className="water-text">
-          Cerca de 2 litros por dia para mulheres e 2,5 para homens, contando a água dos alimentos. Mais em dias de
-          treino ou calor.
+          Cerca de 1,5 litro por dia para mulheres e 2 para homens, em água e outras bebidas. Mais em dias de treino
+          ou calor.
         </p>
         <details className="water-more">
           <summary>Saiba por quê</summary>
           <ul>
+            <li>
+              <b>Por que 1,5 litro:</b> a referência europeia (EFSA) fala em 2 litros por dia para mulheres e 2,5 para
+              homens, mas esse é o total de água do dia, e de 20% a 30% dele já vem da comida (frutas, legumes, arroz,
+              feijão, sopas). Por isso a meta aqui é só do que você bebe, um pouco menor e mais fácil de cumprir.
+            </li>
             <li>
               <b>Fome e dieta:</b> beber cerca de 500 ml de água antes das refeições ajudou a comer menos e a perder
               de 1,3 a 2 kg a mais em 12 semanas, em estudos com dieta.
