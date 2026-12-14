@@ -109,6 +109,17 @@ export const Info = (p) => (
     <path d="M12 11v5M12 7.5v.5" />
   </Svg>
 );
+export const ShareIOS = (p) => ( // compartilhar do iPhone: quadrado com seta para cima
+  <Svg {...p}>
+    <path d="M12 3v12M8 7l4-4 4 4" />
+    <path d="M8 10H6v10h12V10h-2" />
+  </Svg>
+);
+export const MoreVertical = (p) => (
+  <Svg {...p}>
+    <path d="M12 5h.01M12 12h.01M12 19h.01" strokeWidth="3" />
+  </Svg>
+);
 export const Calculator = (p) => (
   <Svg {...p}>
     <rect x="5" y="3" width="14" height="18" rx="2" />

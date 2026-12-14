@@ -10,6 +10,7 @@ import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
 import { CaloriesSummary } from '../calories/CaloriesSection.jsx';
 import { ImportSection } from '../import/ImportSection.jsx';
+import { introStore, isInstalled } from '../intro/install.js';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
@@ -125,6 +126,24 @@ export default function SettingsPage() {
 
       <EdSection title="Sobre">
         <p className="ed-status">Everyday: dieta e treino do dia. Valores de calorias são aproximados.</p>
+        <div className="ed-actions">
+          <button
+            type="button"
+            className="add-btn"
+            onClick={() => { introStore.update((x) => { x.tutorial = false; }); location.hash = '#dieta'; }}
+          >
+            Ver o tutorial
+          </button>
+          {!isInstalled() && (
+            <button
+              type="button"
+              className="add-btn"
+              onClick={() => { introStore.update((x) => { x.instalar = false; }); location.hash = '#dieta'; }}
+            >
+              Como instalar o app
+            </button>
+          )}
+        </div>
         <p className="sec-hint">Versão {__APP_VERSION__}</p>
         <p className="credit">
           Alimentos: Tabela TACO (NEPA/UNICAMP) e{' '}

@@ -2,6 +2,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './Header.jsx';
 import { useRoute } from './route.js';
 import { BackupReminder } from '../features/backup/BackupReminder.jsx';
+import { InstallCard } from '../features/intro/InstallCard.jsx';
+import { Welcome } from '../features/intro/Welcome.jsx';
+import { introStore } from '../features/intro/install.js';
 import { Dumbbell, Utensils } from '../ui/icons.jsx';
 import { today } from '../core/dates.js';
 import { loadDay, saveDay } from '../features/day/dayLog.js';
@@ -32,6 +35,7 @@ export default function App() {
   dietStore.use();
   workoutStore.use();
   const prefs = prefsStore.use();
+  const intro = introStore.use();
   useEffect(() => applyPrefs(prefs), [prefs]);
   const fullPage = route.editing || route.tab === 'config';
 
@@ -94,6 +98,7 @@ export default function App() {
         </nav>
       )}
       <main className={'wrap' + (fullPage ? ' sub' : '')} role={fullPage ? undefined : 'tabpanel'}>
+        {!fullPage && <InstallCard />}
         {!fullPage && <BackupReminder />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&
@@ -104,6 +109,8 @@ export default function App() {
             (route.view === 'calendario' ? <CalendarPage setCur={setCur} /> : route.view === 'calorias' ? <CaloriesPage /> : <SettingsPage />)}
         </Suspense>
       </main>
+      {/* Tutorial curto na primeira vez que o app abre */}
+      {!fullPage && !intro.tutorial && <Welcome />}
     </>
   );
 }

@@ -1095,3 +1095,22 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   border-bottom-color: var(--tape);
 }
 .ruler-scale { color: var(--tape-text); }
+
+/* ---------- Instalar o app e tutorial ---------- */
+.install-title { margin: 0; }
+.install-why { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
+.install-steps { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.install-steps li span { vertical-align: middle; }
+.install-ico {
+  display: inline-grid; place-items: center; width: 24px; height: 22px; vertical-align: -5px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--accent); font-style: normal;
+}
+.wz { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 6px 4px 4px; }
+.wz-ico { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+.wz-title { margin: 4px 0 0; font-size: 1.3rem; }
+.wz-text { margin: 0; max-width: 34ch; color: var(--muted); line-height: 1.5; min-height: 6em; }
+.wz-dots { display: flex; gap: 6px; }
+.wz-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+.wz-dots i.on { background: var(--accent); width: 18px; border-radius: 4px; }
+.wz-actions { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; }
+.wz-actions .rem-save { min-width: 120px; justify-content: center; }
