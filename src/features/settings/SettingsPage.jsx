@@ -3,13 +3,14 @@ import { Chip } from '../../ui/controls.jsx';
 import { backupInfo, persistenceStatus, requestPersistence } from '../backup/backup.js';
 import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
-import { Calendar as CalendarIcon, Check, Undo } from '../../ui/icons.jsx';
+import { Check, Undo } from '../../ui/icons.jsx';
 import { BackupButtons } from '../backup/BackupButtons.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
 import { CaloriesSummary } from '../calories/CaloriesSection.jsx';
 import { ImportSection } from '../import/ImportSection.jsx';
+import { PerformanceCard } from '../calendar/PerformanceCard.jsx';
 import { introStore, isInstalled } from '../intro/install.js';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
@@ -41,6 +42,8 @@ export default function SettingsPage() {
     <>
       <EditorBar back="#dieta" title="Configurações" />
 
+      <PerformanceCard />
+
       <EdSection title="Aparência">
         <p className="field-label sub">Tema</p>
         <div className="chips">
@@ -66,14 +69,6 @@ export default function SettingsPage() {
         </div>
       </EdSection>
 
-      <EdSection title="Calendário">
-        <p className="ed-status">Todos os dias do mês, pintados conforme o quanto de cada um foi cumprido.</p>
-        <div className="ed-actions">
-          <a className="add-btn" href="#config/calendario">
-            <CalendarIcon size={18} /> Ver calendário
-          </a>
-        </div>
-      </EdSection>
 
       <CaloriesSummary />
 

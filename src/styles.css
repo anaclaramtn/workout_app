@@ -1074,3 +1074,47 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .wz-dots i.on { background: var(--accent); width: 18px; border-radius: 4px; }
 .wz-actions { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; }
 .wz-actions .rem-save { min-width: 120px; justify-content: center; }
+
+/* Lembrete de beber água, no fim da dieta */
+.water {
+  display: flex; gap: 12px; margin: 22px 0 0; padding: 14px 16px; border-radius: var(--radius);
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+.water-ico {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+}
+.water-body { min-width: 0; }
+.water-title { margin: 0; font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--accent); }
+.water-text { margin: 2px 0 0; font-size: .86rem; line-height: 1.45; color: var(--muted); }
+.water-more { margin-top: 6px; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.water-more summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--accent); }
+.water-more ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.water-more b { color: var(--text); }
+.water-src { margin: 8px 0 0; font-size: .74rem; color: var(--faint); }
+.water-src a { color: inherit; }
+
+/* Configurações: cartão do desempenho (leva ao calendário), o primeiro e em destaque */
+.perf-card {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 16px;
+  border-radius: var(--radius); background: var(--primary); color: var(--on-primary); text-decoration: none;
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--primary) 80%, transparent);
+}
+.perf-card:active { transform: scale(.99); }
+.perf-ico {
+  flex: none; align-self: flex-start; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+  background: color-mix(in srgb, var(--on-primary) 16%, transparent);
+}
+.perf-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.perf-title { font-family: var(--display); font-size: 1.25rem; line-height: 1.2; }
+.perf-sub { font-size: .86rem; line-height: 1.4; opacity: .88; }
+.perf-week { display: flex; gap: 6px; margin-top: 10px; }
+.perf-day { flex: 1; max-width: 34px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.perf-day i {
+  width: 100%; height: 22px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--on-primary) 45%, transparent);
+  background: linear-gradient(to top, var(--on-primary) calc(var(--p) * 1%), color-mix(in srgb, var(--on-primary) 8%, transparent) 0);
+}
+.perf-day small { font-size: .62rem; font-weight: 700; opacity: .8; }
+.perf-stat { margin-top: 6px; font-size: .8rem; font-weight: 600; opacity: .92; }
+.perf-go { flex: none; opacity: .85; }
