@@ -12,13 +12,14 @@ export const isInstalled = () =>
 
 /**
  * Aparelho e navegador, para escolher as instruções:
- *  'ios-safari' | 'ios-outro' | 'android' | 'android-samsung' | 'desktop-chromium' | 'desktop-safari' | 'desktop-outro'
+ *  'ios-safari' | 'ios-outro' | 'android' | 'android-samsung' | 'desktop-chrome' | 'desktop-edge' | 'desktop-safari' | 'desktop-outro'
  */
 export function platform(ua = navigator.userAgent, nav = navigator) {
   const ios = /iPad|iPhone|iPod/.test(ua) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
   if (ios) return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'ios-outro' : 'ios-safari';
   if (/Android/.test(ua)) return /SamsungBrowser/.test(ua) ? 'android-samsung' : 'android';
-  if (/Edg\/|Chrome\//.test(ua) && !/OPR\//.test(ua)) return 'desktop-chromium';
+  if (/Edg\//.test(ua)) return 'desktop-edge';
+  if (/Chrome\//.test(ua) && !/OPR\//.test(ua)) return 'desktop-chrome';
   if (/Safari\//.test(ua) && /Macintosh/.test(ua)) return 'desktop-safari';
   return 'desktop-outro';
 }

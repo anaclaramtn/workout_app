@@ -26,9 +26,15 @@ const STEPS = {
     <>Toque no menu do navegador, na barra de baixo</>,
     <>Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b></>,
   ],
-  'desktop-chromium': [
-    <>Clique no ícone de instalar <I><Download size={15} /></I>, no fim da barra de endereço</>,
-    <>Ou abra o menu <I><MoreVertical size={15} /></I> do navegador e escolha <b>Instalar Everyday</b></>,
+  'desktop-chrome': [
+    <>Clique no menu <I><MoreVertical size={15} /></I> do Chrome, no canto de cima à direita</>,
+    <>Vá em <b>Transmitir, salvar e compartilhar</b></>,
+    <>Clique em <b>Instalar página como app</b> e confirme em <b>Instalar</b></>,
+  ],
+  'desktop-edge': [
+    <>Clique no menu <b>…</b> do Edge, no canto de cima à direita</>,
+    <>Vá em <b>Apps</b> e clique em <b>Instalar este site como um app</b></>,
+    <>Confirme em <b>Instalar</b></>,
   ],
   'desktop-safari': [<>No menu <b>Arquivo</b>, escolha <b>Adicionar ao Dock</b></>],
   'desktop-outro': [<>Este navegador não instala apps. Abra o site no <b>Chrome</b>, no <b>Edge</b> ou no <b>Safari</b> para instalar.</>],
