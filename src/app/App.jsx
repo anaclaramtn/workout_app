@@ -13,6 +13,9 @@ import { workoutStore } from '../features/workout/store.js';
 import DietPage from '../features/diet/DietPage.jsx';
 import WorkoutPage from '../features/workout/WorkoutPage.jsx';
 import { applyPrefs, prefsStore } from '../features/settings/prefs.js';
+import { initAccount } from '../features/account/account.js';
+import { AccountConflict } from '../features/account/AccountUI.jsx';
+import { onRemoteApplied } from '../core/storage.js';
 
 // Os editores só são baixados quando abertos
 const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
@@ -37,6 +40,11 @@ export default function App() {
   const prefs = prefsStore.use();
   const intro = introStore.use();
   useEffect(() => applyPrefs(prefs), [prefs]);
+  // Conta: retoma a sincronização e redesenha quando chegam dados de outro aparelho
+  useEffect(() => {
+    initAccount();
+    return onRemoteApplied(() => setRev((r) => r + 1));
+  }, []);
   const fullPage = route.editing || route.tab === 'config';
 
   // Ao trocar de tela, volta a aba para o topo (e o editor abre do começo)
@@ -111,6 +119,7 @@ export default function App() {
       </main>
       {/* Tutorial curto na primeira vez que o app abre */}
       {!fullPage && !intro.tutorial && <Welcome />}
+      <AccountConflict />
     </>
   );
 }

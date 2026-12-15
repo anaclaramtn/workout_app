@@ -1302,3 +1302,29 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 /* Frutas do dia: dica a partir de 4 frutas */
 .fruit-tip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
 .fruit-tip p { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+
+/* Conta (login com o Google) */
+.google-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px;
+  border: 1px solid #dadce0; border-radius: 999px; background: #fff; color: #1f1f1f;
+  font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; margin-top: 10px;
+}
+.google-btn:disabled { opacity: .7; cursor: default; }
+.google-btn.big { width: 100%; max-width: 320px; min-height: 50px; font-size: 1rem; margin-top: 4px; }
+.acc-user { display: flex; align-items: center; gap: 12px; }
+.acc-user img, .acc-avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.acc-avatar { display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 700; text-transform: uppercase; }
+.acc-who { display: flex; flex-direction: column; min-width: 0; }
+.acc-who small { color: var(--muted); overflow-wrap: anywhere; }
+.acc-status { margin: 12px 0 0; font-size: .9rem; font-weight: 600; color: var(--text); }
+.acc-status.warn { color: var(--warn, #b26a00); }
+.acc-out { margin-top: 12px; min-height: 40px; }
+.acc-error { margin: 10px 0 0; font-size: .85rem; color: var(--danger); }
+.acc-conflict { display: grid; gap: 6px; }
+.acc-conflict p { margin: 0 0 6px; }
+.acc-conflict .sec-hint { margin: 0 0 10px; }
+.cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--rule); }
+.wz-account { display: grid; justify-items: center; gap: 4px; width: 100%; }
+.wz-skip { min-height: 44px; color: var(--muted); }
+.wz-linked { margin: 0; font-size: .9rem; color: var(--muted); }
+.wz-linked b { color: var(--text); overflow-wrap: anywhere; }

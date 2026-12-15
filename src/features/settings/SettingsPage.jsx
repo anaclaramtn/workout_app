@@ -12,6 +12,7 @@ import { CaloriesSummary } from '../calories/CaloriesSection.jsx';
 import { ImportSection } from '../import/ImportSection.jsx';
 import { PerformanceCard } from '../calendar/PerformanceCard.jsx';
 import { introStore, isInstalled } from '../intro/install.js';
+import { AccountSection } from '../account/AccountUI.jsx';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
@@ -43,6 +44,8 @@ export default function SettingsPage() {
       <EditorBar back="#dieta" title="Configurações" />
 
       <PerformanceCard />
+
+      <AccountSection />
 
       <EdSection title="Aparência">
         <p className="field-label sub">Tema</p>

@@ -3,6 +3,20 @@ import { useSyncExternalStore } from 'react';
 
 const mem = new Map();
 
+/* ---------- Avisos de mudança (para a sincronização com a conta) ---------- */
+const localHooks = new Set();
+const appliedHooks = new Set();
+const stores = new Set();
+/** Chamado a cada gravação ou remoção feita pelo app neste aparelho. */
+export const onLocalChange = (f) => (localHooks.add(f), () => localHooks.delete(f));
+/** Chamado quando chegam dados de outro aparelho (para a tela se redesenhar). */
+export const onRemoteApplied = (f) => (appliedHooks.add(f), () => appliedHooks.delete(f));
+/** Depois de gravar o que veio de fora: todos os stores releem e as telas se redesenham. */
+export function remoteApplied() {
+  stores.forEach((s) => s.reload());
+  appliedHooks.forEach((f) => f());
+}
+
 export function readJSON(key) {
   try {
     const s = localStorage.getItem(key);
@@ -14,6 +28,12 @@ export function readJSON(key) {
 }
 
 export function writeJSON(key, value) {
+  writeQuiet(key, value);
+  localHooks.forEach((f) => f(key));
+}
+
+/** Grava sem avisar a sincronização (dados que vieram da conta). */
+export function writeQuiet(key, value) {
   mem.set(key, value);
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -23,6 +43,11 @@ export function writeJSON(key, value) {
 }
 
 export function removeKey(key) {
+  removeQuiet(key);
+  localHooks.forEach((f) => f(key));
+}
+
+export function removeQuiet(key) {
   mem.delete(key);
   try {
     localStorage.removeItem(key);
@@ -86,7 +111,7 @@ export function createStore(key, makeDefault, normalize = (v) => v) {
     return () => subs.delete(f);
   };
 
-  return {
+  const store = {
     key,
     get,
     update,
@@ -96,4 +121,6 @@ export function createStore(key, makeDefault, normalize = (v) => v) {
     isCustom: () => readJSON(key) != null,
     use: () => useSyncExternalStore(subscribe, get),
   };
+  stores.add(store);
+  return store;
 }

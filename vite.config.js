@@ -50,6 +50,8 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        // O login do Google passa por /__/auth/ (Firebase): não é página do app
+        navigateFallbackDenylist: [/^\/__\//],
         globPatterns: ['**/*.{js,css,html,png,svg,jpg,jpeg,webp,gif}'],
         runtimeCaching: [
           {
