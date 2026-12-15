@@ -14,6 +14,32 @@ const commit = (() => {
 })();
 const builtAt = new Date().toISOString().slice(0, 10);
 
+// Manifest do app instalado. O escuro (ícones e tela de abertura escuros) é usado quando o
+// celular está no tema escuro na hora de instalar (src/app/installIcons.js).
+const manifest = {
+  name: 'Everyday',
+  short_name: 'Everyday',
+  description: 'Dieta e treino do dia',
+  lang: 'pt-BR',
+  start_url: './',
+  scope: './',
+  display: 'standalone',
+  orientation: 'portrait',
+  background_color: '#f4f1ea', // tela de abertura do app instalado, igual ao fundo do ícone
+  theme_color: '#f4f1ea',
+  icons: [
+    { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+};
+const manifestDark = {
+  ...manifest,
+  background_color: '#161614',
+  theme_color: '#0d0d0c',
+  icons: manifest.icons.map((i) => ({ ...i, src: i.src.replace('.png', '-dark.png') })),
+};
+
 export default defineConfig({
   // Caminhos relativos: o site funciona em qualquer endereço ou subpasta.
   base: './',
@@ -22,28 +48,18 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: 'manifest-escuro',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'manifest-dark.webmanifest', source: JSON.stringify(manifestDark) });
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       // O registro fica em src/main.jsx, que também procura versão nova ao abrir o app
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
-      manifest: {
-        name: 'Everyday',
-        short_name: 'Everyday',
-        description: 'Dieta e treino do dia',
-        lang: 'pt-BR',
-        start_url: './',
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#121210', // tela de abertura do app instalado, igual ao fundo do ícone
-        theme_color: '#f4f1ea',
-        icons: [
-          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'apple-touch-icon-dark.png'],
+      manifest,
       workbox: {
         // Versão nova entra em uso assim que é baixada (sem esperar o app ser fechado de vez,
         // o que quase nunca acontece num app instalado no celular)
