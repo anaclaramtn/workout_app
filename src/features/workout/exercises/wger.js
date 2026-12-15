@@ -34,6 +34,26 @@ function loadImages() {
   });
 }
 
+/*
+ * Cardio fica de fora da busca: tem seção própria em todo dia de treino ("Registrar cardio").
+ * Sai tudo o que o wger classifica como Cardio e, por garantia, o que tem nome de cardio.
+ */
+const CARDIO_CATEGORIA = 15;
+const CARDIO_NOME = /\b(esteira|bicicleta|bike|ciclismo|pedal|corrida|correr|caminhada|caminhar|eliptic|transport|natacao|nadar|treadmill|cycling|running|jogging|walking|elliptical|rowing machine|stair ?master|swim)/;
+
+/** O nome (já sem acento e em minúsculas, ou não) é de um cardio? */
+export const isCardioName = (nome) => CARDIO_NOME.test(fold(nome));
+
+/** Ids dos exercícios que o wger classifica como Cardio. Se não carregar, a busca segue sem esse filtro. */
+function loadCardioIds() {
+  return (cache.cardio ||= getJSON(`${API}/exercise/?category=${CARDIO_CATEGORIA}&limit=500`)
+    .then((j) => new Set((j.results || []).map((r) => r.id)))
+    .catch(() => {
+      delete cache.cardio;
+      return new Set();
+    }));
+}
+
 /** HTML da descrição -> texto simples, com os passos em linhas. */
 function htmlToText(html) {
   if (!html) return '';
@@ -83,12 +103,13 @@ function match(list, words) {
 export async function searchExercises(query, limit = 30) {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  const [pt, images] = await Promise.all([loadLang('pt'), loadImages()]);
-  let found = match(pt, words);
+  const [pt, images, cardio] = await Promise.all([loadLang('pt'), loadImages(), loadCardioIds()]);
+  const semCardio = (list) => list.filter((t) => !cardio.has(t.exercise) && !CARDIO_NOME.test(t.key));
+  let found = semCardio(match(pt, words));
   if (found.length < 8) {
     const ids = new Set(found.map((t) => t.exercise));
     const en = await loadLang('en');
-    found = found.concat(match(en, words).filter((t) => !ids.has(t.exercise)));
+    found = found.concat(semCardio(match(en, words)).filter((t) => !ids.has(t.exercise)));
   }
   return found
     .slice(0, limit * 2)

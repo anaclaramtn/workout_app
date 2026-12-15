@@ -1440,3 +1440,17 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 }
 @keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* Registrar cardio (fim do treino do dia) */
+.cardio-form .field-label { margin: 12px 0 8px; }
+.cardio-form .sec-hint { margin: 2px 0 0; }
+.cardio-min { margin-top: 12px; max-width: 220px; }
+.cardio-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.cardio-actions .cta { margin: 0; }
+.cardio-done { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.cardio-done p { margin: 0; }
+.cardio-done b { font-family: var(--display); font-size: 1.35rem; }
+.link-btn { min-height: 44px; }
+.link-btn.danger { color: var(--danger); }
+.reset-day { display: flex; justify-content: center; margin: 4px 0 8px; }
+.reset-day .link-btn { color: var(--muted); font-weight: 600; font-size: .88rem; }

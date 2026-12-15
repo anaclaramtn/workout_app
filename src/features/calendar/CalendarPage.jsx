@@ -125,7 +125,7 @@ export default function CalendarPage({ setCur }) {
         </dl>
         <p className="sec-hint">
           O preenchimento de cada dia conta as refeições marcadas como feitas, os contadores e o treino (quando há treino
-          no dia), pela ficha atual.
+          no dia), pela ficha atual. O treino só conta como completo com os exercícios, a mobilidade e o cardio registrado.
         </p>
       </EdSection>
     </>

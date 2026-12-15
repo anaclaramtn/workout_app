@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { uid } from '../../../core/text.js';
 import { Sheet } from '../../../ui/Sheet.jsx';
 import { Plus, Search } from '../../../ui/icons.jsx';
-import { searchExercises } from '../exercises/wger.js';
+import { isCardioName, searchExercises } from '../exercises/wger.js';
 
 /** Busca um exercício no wger e devolve um exercício pronto para a ficha. */
 export function ExerciseSearch({ onPick, onClose }) {
@@ -60,17 +60,24 @@ export function ExerciseSearch({ onPick, onClose }) {
 
           {q.trim() && (
             <div className="results">
-              <button type="button" className="result" onClick={() => pick(close)}>
-                <span className="r-thumb"><Plus size={18} /></span>
-                <span className="r-main">
-                  <span className="r-name">Adicionar “{q.trim()}”</span>
-                  <span className="r-sub">Sem foto, com o nome que você digitou</span>
-                </span>
-              </button>
+              {isCardioName(q) ? (
+                <p className="r-empty cardio-note">
+                  Cardio (esteira, bike, caminhada…) não entra como exercício: todo dia de treino tem a seção
+                  "Cardio", onde você registra o tipo e o tempo.
+                </p>
+              ) : (
+                <button type="button" className="result" onClick={() => pick(close)}>
+                  <span className="r-thumb"><Plus size={18} /></span>
+                  <span className="r-main">
+                    <span className="r-name">Adicionar “{q.trim()}”</span>
+                    <span className="r-sub">Sem foto, com o nome que você digitou</span>
+                  </span>
+                </button>
+              )}
 
               {res.state === 'loading' && <p className="r-empty">Buscando… (a primeira busca baixa o catálogo)</p>}
               {res.state === 'error' && <p className="r-empty">{res.msg}. Tente de novo daqui a pouco ou adicione pelo nome acima.</p>}
-              {res.state === 'ok' && !res.list.length && <p className="r-empty">Nada encontrado no catálogo.</p>}
+              {res.state === 'ok' && !res.list.length && !isCardioName(q) && <p className="r-empty">Nada encontrado no catálogo.</p>}
               {res.list.map((r) => (
                 <button type="button" className="result" key={r.id} onClick={() => pick(close, r)}>
                   <span className="r-thumb">{r.imagens[0] ? <img src={r.imagens[0]} alt="" loading="lazy" /> : null}</span>

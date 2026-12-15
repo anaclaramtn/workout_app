@@ -57,3 +57,39 @@ export function sectionsProgress(secoes, marcados) {
       return { ...s, meta, feitos, completa: feitos >= meta };
     });
 }
+
+/* ---------- Dia de treino completo ---------- */
+
+/**
+ * A partir deste dia, o treino só fica completo com os blocos, a mobilidade/aquecimento e o
+ * cardio registrado. Dias anteriores seguem a regra antiga (só os blocos), para o histórico
+ * já marcado não mudar.
+ */
+export const REGRA_COMPLETO_DESDE = '2026-12-15';
+export const exigeMobCardio = (date) => date >= REGRA_COMPLETO_DESDE;
+
+/** Tipos de cardio para escolher ao registrar. */
+export const CARDIO_TIPOS = ['Caminhada', 'Esteira', 'Bike', 'Elíptico', 'Escada', 'Outro'];
+export const CARDIO_MINUTOS = [15, 20, 30, 45];
+
+/** Cardio registrado no dia: { tipo, min } com minutos > 0. */
+export const cardioFeito = (c) => !!c && Number(c.min) > 0;
+
+/** Os blocos de exercícios estão completos? Sem exercícios, vale o "Marcar treino como feito". */
+export function blocosCompletos(secoes, treino) {
+  const p = sectionsProgress(secoes || [], treino.ex);
+  return p.length ? p.every((s) => s.completa) : !!treino.feito;
+}
+
+/**
+ * Situação do dia de treino: o que falta e se está completo.
+ * { blocos, mob, cardio, exige, completo, faltam: ['mobilidade', 'cardio'] }
+ */
+export function workoutStatus(w, treino, date) {
+  const exige = exigeMobCardio(date);
+  const blocos = blocosCompletos(w.secoes, treino);
+  const mob = !!treino.mob;
+  const cardio = cardioFeito(treino.cardio);
+  const faltam = exige ? [!mob && 'mobilidade', !cardio && 'cardio'].filter(Boolean) : [];
+  return { blocos, mob, cardio, exige, faltam, completo: blocos && faltam.length === 0 };
+}

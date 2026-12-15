@@ -3,9 +3,9 @@ import { readJSON, writeJSON } from '../../core/storage.js';
 import { dietStore } from '../diet/store.js';
 import { dietProgressItems } from '../diet/model.js';
 import { workoutStore } from '../workout/store.js';
-import { sectionsProgress, workoutFor } from '../workout/model.js';
+import { workoutFor, workoutStatus } from '../workout/model.js';
 
-const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, mob: false, ex: {} } });
+const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, mob: false, cardio: null, ex: {} } });
 
 export function loadDay(date) {
   const v = readJSON('d:' + date);
@@ -15,6 +15,9 @@ export function loadDay(date) {
     if (v.treino && typeof v.treino === 'object') {
       day.treino.feito = !!v.treino.feito;
       day.treino.mob = !!v.treino.mob; // mobilidade/aquecimento antes do treino
+      // cardio registrado no dia: { tipo, min }
+      const c = v.treino.cardio;
+      if (c && typeof c === 'object' && Number(c.min) > 0) day.treino.cardio = { tipo: String(c.tipo || 'Outro'), min: Number(c.min) };
       if (v.treino.ex && typeof v.treino.ex === 'object') day.treino.ex = v.treino.ex;
     }
   }
@@ -29,9 +32,8 @@ export function progress(date) {
   const items = dietProgressItems(dietStore.get(), day);
   const w = workoutFor(workoutStore.get(), date);
   if (!w.rest) {
-    // Igual à tela do treino: com exercícios, está feito quando todos os blocos estão completos
-    const secoes = sectionsProgress(w.secoes || [], day.treino.ex);
-    items.push(secoes.length ? secoes.every((s) => s.completa) : day.treino.feito);
+    // Igual à tela do treino: blocos completos, mais mobilidade e cardio (desde a regra nova)
+    items.push(workoutStatus(w, day.treino, date).completo);
   }
   if (!items.length) return 0;
   return Math.round((items.filter(Boolean).length / items.length) * 100);

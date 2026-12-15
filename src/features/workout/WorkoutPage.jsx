@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check as CheckIcon, Moon, Pencil } from '../../ui/icons.jsx';
 import { workoutStore } from './store.js';
-import { isEmptyWorkout, sectionsProgress, workoutFor } from './model.js';
+import { blocosCompletos, isEmptyWorkout, sectionsProgress, workoutFor, workoutStatus } from './model.js';
+import { CardioSection } from './Cardio.jsx';
+import { avisar } from '../../ui/feedback.jsx';
 import { Toggle } from '../../ui/controls.jsx';
 import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
@@ -9,6 +11,7 @@ export default function WorkoutPage({ cur, day, update }) {
   const ficha = workoutStore.use();
   const w = workoutFor(ficha, cur);
   const [aberto, setAberto] = useState(null); // exercício com o "como fazer" aberto
+  const cardioRef = useRef(null);
 
   const editLink = (
     <div className="page-tools">
@@ -43,20 +46,48 @@ export default function WorkoutPage({ cur, day, update }) {
   const secoes = sectionsProgress(w.secoes, day.treino.ex);
   const total = secoes.reduce((t, s) => t + s.meta, 0);
   const marked = secoes.reduce((t, s) => t + Math.min(s.feitos, s.meta), 0);
-  // O treino está feito quando todos os blocos estão completos; marcar o último exercício já conclui
-  const completo = (ex) => total > 0 && sectionsProgress(w.secoes, ex).every((s) => s.completa);
-  const feito = total > 0 ? completo(day.treino.ex) : day.treino.feito;
+  // Completo = blocos completos + mobilidade + cardio registrado (ver workoutStatus)
+  const st = workoutStatus(w, day.treino, cur);
+  const feito = st.completo;
+  // Segmentos: mobilidade, um por exercício que conta e o cardio
+  const segs = st.exige ? [st.mob, ...Array.from({ length: total }, (_, i) => i < marked), st.cardio] : Array.from({ length: total }, (_, i) => i < marked);
   const setEx = (id, v) =>
     update((d) => {
       d.treino.ex[id] = v;
-      d.treino.feito = completo(d.treino.ex);
+      d.treino.feito = total > 0 && blocosCompletos(w.secoes, d.treino);
     });
-  // Atalho: marca todos os exercícios de uma vez (sem exercícios, só marca o treino)
-  const concluir = () =>
+  const irParaCardio = () => {
+    cardioRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    cardioRef.current?.querySelector('button')?.focus({ preventScroll: true });
+  };
+  // Atalho: marca todos os exercícios e a mobilidade (sem exercícios, marca o treino). O cardio
+  // precisa de tipo e tempo, então, se faltar, leva até ele.
+  const concluir = () => {
+    if (st.blocos && st.mob && !st.cardio) return irParaCardio();
     update((d) => {
       if (total > 0) for (const s of w.secoes) for (const e of s.exercicios) d.treino.ex[e.id] = true;
       d.treino.feito = total > 0 ? true : !d.treino.feito;
+      if (st.exige) d.treino.mob = true;
     });
+    if (st.exige && !st.cardio) setTimeout(irParaCardio, 150);
+  };
+  const salvarCardio = (c) => {
+    const antes = day.treino.cardio;
+    update((d) => { d.treino.cardio = c; });
+    if (!c) avisar('Pronto. Cardio apagado.', { rotulo: 'Desfazer', fn: () => { update((d) => { d.treino.cardio = antes; }); avisar('Desfeito.'); } });
+  };
+  // Desmarca tudo do dia (exercícios, mobilidade e cardio), com "Desfazer"
+  const algoMarcado = day.treino.feito || day.treino.mob || !!day.treino.cardio || Object.values(day.treino.ex).some(Boolean);
+  const zerar = () => {
+    const antes = structuredClone(day.treino);
+    update((d) => { d.treino = { ...d.treino, feito: false, mob: false, cardio: null, ex: {} }; });
+    avisar('Pronto. Treino do dia zerado.', { rotulo: 'Desfazer', fn: () => { update((d) => { d.treino = antes; }); avisar('Desfeito.'); } });
+  };
+  const rotulo = feito
+    ? 'Treino concluído'
+    : st.blocos && st.mob && !st.cardio
+      ? 'Registrar o cardio'
+      : 'Marcar treino como feito';
 
   return (
     <>
@@ -66,11 +97,12 @@ export default function WorkoutPage({ cur, day, update }) {
 
         {/* Um segmento por exercício que conta: dá para ver o treino "enchendo" */}
         <div className="progress">
-          <div className="segs" aria-hidden="true" style={{ '--n': Math.max(total, 1) }}>
-            {Array.from({ length: total }, (_, i) => <i key={i} className={i < marked ? 'on' : ''} />)}
+          <div className="segs" aria-hidden="true" style={{ '--n': Math.max(segs.length, 1) }}>
+            {segs.map((on, i) => <i key={i} className={on ? 'on' : ''} />)}
           </div>
           <div className="progress-text">
             <span>{marked} de {total} exercícios</span>
+            {st.faltam.length > 0 && <span>falta {st.faltam.join(' e ')}</span>}
           </div>
         </div>
 
@@ -82,7 +114,7 @@ export default function WorkoutPage({ cur, day, update }) {
           onClick={concluir}
         >
           {feito && <CheckIcon size={20} />}
-          {feito ? 'Treino concluído' : 'Marcar treino como feito'}
+          {rotulo}
         </button>
       </section>
       {editLink}
@@ -92,7 +124,11 @@ export default function WorkoutPage({ cur, day, update }) {
         <div className="sec-head">
           <span className="sec-num" aria-hidden="true">00</span>
           <h3 className="sec-title">Mobilidade / aquecimento</h3>
-          {day.treino.mob && <span className="sec-count ok"><CheckIcon size={14} /> feita</span>}
+          {day.treino.mob ? (
+            <span className="sec-count ok"><CheckIcon size={14} /> feita</span>
+          ) : (
+            st.exige && <span className="sec-count">obrigatória</span>
+          )}
         </div>
         <Toggle
           pressed={!!day.treino.mob}
@@ -130,6 +166,20 @@ export default function WorkoutPage({ cur, day, update }) {
           </div>
         </section>
       ))}
+
+      <CardioSection
+        num={secoes.length + 1}
+        cardio={day.treino.cardio}
+        exige={st.exige}
+        onSave={salvarCardio}
+        sectionRef={cardioRef}
+      />
+
+      {algoMarcado && (
+        <div className="reset-day">
+          <button type="button" className="link-btn" onClick={zerar}>Desmarcar tudo e zerar o treino do dia</button>
+        </div>
+      )}
 
       {aberto && (
         <ExerciseSheet

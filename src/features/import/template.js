@@ -99,7 +99,10 @@ export function buildTemplate(r) {
 > "# Treino: Dia — Nome" começa o treino de um dia (ex.: "# Treino: Segunda — Inferiores").
 >   Mesmo treino em vários dias: "# Treino: Segunda e Quinta — Inferiores".
 >   Dias que não aparecem ficam como descanso.
-> "## Seção" agrupa os exercícios (ex.: Aquecimento, Principal, Alongamento).
+> "## Seção" agrupa os exercícios (ex.: Principal, Acessórios, Core).
+>   Não crie seção de cardio nem de mobilidade: o app já tem, em todo dia de treino, a
+>   "Mobilidade / aquecimento" e o "Cardio" (a pessoa registra o tipo e o tempo no dia).
+>   Se a pessoa contar o cardio que faz, cite o tempo sugerido num "> AJUSTE".
 > "- Exercício | séries | observação", ex.: "- Agachamento livre | 4x10 | carga moderada".
 >   Escreva "principal" na observação do exercício principal do dia.
 >
@@ -133,8 +136,6 @@ Escolha: Proteína
 + Salada
 
 # Treino: Segunda e Quinta — Inferiores
-## Aquecimento
-- Bike | 5 min
 ## Principal
 - Agachamento livre | 4x10 | principal
 - Leg press | 3x12 | carga moderada
