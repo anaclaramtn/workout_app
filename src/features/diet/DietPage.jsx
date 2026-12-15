@@ -102,13 +102,9 @@ export default function DietPage({ day, update }) {
       </div>
 
       <ol className="timeline">
-        {diet.refeicoes.map((m) =>
-          m.tipo === 'contador' ? (
-            <CounterCard key={m.id} diet={diet} meal={m} day={day} setMeal={setMeal} />
-          ) : (
-            <MealCard key={m.id} diet={diet} meal={m} ms={mealState(day, m)} setMeal={setMeal} />
-          ),
-        )}
+        {diet.refeicoes.filter((m) => m.tipo !== 'contador').map((m) => (
+          <MealCard key={m.id} diet={diet} meal={m} ms={mealState(day, m)} setMeal={setMeal} />
+        ))}
       </ol>
       {!diet.refeicoes.length && (
         <section className="card empty">
@@ -131,6 +127,16 @@ export default function DietPage({ day, update }) {
           onRemove={(id) => update((d) => { d.dieta[FORA].dia = d.dieta[FORA].dia.filter((x) => x.id !== id); })}
         />
       </section>
+
+
+      {/* Contadores (frutas do dia) depois do "Fora do plano" */}
+      {contadores.length > 0 && (
+        <ol className="timeline counters">
+          {contadores.map((m) => (
+            <CounterCard key={m.id} diet={diet} meal={m} day={day} setMeal={setMeal} />
+          ))}
+        </ol>
+      )}
 
       <WaterNote />
       <FruitNote />
