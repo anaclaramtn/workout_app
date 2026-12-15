@@ -1506,3 +1506,11 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .water .tally-info .ok { color: var(--water); }
 @media (prefers-reduced-motion: reduce) { .glass i { transition: none; } }
 .water .tally-info { margin-top: 10px; }
+
+/* Configurações (topo) e Voltar: só o ícone, sem caixinha em volta */
+.sq-btn.plain, .ibtn.back { border: 0; background: transparent; }
+.sq-btn.plain:active, .ibtn.back:active { background: var(--surface-2); }
+
+/* O desenho do ícone (não a área de toque) alinha com a margem do texto: "Everyday" e os cards */
+.top-actions .sq-btn.plain { margin-right: -11px; }
+.ibtn.back { margin-left: -13px; }

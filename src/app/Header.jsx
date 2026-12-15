@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { DOW, DOW_S, MESES, addDays, diffDays, parse, pad, today } from '../core/dates.js';
 import { progress } from '../features/day/dayLog.js';
-import { Sliders } from '../ui/icons.jsx';
+import { Settings } from '../ui/icons.jsx';
 
 /**
  * Topo como a página de um diário: dia da semana grande, data e a semana em colunas
@@ -28,8 +28,8 @@ export function Header({ cur, setCur }) {
                 Ir para hoje
               </button>
             )}
-            <a className="sq-btn" href="#config" aria-label="Configurações">
-              <Sliders size={20} />
+            <a className="sq-btn plain" href="#config" aria-label="Configurações">
+              <Settings size={22} />
             </a>
           </div>
         </div>

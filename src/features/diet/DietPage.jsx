@@ -3,7 +3,7 @@ import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
 import { useState } from 'react';
 import { DayFoods } from './DayFoods.jsx';
-import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, isFruitCounter, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState, mealTargets } from './model.js';
+import { calorieStatus, dayKcal, diaItens, FORA, isFruitCounter, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState, mealTargets } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 import { WaterCard } from './WaterCard.jsx';
@@ -95,18 +95,6 @@ export default function DietPage({ day, update }) {
             <dt>refeições</dt>
             <dd>{feitas}/{refeicoes.length}</dd>
           </div>
-          {contadores.map((m) => (
-            <div key={m.id}>
-              <dt>{m.titulo.replace(/ do dia$/i, '').toLowerCase()}</dt>
-              <dd>{counterTotal(diet, day, m)}</dd>
-            </div>
-          ))}
-          {prefs.agua && (
-            <div>
-              <dt>água</dt>
-              <dd>{((day.agua || 0) / 1000).toLocaleString('pt-BR')}<small> L</small></dd>
-            </div>
-          )}
         </dl>
       </section>
       <div className="page-tools">

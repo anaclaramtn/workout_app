@@ -217,14 +217,6 @@ export const Copy = (p) => ( // folhas empilhadas
   </Svg>
 );
 /* Configurações: botão giratório com marcações */
-export const Sliders = (p) => ( // ajustes: três controles deslizantes
-  <Svg {...p}>
-    <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
-    <circle cx="15" cy="6" r="2" />
-    <circle cx="9" cy="12" r="2" />
-    <circle cx="17" cy="18" r="2" />
-  </Svg>
-);
 export const Settings = (p) => ( // engrenagem
   <Svg {...p}>
     <circle cx="12" cy="12" r="3" />
