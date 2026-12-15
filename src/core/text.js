@@ -1,5 +1,3 @@
-import { marked } from 'marked';
-
 export function slug(s) {
   return String(s)
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -18,13 +16,18 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
 /**
- * Markdown de uma linha (**negrito**, _itálico_, links) em HTML seguro:
- * o texto pode vir da interface ou de APIs, então HTML cru é escapado e só
- * links http(s) são mantidos.
+ * Markdown de uma linha em HTML seguro: **negrito**, *itálico* ou _itálico_, `código` e
+ * [links](https://…). O texto pode vir da interface ou de APIs, então todo HTML é escapado
+ * antes, e só links http(s) viram link.
  */
 export function inlineHtml(text) {
-  const html = marked.parseInline(escapeHtml(text ?? ''));
-  return html.replace(/<a href="(?!https?:)[^"]*"/gi, '<a');
+  return escapeHtml(text ?? '')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)/g, '$1')
+    .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, '<strong>$2</strong>')
+    .replace(/(^|[^\w*])\*(?=\S)([^*]+?)(?<=\S)\*(?!\w)/g, '$1<em>$2</em>')
+    .replace(/(^|[^\w])_(?=\S)([^_]+?)(?<=\S)_(?!\w)/g, '$1<em>$2</em>');
 }
 
 /** Número digitado ("12,5") ou null quando vazio/inválido. */

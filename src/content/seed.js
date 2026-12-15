@@ -1,8 +1,7 @@
 // Conteúdo padrão (o "modelo" das fichas), lido dos markdowns de assets/ durante o build.
 // A ficha que a pessoa edita no app fica salva no aparelho e parte daqui.
-import { marked } from 'marked';
 import { splitFrontmatter } from './parse.js';
-import { slug } from '../core/text.js';
+import { inlineHtml, slug } from '../core/text.js';
 
 const dietaFile = import.meta.glob('/assets/diet/dieta.md', { query: '?raw', import: 'default', eager: true });
 
@@ -31,7 +30,7 @@ for (const [path, url] of Object.entries(photoFiles).sort(([a], [b]) => a.locale
 }
 for (const [path, raw] of Object.entries(creditFiles)) {
   const p = photos[folderOf(path)];
-  if (p) p.credito = marked.parseInline(raw.trim());
+  if (p) p.credito = inlineHtml(raw.trim());
 }
 
 /**
