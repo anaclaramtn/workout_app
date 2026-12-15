@@ -57,6 +57,15 @@ export const fruitCounter = () => ({
   id: 'frutas', tipo: 'contador', titulo: 'Frutas do dia', notas: [], kcalCada: 0, max: 8, idealMin: 2, idealMax: 3,
 });
 
+/** É o contador de frutas? (o padrão do app ou um contador com "fruta" no nome) */
+export const isFruitCounter = (m) => m.tipo === 'contador' && (m.id === 'frutas' || /frut/i.test(m.titulo || ''));
+
+/** Água do dia: copos de 500 ml; meta pelo sexo (referência usada no aviso "Beba água"). */
+export const COPO_ML = 500;
+export const metaAguaMl = (sexo) => (sexo === 'm' ? 2000 : 1500);
+/** 1500 -> "1,5 L"; 250 -> "250 ml" */
+export const litros = (ml) => (ml >= 1000 ? `${String(+(ml / 1000).toFixed(2)).replace('.', ',')} L` : `${ml} ml`);
+
 /** Garante os campos esperados numa ficha salva (versões antigas, backup editado à mão). */
 export function normalizeDiet(d) {
   const arr = (v) => (Array.isArray(v) ? v : []);
@@ -244,10 +253,13 @@ export function mealStatus(kcal, alvo) {
 }
 
 /** Itens de progresso do dia (para o anel da semana). */
-export function dietProgressItems(diet, day) {
+export function dietProgressItems(diet, day, { frutas = true } = {}) {
   const items = [];
   for (const m of diet.refeicoes) {
-    if (m.tipo === 'contador') items.push(counterTotal(diet, day, m) > 0);
+    if (m.tipo === 'contador') {
+      if (!frutas && isFruitCounter(m)) continue; // frutas desligadas nas Configurações
+      items.push(counterTotal(diet, day, m) > 0);
+    }
     else if (m.marcar[0]) items.push(!!mealState(day, m).marcados[m.marcar[0].id]);
   }
   return items;

@@ -1,5 +1,5 @@
 import { Inline } from '../../ui/controls.jsx';
-import { MealIcon } from '../../ui/icons.jsx';
+import { Check, MealIcon } from '../../ui/icons.jsx';
 import { counterTotal, linkedCount, mealState } from './model.js';
 
 /** A partir de quantas frutas sugerir contar as calorias em "Fora do plano". */
@@ -33,7 +33,8 @@ export function CounterCard({ diet, meal, day, setMeal }) {
     <li className={'tl-item' + (ok ? ' done' : '')}>
       <section className="entry">
         <div className="entry-head">
-          <span className="m-ico" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={16} /></span>
+          {/* Na medida: o ícone vira o check, como nas refeições feitas */}
+          <span className="m-ico" aria-hidden="true">{ok ? <Check size={16} /> : <MealIcon id={meal.id} titulo={meal.titulo} size={16} />}</span>
           <h2>{meal.titulo}</h2>
           {meal.kcalCada > 0 && <span className="kc">{meal.kcalCada}<small> kcal cada</small></span>}
         </div>

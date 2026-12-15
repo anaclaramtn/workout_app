@@ -27,6 +27,19 @@ export function Toggle({ pressed, onClick, label, extra }) {
   );
 }
 
+/** Liga/desliga no estilo do iPhone: o texto à esquerda e a chave à direita. */
+export function Switch({ checked, onChange, label, sub }) {
+  return (
+    <button type="button" role="switch" aria-checked={checked} className="switch-row" onClick={() => onChange(!checked)}>
+      <span className="switch-txt">
+        <span className="switch-label">{label}</span>
+        {sub && <span className="switch-sub">{sub}</span>}
+      </span>
+      <span className="switch" aria-hidden="true"><i /></span>
+    </button>
+  );
+}
+
 export function Chip({ pressed, onClick, children }) {
   return (
     <button type="button" className="chip" aria-pressed={pressed} onClick={onClick}>

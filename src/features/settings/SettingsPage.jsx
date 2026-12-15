@@ -1,4 +1,6 @@
-import { Chip } from '../../ui/controls.jsx';
+import { Chip, Switch } from '../../ui/controls.jsx';
+import { perfilStore } from '../calories/calories.js';
+import { COPO_ML, litros, metaAguaMl } from '../diet/model.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { Check, Undo } from '../../ui/icons.jsx';
 import { ShareButtons } from '../share/ShareButtons.jsx';
@@ -18,6 +20,7 @@ import { InstallSheet } from '../intro/InstallCard.jsx';
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
   const prefs = prefsStore.use();
+  const perfil = perfilStore.use();
   dietStore.use();
   workoutStore.use();
   const set = (k, v) => prefsStore.update((p) => { p[k] = v; });
@@ -54,6 +57,23 @@ export default function SettingsPage() {
       <PerformanceCard />
 
       <AccountSection />
+
+      <EdSection title="Acompanhar no dia" hint="O que aparece na tela da dieta, além das refeições.">
+        <div className="track-opts">
+          <Switch checked={prefs.frutas} onChange={(v) => set('frutas', v)} label="Frutas do dia" sub="ideal de 2 a 3 por dia" />
+          <Switch
+            checked={prefs.agua}
+            onChange={(v) => set('agua', v)}
+            label="Água do dia"
+            sub={`meta de ${litros(metaAguaMl(perfil.sexo))} por dia`}
+          />
+        </div>
+        {prefs.agua && (
+          <p className="sec-hint">
+            A meta de água segue o sexo informado em Calorias: 1,5 L para mulheres e 2 L para homens, em copos de {litros(COPO_ML)}.
+          </p>
+        )}
+      </EdSection>
 
       <EdSection title="Aparência">
         <p className="field-label sub">Tema</p>

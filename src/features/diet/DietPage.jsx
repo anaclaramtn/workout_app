@@ -3,9 +3,11 @@ import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
 import { useState } from 'react';
 import { DayFoods } from './DayFoods.jsx';
-import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState, mealTargets } from './model.js';
+import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, isFruitCounter, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState, mealTargets } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
+import { WaterCard } from './WaterCard.jsx';
+import { prefsStore } from '../settings/prefs.js';
 import { WaterNote } from './WaterNote.jsx';
 import { FruitNote } from './FruitNote.jsx';
 import { MealTargetNote } from './MealTargetNote.jsx';
@@ -24,7 +26,9 @@ export default function DietPage({ day, update }) {
 
   const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador' && m.marcar[0]);
   const feitas = refeicoes.filter((m) => mealState(day, m).marcados[m.marcar[0].id]).length;
-  const contadores = diet.refeicoes.filter((m) => m.tipo === 'contador');
+  const prefs = prefsStore.use();
+  // Frutas do dia e água do dia podem ser desligadas em Configurações → Acompanhar no dia
+  const contadores = diet.refeicoes.filter((m) => m.tipo === 'contador' && (prefs.frutas || !isFruitCounter(m)));
   // O aviso de "nenhuma opção marcada" só aparece na primeira refeição com opções
   const alvos = mealTargets(diet);
   const primeiraComOpcoes = diet.refeicoes.find((m) => m.tipo !== 'contador' && m.opcoes?.length)?.id;
@@ -97,6 +101,12 @@ export default function DietPage({ day, update }) {
               <dd>{counterTotal(diet, day, m)}</dd>
             </div>
           ))}
+          {prefs.agua && (
+            <div>
+              <dt>água</dt>
+              <dd>{((day.agua || 0) / 1000).toLocaleString('pt-BR')}<small> L</small></dd>
+            </div>
+          )}
         </dl>
       </section>
       <div className="page-tools">
@@ -142,16 +152,17 @@ export default function DietPage({ day, update }) {
 
 
       {/* Contadores (frutas do dia) depois do "Fora do plano" */}
-      {contadores.length > 0 && (
+      {(contadores.length > 0 || prefs.agua) && (
         <ol className="timeline counters">
           {contadores.map((m) => (
             <CounterCard key={m.id} diet={diet} meal={m} day={day} setMeal={setMeal} />
           ))}
+          {prefs.agua && <WaterCard day={day} update={update} />}
         </ol>
       )}
 
       <WaterNote />
-      <FruitNote />
+      {prefs.frutas && <FruitNote />}
       <MealTargetNote />
 
     </>
