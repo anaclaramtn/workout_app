@@ -2,6 +2,9 @@ import { Inline } from '../../ui/controls.jsx';
 import { MealIcon } from '../../ui/icons.jsx';
 import { counterTotal, linkedCount, mealState } from './model.js';
 
+/** A partir de quantas frutas sugerir contar as calorias em "Fora do plano". */
+const FRUTAS_RELEVANTES = 4;
+
 /**
  * Contador (ex.: frutas do dia) como uma fileira de quadradinhos: tocar no 3º marca 3.
  * Tocar no último marcado desmarca ele. Os quadrados da faixa ideal têm borda tracejada.
@@ -62,6 +65,16 @@ export function CounterCard({ diet, meal, day, setMeal }) {
           {ideal && <span>ideal {ideal} por dia</span>}
           {linked > 0 && <span>{linked === 1 ? '1 vem das refeições' : `${linked} vêm das refeições`}</span>}
         </p>
+
+        {/* Frutas sem calorias: a partir de 4 no dia, sugere somar as que passaram em "Fora do plano" */}
+        {meal.kcalCada === 0 && /fruta/i.test(meal.titulo) && n >= FRUTAS_RELEVANTES && (
+          <div className="fruit-tip">
+            <p>
+              {n} frutas no dia já somam calorias relevantes. Se quiser que entrem na conta, adicione as que passaram
+              do ideal em "Fora do plano", logo acima.
+            </p>
+          </div>
+        )}
 
         {meal.notas.filter((t) => t.trim()).map((t, i) => <Inline as="p" key={i} className="note-text" text={t} />)}
       </section>

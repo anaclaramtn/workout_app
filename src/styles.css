@@ -1298,3 +1298,7 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
 }
 .cal-export:disabled { opacity: .6; cursor: default; }
+
+/* Frutas do dia: dica a partir de 4 frutas */
+.fruit-tip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.fruit-tip p { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--muted); }
