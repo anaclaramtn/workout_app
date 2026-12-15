@@ -1290,3 +1290,11 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 }
 .day-sep + .day-list { margin-top: 2px; border-top: 0; }
 .day-sep + .day-list { padding-top: 2px; }
+
+/* Calendário: salvar o mês como imagem */
+.cal-export {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--text);
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.cal-export:disabled { opacity: .6; cursor: default; }

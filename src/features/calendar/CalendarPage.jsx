@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { DOW, MESES, pad, parse, today, ymd } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
-import { ChevronLeft, ChevronRight } from '../../ui/icons.jsx';
+import { ChevronLeft, ChevronRight, Download } from '../../ui/icons.jsx';
+import { calendarPNG, shareOrDownload } from './exportImage.js';
 import { progress } from '../day/dayLog.js';
 
 const HEAD = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']; // segunda primeiro
@@ -36,6 +37,17 @@ export default function CalendarPage({ setCur }) {
   const media = passados.length ? Math.round(passados.reduce((s, x) => s + x.p, 0) / passados.length) : 0;
   const pOf = Object.fromEntries(passados.map((x) => [x.d, x.p]));
   const isThisMonth = parse(t).getFullYear() === mes.y && parse(t).getMonth() === mes.m;
+
+  const [salvando, setSalvando] = useState(false);
+  const exportar = async () => {
+    setSalvando(true);
+    try {
+      const blob = await calendarPNG({ y: mes.y, m: mes.m, cells, pOf, hoje: t, stats: { completos, parciais, media } });
+      await shareOrDownload(blob, `everyday-${MESES[mes.m]}-${mes.y}.png`);
+    } finally {
+      setSalvando(false);
+    }
+  };
 
   const open = (d) => {
     setCur(d);
@@ -91,6 +103,9 @@ export default function CalendarPage({ setCur }) {
           <span><i className="lg none" /> Nada marcado</span>
         </div>
         <p className="sec-hint">Toque num dia para abrir o que foi marcado nele.</p>
+        <button type="button" className="cal-export" onClick={exportar} disabled={salvando}>
+          <Download size={17} /> {salvando ? 'Gerando imagem…' : 'Salvar o mês como imagem (PNG)'}
+        </button>
       </EdSection>
 
       <EdSection title="Resumo do mês">

@@ -46,7 +46,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 
 ### Acompanhamento
 - **Semana no topo:** cada dia se enche conforme o que foi cumprido. Tocar num dia abre ele; arrastar para o lado troca de semana.
-- **Calendário:** o primeiro cartão das Configurações, "Seu desempenho", mostra os últimos 7 dias e leva ao mês inteiro, com um resumo do mês.
+- **Calendário:** o primeiro cartão das Configurações, "Seu desempenho", mostra os últimos 7 dias e leva ao mês inteiro, com um resumo do mês. O mês pode ser salvo como imagem PNG (no celular, abre o compartilhar).
 
 ### Configurações
 - **Calorias do dia:** uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios, ritmo de perda), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
