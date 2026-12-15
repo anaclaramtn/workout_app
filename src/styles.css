@@ -1399,3 +1399,8 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .hero.summary .progress { margin: 14px 0; }
 .hero.summary .cta { margin-top: auto; }
 .rest.summary { justify-content: center; }
+
+/* Como instalar, em janela (Configurações → Sobre) */
+.install-sheet .install { display: grid; gap: 6px; margin-top: 8px; }
+.install-sheet .install-why { font-size: .95rem; }
+.install-sheet .install-steps { margin-bottom: 8px; font-size: .95rem; }

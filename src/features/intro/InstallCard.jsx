@@ -1,4 +1,5 @@
 import { Download, MoreVertical, Plus, ShareIOS } from '../../ui/icons.jsx';
+import { Sheet } from '../../ui/Sheet.jsx';
 import { introStore, isInstalled, platform, promptInstall, useCanPrompt } from './install.js';
 
 /** Ícone do botão do navegador, dentro da frase, para ajudar a achar. */
@@ -39,26 +40,11 @@ const TITLE = {
   desktop: 'Instale o Everyday no computador',
 };
 
-/**
- * Aviso na tela inicial enquanto o app está aberto no navegador: como instalar neste aparelho.
- * Some quando o app é instalado ou quando a pessoa toca em "Agora não". `force` mostra de novo
- * (Configurações → Instalar o app).
- */
-export function InstallCard({ force, onClose }) {
-  const intro = introStore.use();
-  const canPrompt = useCanPrompt();
-  if (isInstalled() || (!force && intro.instalar)) return null;
-
+/** Por que instalar e o passo a passo deste aparelho (ou o botão Instalar, quando o navegador deixa). */
+function InstallHowTo({ canPrompt }) {
   const p = platform();
-  const tipo = p.split('-')[0];
-  const close = () => {
-    introStore.update((x) => { x.instalar = true; });
-    onClose?.();
-  };
-
   return (
-    <aside className="reminder install" aria-label="Instalar o app">
-      <p className="install-title"><b>{TITLE[tipo]}</b></p>
+    <>
       <p className="install-why">Abre em tela cheia, como um app, e funciona sem internet.</p>
       {canPrompt ? (
         <p className="install-why">É só tocar em Instalar.</p>
@@ -67,6 +53,26 @@ export function InstallCard({ force, onClose }) {
           {STEPS[p].map((txt, i) => <li key={i}>{txt}</li>)}
         </ol>
       )}
+    </>
+  );
+}
+
+/**
+ * Aviso na tela inicial enquanto o app está aberto no navegador: como instalar neste aparelho.
+ * Some quando o app é instalado ou quando a pessoa toca em "Agora não".
+ */
+export function InstallCard() {
+  const intro = introStore.use();
+  const canPrompt = useCanPrompt();
+  if (isInstalled() || intro.instalar) return null;
+
+  const tipo = platform().split('-')[0];
+  const close = () => introStore.update((x) => { x.instalar = true; });
+
+  return (
+    <aside className="reminder install" aria-label="Instalar o app">
+      <p className="install-title"><b>{TITLE[tipo]}</b></p>
+      <InstallHowTo canPrompt={canPrompt} />
       <div className="reminder-actions">
         <button type="button" className="rem-later" onClick={close}>Agora não</button>
         {canPrompt && (
@@ -76,5 +82,25 @@ export function InstallCard({ force, onClose }) {
         )}
       </div>
     </aside>
+  );
+}
+
+/** O mesmo passo a passo numa janela, aberta em Configurações → Sobre → Como instalar o app. */
+export function InstallSheet({ onClose }) {
+  const canPrompt = useCanPrompt();
+  const tipo = platform().split('-')[0];
+  return (
+    <Sheet title="Instalar o app" sub={TITLE[tipo]} onClose={onClose} className="install-sheet">
+      {(close) => (
+        <div className="install">
+          <InstallHowTo canPrompt={canPrompt} />
+          {canPrompt && (
+            <button type="button" className="cta" onClick={() => promptInstall().then((ok) => ok && close())}>
+              <Download size={18} /> Instalar
+            </button>
+          )}
+        </div>
+      )}
+    </Sheet>
   );
 }

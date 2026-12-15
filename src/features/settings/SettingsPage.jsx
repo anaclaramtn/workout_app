@@ -13,6 +13,7 @@ import { ImportSection } from '../import/ImportSection.jsx';
 import { PerformanceCard } from '../calendar/PerformanceCard.jsx';
 import { introStore, isInstalled } from '../intro/install.js';
 import { AccountSection } from '../account/AccountUI.jsx';
+import { InstallSheet } from '../intro/InstallCard.jsx';
 
 /** #config: aparência, calendário, calorias do dia, dados e créditos. */
 export default function SettingsPage() {
@@ -22,6 +23,7 @@ export default function SettingsPage() {
   const set = (k, v) => prefsStore.update((p) => { p[k] = v; });
   const info = backupInfo.use();
   const [persist, setPersist] = useState(undefined);
+  const [instalar, setInstalar] = useState(false);
   useEffect(() => {
     persistenceStatus().then(setPersist);
   }, []);
@@ -132,12 +134,13 @@ export default function SettingsPage() {
             <button
               type="button"
               className="add-btn"
-              onClick={() => { introStore.update((x) => { x.instalar = false; }); location.hash = '#dieta'; }}
+              onClick={() => setInstalar(true)}
             >
               Como instalar o app
             </button>
           )}
         </div>
+        {instalar && <InstallSheet onClose={() => setInstalar(false)} />}
         <p className="sec-hint">Versão {__APP_VERSION__}</p>
         <p className="credit">
           Alimentos: Tabela TACO (NEPA/UNICAMP) e{' '}
