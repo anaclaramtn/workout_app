@@ -43,8 +43,20 @@ export default function WorkoutPage({ cur, day, update }) {
   const secoes = sectionsProgress(w.secoes, day.treino.ex);
   const total = secoes.reduce((t, s) => t + s.meta, 0);
   const marked = secoes.reduce((t, s) => t + Math.min(s.feitos, s.meta), 0);
-  const feito = day.treino.feito;
-  const setEx = (id, v) => update((d) => { d.treino.ex[id] = v; });
+  // O treino está feito quando todos os blocos estão completos; marcar o último exercício já conclui
+  const completo = (ex) => total > 0 && sectionsProgress(w.secoes, ex).every((s) => s.completa);
+  const feito = total > 0 ? completo(day.treino.ex) : day.treino.feito;
+  const setEx = (id, v) =>
+    update((d) => {
+      d.treino.ex[id] = v;
+      d.treino.feito = completo(d.treino.ex);
+    });
+  // Atalho: marca todos os exercícios de uma vez (sem exercícios, só marca o treino)
+  const concluir = () =>
+    update((d) => {
+      if (total > 0) for (const s of w.secoes) for (const e of s.exercicios) d.treino.ex[e.id] = true;
+      d.treino.feito = total > 0 ? true : !d.treino.feito;
+    });
 
   return (
     <>
@@ -66,7 +78,8 @@ export default function WorkoutPage({ cur, day, update }) {
           type="button"
           className={'cta' + (feito ? ' done' : '')}
           aria-pressed={feito}
-          onClick={() => update((d) => { d.treino.feito = !d.treino.feito; })}
+          disabled={feito && total > 0}
+          onClick={concluir}
         >
           {feito && <CheckIcon size={20} />}
           {feito ? 'Treino concluído' : 'Marcar treino como feito'}

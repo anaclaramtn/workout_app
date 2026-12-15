@@ -1277,3 +1277,4 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .fora-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .fora-head h2 { margin: 0; font-family: var(--display); font-size: 1.15rem; }
 .card.fora .sec-hint { margin: 4px 0 0; }
+.cta.done:disabled { opacity: 1; cursor: default; }

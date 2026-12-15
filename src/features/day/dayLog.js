@@ -3,7 +3,7 @@ import { readJSON, writeJSON } from '../../core/storage.js';
 import { dietStore } from '../diet/store.js';
 import { dietProgressItems } from '../diet/model.js';
 import { workoutStore } from '../workout/store.js';
-import { workoutFor } from '../workout/model.js';
+import { sectionsProgress, workoutFor } from '../workout/model.js';
 
 const empty = () => ({ v: 2, dieta: {}, treino: { feito: false, mob: false, ex: {} } });
 
@@ -27,7 +27,12 @@ export const saveDay = (date, day) => writeJSON('d:' + date, day);
 export function progress(date) {
   const day = loadDay(date);
   const items = dietProgressItems(dietStore.get(), day);
-  if (!workoutFor(workoutStore.get(), date).rest) items.push(day.treino.feito);
+  const w = workoutFor(workoutStore.get(), date);
+  if (!w.rest) {
+    // Igual à tela do treino: com exercícios, está feito quando todos os blocos estão completos
+    const secoes = sectionsProgress(w.secoes || [], day.treino.ex);
+    items.push(secoes.length ? secoes.every((s) => s.completa) : day.treino.feito);
+  }
   if (!items.length) return 0;
   return Math.round((items.filter(Boolean).length / items.length) * 100);
 }
