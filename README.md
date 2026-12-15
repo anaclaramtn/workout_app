@@ -32,30 +32,28 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 ## Funcionalidades
 
 ### Dieta
-- **Calorias do dia:** a soma do que foi marcado aparece numa fita métrica com a meta. A margem é de 7% da meta (verde: "meta cumprida"), até 12% fica em alerta e, acima disso, em vermelho.
-- **Refeições com opções:** cada refeição pode ter alimentos fixos e opções para escolher no dia (ex.: tapioca ou pão de queijo). As refeições feitas se recolhem.
-- **Comi outra coisa:** na própria tela do dia, cada refeição tem "+ Comi outra coisa" e, no fim, o cartão "Fora do plano". O alimento entra só naquele dia (a ficha não muda) e soma nas calorias na hora.
-- **Meta de cada refeição:** a meta do dia é dividida entre as refeições (café 20–25%, almoço 30–35%, jantar 20–25%, lanches e ceia com o resto), e uma barrinha em cada refeição avisa quando ela passa 15% do ideal. Dá para definir a meta de uma refeição à mão, e a IA pode sugerir outra divisão. Frutas do dia e "Fora do plano" ficam de fora.
-- **Frutas do dia:** um contador para marcar quantas frutas você comeu. Não entra na soma de calorias.
-- **Editar pelo app:** "Editar dieta" monta a ficha pelo celular, com busca de alimentos na Tabela TACO e no Open Food Facts. Antes de digitar, a busca sugere os alimentos recentes e uma lista de rápidos em porções de casa (pão francês, ovo cozido, iogurte...), adicionados com um toque. A busca mostra só alimentos prontos (cozidos, grelhados, assados) e o leite líquido; crus, só os que se comem assim, como frutas e salada.
-- **Avisos com fontes:** no fim da dieta, três avisos curtos, cada um com "Saiba por quê" e as fontes: beber cerca de 1,5 L de água por dia (mulheres) ou 2 L (homens), por que as frutas do dia não somam calorias e como é calculada a meta de cada refeição.
+- **Calorias do dia** numa fita métrica com a meta: verde até 7% acima, amarelo até 12%, vermelho acima disso.
+- **Refeições com opções** para escolher no dia, cada uma com a sua meta (a mesma regra de cores do dia). As feitas se recolhem.
+- **Comi outra coisa / Fora do plano:** alimentos só daquele dia, sem mudar a ficha.
+- **Frutas e água do dia (opcionais):** até 6 frutas, que não somam calorias, e copos de 500 ml com a meta pelo sexo (1,5 L ou 2 L).
+- **Editar dieta** pelo celular, com busca na Tabela TACO e no Open Food Facts.
 
 ### Treino
-- **Treino do dia:** os exercícios de cada dia da semana, em blocos, com séries e o progresso do dia. Todo dia de treino começa com "Mobilidade / aquecimento" e termina com "Cardio", onde se registra o tipo e o tempo. O treino só conta como completo com os exercícios, a mobilidade e o cardio.
-- **Como fazer:** fotos e descrição de cada exercício, do catálogo do wger ou da pasta [`assets/exercises/`](assets/exercises/README.md).
-- **Editar pelo app:** "Editar treino" monta a semana, com busca de exercícios no wger.
+- **Treino do dia** em blocos, com séries, progresso e "como fazer" (fotos e descrição de cada exercício).
+- **Mobilidade e cardio:** todo dia de treino tem os dois; o cardio pede tipo e tempo (mínimo de 20 min). O treino só fica completo com exercícios, mobilidade e cardio.
+- **Editar treino** pela semana, com busca de exercícios no wger.
 
 ### Acompanhamento
-- **Semana no topo:** cada dia se enche conforme o que foi cumprido. Tocar num dia abre ele; arrastar para o lado troca de semana.
-- **Calendário:** o primeiro cartão das Configurações, "Seu desempenho", mostra os últimos 7 dias e leva ao mês inteiro, com um resumo do mês. O mês pode ser salvo como imagem PNG (no celular, abre o compartilhar).
+- **Semana no topo** que se enche conforme o dia é cumprido, e **calendário** do mês, que pode ser salvo como imagem.
+- **Avisos com fontes** (água, frutas, refeições, mobilidade e cardio), a maioria estudos de 2020 para cá. Podem ser escondidos.
 
 ### Configurações
-- **Calorias do dia:** uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios, ritmo de perda), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
-- **Montar com IA:** depois de calcular as calorias, um modelo de texto com essa meta para colar numa IA junto com o que você come e o seu treino, em lista ou em texto livre. A IA monta a dieta dentro da meta (salada e frutas não contam), pode ajustar a meta de cada refeição à rotina e explica cada mudança. A resposta é importada com uma prévia, que mostra os ajustes e o total do dia; os alimentos sem calorias são procurados na Tabela TACO.
-- **Conta (opcional):** entrar com o Google, no tutorial ou nas Configurações, leva a dieta, o treino e os dias marcados para todos os aparelhos, em tempo real. Dá para continuar sem login.
-- **Aparência:** tema claro, escuro ou automático, 8 cores e tamanho do texto (3 tamanhos). O ícone do app tem versão clara e escura, conforme o tema do celular na hora de instalar.
-- **Começar do zero:** "Esvaziar a dieta" e "Esvaziar o treino" voltam a ficha ao começo (o app já começa vazio).
-- **Primeiro uso:** um tutorial curto (com o login opcional e os dois jeitos de registrar a dieta: ficha pronta ou dia a dia) e um aviso de como instalar o app (iPhone, Android ou computador). Os dois podem ser abertos de novo em Configurações → Sobre.
+- **Calorias do dia:** estimativa pelo peso, idade, altura e treino, que pode virar a meta da dieta.
+- **Acompanhar no dia** (frutas e água) e **Aparência** (tema, 8 cores, tamanho do texto e avisos).
+- **Montar com IA:** um modelo com a sua meta para a IA montar dieta e treino, importado com prévia.
+- **Conta (opcional)** com o Google, para usar em vários aparelhos.
+- **Dados:** exportar a dieta e o treino para outra pessoa e esvaziar dieta, treino ou calendário, sempre com confirmação e opção de desfazer.
+- **Sobre:** o tutorial do primeiro uso e como instalar o app (iPhone, Android ou computador).
 
 ## Privacidade e dados
 
@@ -92,7 +90,7 @@ Publicado na Vercel ([workoutapp-henna.vercel.app](https://workoutapp-henna.verc
 
 - **Alimentos:** [Tabela TACO](https://nepa.unicamp.br/) (NEPA/UNICAMP) e [Open Food Facts](https://world.openfoodfacts.org) (ODbL). O leite líquido usa a média dos rótulos de leite UHT.
 - **Exercícios:** [wger](https://wger.de) (imagens e descrições em CC BY-SA, com o crédito de cada uma no app) e as fotos de [`assets/exercises/`](assets/exercises/README.md), com as fontes listadas lá.
-- **Água, frutas e meta das refeições:** as referências aparecem no próprio app, em "Saiba por quê".
+- **Avisos (água, frutas, refeições, mobilidade e cardio):** as referências aparecem no próprio app, em "Saiba por quê".
 
 ## Licença
 
