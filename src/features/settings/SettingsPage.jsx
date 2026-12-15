@@ -58,6 +58,8 @@ export default function SettingsPage() {
 
       <AccountSection />
 
+      <CaloriesSummary />
+
       <EdSection title="Acompanhar no dia" hint="O que aparece na tela da dieta, além das refeições.">
         <div className="track-opts">
           <Switch checked={prefs.frutas} onChange={(v) => set('frutas', v)} label="Frutas do dia" sub="ideal de 2 a 3 por dia" />
@@ -75,7 +77,7 @@ export default function SettingsPage() {
         )}
       </EdSection>
 
-      <EdSection title="Aparência">
+      <EdSection title="Aparência" fold>
         <p className="field-label sub">Tema</p>
         <div className="chips">
           {THEMES.map(([k, label]) => (
@@ -94,14 +96,20 @@ export default function SettingsPage() {
         </div>
         <p className="field-label sub" id="txt-label">Tamanho do texto</p>
         <TextSizeSlider value={prefs.texto} onChange={(k) => set('texto', k)} />
+        <div className="track-opts ap-switch">
+          <Switch
+            checked={prefs.avisos}
+            onChange={(v) => set('avisos', v)}
+            label="Mostrar os avisos"
+            sub="as explicações com fontes no fim da dieta e do treino (água, frutas, refeições, mobilidade e cardio)"
+          />
+        </div>
       </EdSection>
 
 
-      <CaloriesSummary />
-
       <ImportSection />
 
-      <EdSection title="Dados">
+      <EdSection title="Dados" fold>
         <p className="ed-status">
           Para passar a sua dieta e o seu treino para outra pessoa, exporte um arquivo. Vão só a dieta e o treino montados,
           sem o calendário (os dias marcados). Quem usa o arquivo fica com o próprio calendário.

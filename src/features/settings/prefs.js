@@ -26,10 +26,12 @@ export const TEXT_SIZES = [
 
 export const prefsStore = createStore(
   'pref:app',
-  () => ({ tema: 'auto', cor: 'marinho', texto: 'normal', frutas: true, agua: false }),
+  () => ({ tema: 'auto', cor: 'marinho', texto: 'normal', avisos: true, frutas: false, agua: false }),
   (p) => ({
-    // O que acompanhar na tela da dieta: frutas do dia (ligado) e água do dia (desligado)
-    frutas: p?.frutas !== false,
+    // O que acompanhar na tela da dieta: frutas e água do dia começam desligadas
+    frutas: p?.frutas === true,
+    // Avisos com explicação e fontes (água, frutas, refeições, mobilidade, cardio): começam ligados
+    avisos: p?.avisos !== false,
     agua: p?.agua === true,
     tema: THEMES.some(([k]) => k === p?.tema) ? p.tema : 'auto',
     cor: COLORS.some(([k]) => k === p?.cor) ? p.cor : OLD_COLORS[p?.cor] || 'marinho',

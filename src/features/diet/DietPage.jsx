@@ -149,9 +149,13 @@ export default function DietPage({ day, update }) {
         </ol>
       )}
 
-      <WaterNote />
-      {prefs.frutas && <FruitNote />}
-      <MealTargetNote />
+      {prefs.avisos && (
+        <>
+          <WaterNote />
+          {prefs.frutas && <FruitNote />}
+          <MealTargetNote />
+        </>
+      )}
 
     </>
   );

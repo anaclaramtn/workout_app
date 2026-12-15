@@ -1511,6 +1511,24 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .sq-btn.plain, .ibtn.back { border: 0; background: transparent; }
 .sq-btn.plain:active, .ibtn.back:active { background: var(--surface-2); }
 
+/* Seções que abrem e fecham (Aparência, Dados) */
+.ed-sec.fold { padding-top: 0; padding-bottom: 0; }
+.fold-head {
+  width: 100%; min-height: 56px; padding: 14px 0; margin: 0; border: 0; background: none; color: var(--text);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer;
+}
+.fold-head .sec-title { margin: 0; }
+.fold-head svg { flex: none; color: var(--muted); transition: transform .2s; }
+.ed-sec.fold.open { padding-bottom: 18px; }
+.ed-sec.fold.open .fold-head svg { transform: rotate(180deg); }
+.ed-sec.fold.open .fold-head { margin-bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .fold-head svg { transition: none; } }
+
 /* O desenho do ícone (não a área de toque) alinha com a margem do texto: "Everyday" e os cards */
 .top-actions .sq-btn.plain { margin-right: -11px; }
 .ibtn.back { margin-left: -13px; }
+.ap-switch { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+/* Sair da conta: vermelho, mas no lugar de sempre (à esquerda) */
+.link-btn.acc-out { margin-left: 0; }
+.acc-note { margin: 10px 0 0; font-size: .8rem; line-height: 1.4; color: var(--muted); }
+.acc-note + .acc-out { margin-top: 6px; }

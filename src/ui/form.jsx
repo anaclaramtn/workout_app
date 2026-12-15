@@ -2,7 +2,7 @@ import { avisar } from './feedback.jsx';
 // Campos dos editores de ficha.
 import { useEffect, useId, useState } from 'react';
 import { toNum } from '../core/text.js';
-import { ArrowDown, ArrowUp, ChevronLeft as ArrowLeft, Trash } from './icons.jsx';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft as ArrowLeft, Trash } from './icons.jsx';
 
 export function TextField({ label, value, onChange, placeholder, multiline, className = '', ...rest }) {
   const id = useId();
@@ -119,8 +119,24 @@ export function EditorBar({ back, title, sub }) {
   );
 }
 
-/** Grupo de campos com título. */
-export function EdSection({ title, hint, children, actions }) {
+/** Grupo de campos com título. Com `fold`, começa fechado e abre ao tocar no título. */
+export function EdSection({ title, hint, children, actions, fold }) {
+  const [aberta, setAberta] = useState(false);
+  if (fold)
+    return (
+      <section className={'card ed-sec fold' + (aberta ? ' open' : '')}>
+        <button type="button" className="sec-head fold-head" aria-expanded={aberta} onClick={() => setAberta((v) => !v)}>
+          <h3 className="sec-title">{title}</h3>
+          <ChevronDown size={20} />
+        </button>
+        {aberta && (
+          <>
+            {hint && <p className="sec-hint">{hint}</p>}
+            {children}
+          </>
+        )}
+      </section>
+    );
   return (
     <section className="card ed-sec">
       {(title || actions) && (

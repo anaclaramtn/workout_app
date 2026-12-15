@@ -21,7 +21,7 @@ function syncText(acc, sync) {
   if (sync.error === 'offline') return 'Sem internet: as mudanças vão para a conta quando a conexão voltar.';
   if (sync.error) return 'Não foi possível sincronizar agora. O app tenta de novo sozinho.';
   if (sync.pending) return 'Enviando as últimas mudanças…';
-  return 'Tudo salvo na sua conta.';
+  return ''; // tudo salvo: não precisa de aviso
 }
 
 /** Configurações → Conta. Só aparece quando o Firebase está configurado. */
@@ -41,10 +41,10 @@ export function AccountSection() {
               <small>{acc.user.email}</small>
             </span>
           </div>
-          <p className={'acc-status' + (sync.error ? ' warn' : '')}>{syncText(acc, sync)}</p>
-          <p className="sec-hint">A dieta, o treino e os dias marcados aparecem em todos os aparelhos em que você entrar com esta conta.</p>
-          <button type="button" className="link-btn acc-out" onClick={signOut}>Sair da conta</button>
-          <p className="sec-hint">Ao sair, os dados continuam neste aparelho, mas deixam de sincronizar.</p>
+          {/* Só aparece quando há algo a avisar (conectando, sem internet, erro, enviando) */}
+          {syncText(acc, sync) && <p className={'acc-status' + (sync.error ? ' warn' : '')}>{syncText(acc, sync)}</p>}
+          <p className="acc-note">Dieta, treino e dias marcados em todos os seus aparelhos. Ao sair, ficam só neste.</p>
+          <button type="button" className="link-btn danger acc-out" onClick={signOut}>Sair da conta</button>
         </>
       ) : (
         <>

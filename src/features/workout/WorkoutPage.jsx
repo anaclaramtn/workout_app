@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Check as CheckIcon, Moon, Pencil } from '../../ui/icons.jsx';
 import { workoutStore } from './store.js';
+import { prefsStore } from '../settings/prefs.js';
 import { blocosCompletos, isEmptyWorkout, sectionsProgress, workoutFor, workoutStatus } from './model.js';
 import { CardioSection } from './Cardio.jsx';
 import { avisar } from '../../ui/feedback.jsx';
@@ -14,6 +15,7 @@ export default function WorkoutPage({ cur, day, update }) {
   const w = workoutFor(ficha, cur);
   const [aberto, setAberto] = useState(null); // exercício com o "como fazer" aberto
   const cardioRef = useRef(null);
+  const { avisos } = prefsStore.use(); // avisos com explicação (Configurações → Aparência)
 
   const editLink = (
     <div className="page-tools">
@@ -41,8 +43,8 @@ export default function WorkoutPage({ cur, day, update }) {
           {w.msg && <p>{w.msg}</p>}
         </section>
         {editLink}
-        <MobilityNote />
-        <CardioNote />
+        {avisos && <MobilityNote />}
+        {avisos && <CardioNote />}
       </>
     );
   }
@@ -185,8 +187,8 @@ export default function WorkoutPage({ cur, day, update }) {
         </div>
       )}
 
-      <MobilityNote />
-      <CardioNote />
+      {avisos && <MobilityNote />}
+      {avisos && <CardioNote />}
 
       {aberto && (
         <ExerciseSheet

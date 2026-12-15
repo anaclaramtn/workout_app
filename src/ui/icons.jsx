@@ -23,6 +23,7 @@ function Svg({ children, size = 20, className, fill }) {
 
 /* Navegação: setas longas e finas */
 export const ChevronLeft = (p) => <Svg {...p}><path d="M20 12H4M9 7l-5 5 5 5" /></Svg>;
+export const ChevronDown = (p) => <Svg {...p}><path d="M6 9l6 6 6-6" /></Svg>;
 export const ChevronRight = (p) => <Svg {...p}><path d="M4 12h16M15 7l5 5-5 5" /></Svg>;
 export const ArrowUp = (p) => <Svg {...p}><path d="M7 14l5-5 5 5" /></Svg>;
 export const ArrowDown = (p) => <Svg {...p}><path d="M7 10l5 5 5-5" /></Svg>;
