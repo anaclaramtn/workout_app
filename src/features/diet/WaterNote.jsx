@@ -1,14 +1,15 @@
+import { Sources } from '../../ui/Sources.jsx';
 import { Droplet } from '../../ui/icons.jsx';
 
-// Aviso sobre beber água, no fim da tela da dieta. O texto segue o que os estudos mostram,
-// sem exagero: o efeito de "acelerar o metabolismo" não se confirmou; o que tem evidência é
-// a água antes das refeições ajudar a comer menos, e a hidratação baixa elevar a vasopressina.
+// Aviso sobre beber água, no fim da tela da dieta. Estudos de 2020 para cá: a necessidade de água
+// varia muito e parte dela vem da comida; só beber mais água não emagrece, trocar bebida açucarada
+// por água pode ajudar um pouco; beber mais diminui a vasopressina em quem bebe pouco.
+// A meta de litros segue a referência oficial da EFSA (de 2010, ainda em vigor).
 const FONTES = [
-  ['EFSA: ingestão de água recomendada', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4472938/'],
-  ['Água e gasto de energia: reavaliação (2015)', 'https://pubmed.ncbi.nlm.nih.gov/26690288/'],
-  ['500 ml de água antes das refeições (2010)', 'https://pubmed.ncbi.nlm.nih.gov/19661958/'],
-  ['Água antes das refeições na atenção primária (2015)', 'https://pubmed.ncbi.nlm.nih.gov/26237305/'],
-  ['Mais água e menos vasopressina (2019)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6541888/'],
+  ['Quanta água o corpo troca por dia: 5.604 pessoas em 23 países (Science, 2022)', 'https://pubmed.ncbi.nlm.nih.gov/36423296/'],
+  ['Mais água e peso: revisão de 8 ensaios clínicos (Nutrients, 2024)', 'https://pubmed.ncbi.nlm.nih.gov/38612997/'],
+  ['Mais água, menos vasopressina em quem bebe pouco (Scientific Reports, 2021)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8716535/'],
+  ['EFSA: referência oficial de ingestão de água (2010, em vigor)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4472938/'],
 ];
 
 /** "Beba água": lembrete curto, com o porquê e as fontes num "Saiba por quê". */
@@ -26,37 +27,27 @@ export function WaterNote() {
           <summary>Saiba por quê</summary>
           <ul>
             <li>
-              <b>Por que 1,5 litro:</b> a referência europeia (EFSA) fala em 2 litros por dia para mulheres e 2,5 para
-              homens, mas esse é o total de água do dia, e de 20% a 30% dele já vem da comida (frutas, legumes, arroz,
-              feijão, sopas). Por isso a meta aqui é só do que você bebe, um pouco menor e mais fácil de cumprir.
+              <b>Por que 1,5 litro:</b> a referência oficial europeia (EFSA) fala em 2 litros por dia para mulheres e
+              2,5 para homens, contando toda a água do dia, inclusive a da comida. Um estudo de 2022 que mediu a água
+              de 5.604 pessoas mostrou que a necessidade varia muito (com idade, tamanho, atividade e clima) e que só
+              uma parte vem do que se bebe: o resto vem dos alimentos e do próprio metabolismo. Por isso a meta aqui é
+              só do que você bebe, um pouco menor.
             </li>
             <li>
-              <b>Fome e dieta:</b> beber cerca de 500 ml de água antes das refeições ajudou a comer menos e a perder
-              de 1,3 a 2 kg a mais em 12 semanas, em estudos com dieta.
-            </li>
-            <li>
-              <b>Metabolismo:</b> a água participa de todo o metabolismo, mas beber mais não “acelera” o gasto de
-              energia de forma relevante. Um estudo de 2003 viu esse efeito, mas os estudos seguintes não repetiram.
+              <b>Peso:</b> numa revisão de 2024 com 8 ensaios clínicos em pessoas com sobrepeso, só aumentar a água não
+              mudou o peso de forma significativa. Trocar refrigerante e sucos adoçados por água pode ajudar um pouco.
             </li>
             <li>
               <b>Retenção de líquidos:</b> quando você bebe pouco, o corpo libera mais vasopressina, o hormônio que faz
-              os rins segurarem água; beber mais diminui esse hormônio. A causa mais comum de inchaço, porém, é o
-              excesso de sal.
+              os rins segurarem água. Num estudo de 2021 com pessoas que bebiam pouco, 1,5 litro a mais por dia, por 6
+              semanas, baixou esse hormônio. A causa mais comum de inchaço, porém, é o excesso de sal.
             </li>
             <li>
               Quem tem doença nos rins ou no coração pode ter limite de líquidos: siga a orientação médica. Inchaço
               que não passa merece avaliação.
             </li>
           </ul>
-          <p className="note-src">
-            Fontes:{' '}
-            {FONTES.map(([nome, url], i) => (
-              <span key={url}>
-                <a href={url} target="_blank" rel="noopener">{nome}</a>
-                {i < FONTES.length - 1 ? ' · ' : ''}
-              </span>
-            ))}
-          </p>
+          <Sources fontes={FONTES} />
         </details>
       </div>
     </aside>

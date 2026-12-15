@@ -130,6 +130,21 @@ export const Info = (p) => (
     <path d="M12 11v5M12 7.5v.5" />
   </Svg>
 );
+export const Pulse = (p) => ( // coração com linha de batimento: cardio
+  <Svg {...p}>
+    <path d="M12 19.5s-7.5-4.4-7.5-10A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z" />
+    <path d="M3 12.5h4.5l1.5-2.5 2.5 5 2-3.5h7.5" />
+  </Svg>
+);
+export const Stretch = (p) => ( // pessoa alongando: mobilidade
+  <Svg {...p}>
+    <circle cx="14" cy="4.5" r="1.8" />
+    <path d="M14 7.5l-2 6 4 2.5 1 5" />
+    <path d="M12 13.5l-4.5 1.5-3 5" />
+    <path d="M13.3 9.5L19 6.5" />
+    <path d="M13 9.8L7 7" />
+  </Svg>
+);
 export const Droplet = (p) => ( // gota de água
   <Svg {...p}>
     <path d="M12 3.5c3.2 4 5.5 7.2 5.5 10a5.5 5.5 0 0 1-11 0c0-2.8 2.3-6 5.5-10z" />

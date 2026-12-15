@@ -1,11 +1,11 @@
+import { Sources } from '../../ui/Sources.jsx';
 import { AppleFruit } from '../../ui/icons.jsx';
 
 // Aviso sobre o contador de frutas não somar calorias, no fim da tela da dieta.
 const FONTES = [
-  ['Fruta inteira, quanto se come e o peso: revisão (2019)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6518666/'],
-  ['Frutas e mudança de peso em 133 mil adultos (2015)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4578962/'],
-  ['OMS: alimentação saudável', 'https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
-  ['Tabela TACO (calorias das frutas)', 'https://nepa.unicamp.br/'],
+  ['OMS: alimentação saudável (recomendação atual)', 'https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
+  ['Suco 100% de fruta e peso: 42 estudos (JAMA Pediatrics, 2024)', 'https://pubmed.ncbi.nlm.nih.gov/38227336/'],
+  ['Tabela TACO, da Unicamp (calorias das frutas)', 'https://nepa.unicamp.br/'],
 ];
 
 /** Por que as "Frutas do dia" não entram na soma de calorias. */
@@ -22,18 +22,17 @@ export function FruitNote() {
           <summary>Saiba por quê</summary>
           <ul>
             <li>
-              <b>Poucas calorias, muita saciedade:</b> a fruta inteira tem muita água e fibra e poucas calorias para o
-              volume (uma maçã ou uma banana fica perto de 50 a 100 kcal). Em estudos, comer fruta antes ou no lugar
-              de outros alimentos fez as pessoas comerem menos depois.
-            </li>
-            <li>
-              <b>O que os estudos mostram:</b> numa revisão de 2019, acrescentar fruta à dieta ajudou a manter o peso
-              ou a perder um pouco. Num acompanhamento de mais de 130 mil adultos, quem passou a comer mais frutas
-              ganhou menos peso ao longo dos anos, principalmente com frutas vermelhas, maçã e pera.
+              <b>Poucas calorias para o volume:</b> a fruta inteira tem muita água e fibra. Pela Tabela TACO, 100 g de
+              maçã têm 56 kcal, de mamão 40 e de morango 30; uma banana média fica perto de 80 a 100 kcal.
             </li>
             <li>
               <b>Recomendação:</b> a OMS recomenda pelo menos 400 g de frutas, verduras e legumes por dia, cerca de 5
-              porções.
+              porções, para reduzir o risco de doenças crônicas e garantir fibra suficiente.
+            </li>
+            <li>
+              <b>Suco não é fruta inteira:</b> numa revisão de 2024 com 42 estudos, cada copo a mais de suco 100% por
+              dia veio com mais ganho de peso em crianças; em adultos, a ligação apareceu quando não se contavam as
+              calorias do suco. Os autores recomendam limitar o suco. Por isso suco entra como alimento, não no contador.
             </li>
             <li>
               <b>Quando vale contar:</b> fruta tem calorias, sim, e o açúcar natural também entra no total do dia.
@@ -43,20 +42,11 @@ export function FruitNote() {
             </li>
             <li>
               <b>Frutas mais calóricas:</b> abacate, coco e açaí (principalmente o adoçado) têm bem mais energia por
-              porção do que morango, mamão ou maçã. Em 100 g, o coco tem cerca de 400 kcal, o abacate 96 e o açaí com
-              xarope 110, contra 30 do morango, 40 do mamão e 56 da maçã. Essas, e também suco e fruta seca, é melhor
-              adicionar como alimento.
+              porção. Em 100 g, o coco tem cerca de 400 kcal, o abacate 96 e o açaí com xarope 110. Essas, e também
+              suco e fruta seca, é melhor adicionar como alimento.
             </li>
           </ul>
-          <p className="note-src">
-            Fontes:{' '}
-            {FONTES.map(([nome, url], i) => (
-              <span key={url}>
-                <a href={url} target="_blank" rel="noopener">{nome}</a>
-                {i < FONTES.length - 1 ? ' · ' : ''}
-              </span>
-            ))}
-          </p>
+          <Sources fontes={FONTES} />
         </details>
       </div>
     </aside>

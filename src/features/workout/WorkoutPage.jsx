@@ -4,6 +4,8 @@ import { workoutStore } from './store.js';
 import { blocosCompletos, isEmptyWorkout, sectionsProgress, workoutFor, workoutStatus } from './model.js';
 import { CardioSection } from './Cardio.jsx';
 import { avisar } from '../../ui/feedback.jsx';
+import { MobilityNote } from './MobilityNote.jsx';
+import { CardioNote } from './CardioNote.jsx';
 import { Toggle } from '../../ui/controls.jsx';
 import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
@@ -39,6 +41,8 @@ export default function WorkoutPage({ cur, day, update }) {
           {w.msg && <p>{w.msg}</p>}
         </section>
         {editLink}
+        <MobilityNote />
+        <CardioNote />
       </>
     );
   }
@@ -180,6 +184,9 @@ export default function WorkoutPage({ cur, day, update }) {
           <button type="button" className="link-btn" onClick={zerar}>Desmarcar tudo e zerar o treino do dia</button>
         </div>
       )}
+
+      <MobilityNote />
+      <CardioNote />
 
       {aberto && (
         <ExerciseSheet

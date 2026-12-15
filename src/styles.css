@@ -1254,8 +1254,6 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 @keyframes week-in-r { from { transform: translateX(40%); opacity: 0; } }
 @keyframes week-in-l { from { transform: translateX(-40%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .week.from-right, .week.from-left { animation: none; } }
-.note-src { line-height: 2.2; }
-.note-src a { padding: 8px 0; }
 .block-sec.mob .toggle { min-height: 44px; margin-top: 4px; }
 
 /* Alimentos adicionados só no dia (tela da dieta) */
@@ -1454,3 +1452,7 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .link-btn.danger { color: var(--danger); }
 .reset-day { display: flex; justify-content: center; margin: 4px 0 8px; }
 .reset-day .link-btn { color: var(--muted); font-weight: 600; font-size: .88rem; }
+
+/* Fontes dos avisos: na mesma linha, separadas por vírgula */
+.note-src { line-height: 1.7; }
+.note-src a { padding: 3px 0; }
