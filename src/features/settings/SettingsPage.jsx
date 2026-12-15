@@ -145,6 +145,11 @@ export default function SettingsPage() {
           <a href="https://wger.de" target="_blank" rel="noopener">wger.de</a> e{' '}
           <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a>.
         </p>
+        <p className="credit">
+          © 2026 Ana Clara · Código aberto sob a{' '}
+          <a href="https://github.com/anaclaramtn/workout_app/blob/main/LICENSE" target="_blank" rel="noopener">licença MIT</a> ·{' '}
+          <a href="https://github.com/anaclaramtn/workout_app" target="_blank" rel="noopener">Código no GitHub</a>
+        </p>
       </EdSection>
     </>
   );
