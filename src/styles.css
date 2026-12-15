@@ -1278,3 +1278,7 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .fora-head h2 { margin: 0; font-family: var(--display); font-size: 1.15rem; }
 .card.fora .sec-hint { margin: 4px 0 0; }
 .cta.done:disabled { opacity: 1; cursor: default; }
+
+/* Refeição com opções e nenhuma marcada: o que é da ficha fica apagado e não conta */
+.opt-none { margin: 6px 0 2px; font-size: .8rem; font-style: italic; color: var(--muted); }
+.receipt.muted { opacity: .45; }

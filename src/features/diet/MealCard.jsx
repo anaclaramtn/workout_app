@@ -13,7 +13,12 @@ import { uid } from '../../core/text.js';
 export function MealCard({ diet, meal, ms, setMeal }) {
   const opt = currentOption(meal, ms);
   const { exibir } = mealKcal(meal, ms);
-  const toggle = (id) => setMeal(meal, (s) => { s.marcados[id] = !s.marcados[id]; });
+  const toggle = (id) =>
+    setMeal(meal, (s) => {
+      s.marcados[id] = !s.marcados[id];
+      // Marcou como feita sem escolher opção: guarda "nenhuma" (só conta o que foi adicionado)
+      if (meal.opcoes.length && s.escolha === undefined) s.escolha = opt ? opt.id : null;
+    });
   const kc = (c) => {
     const k = c.conta ? diet.refeicoes.find((m) => m.id === c.conta)?.kcalCada : c.kcal;
     return [k ? `+${k}` : '', c.obs].filter(Boolean).join(' · ') || null;
@@ -21,6 +26,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
   const [principal, ...outras] = meal.marcar;
   const feito = !!(principal && ms.marcados[principal.id]);
   const secundarias = [...(opt ? opt.extras : []), ...outras];
+  const semEscolha = meal.opcoes.length > 0 && !opt;
   const itens = [...meal.base, ...(opt ? opt.itens : [])];
   const [aberta, setAberta] = useState(false);
   const recolhida = feito && !aberta;
@@ -44,7 +50,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
         )}
         {recolhida && (
           <p className="fold-sub">
-            Feito{opt && meal.opcoes.length > 1 ? ` · ${opt.nome}` : ''}
+            Feito{opt ? ` · ${opt.nome}` : semEscolha ? ' · nenhuma opção da ficha' : ''}
             {secundarias.filter((c) => ms.marcados[c.id]).map((c) => ` · ${c.label}`).join('')}
             {ms.dia.length > 0 && ` · +${ms.dia.length} a mais`}
           </p>
@@ -52,22 +58,31 @@ export function MealCard({ diet, meal, ms, setMeal }) {
         {!recolhida && (
           <>
 
-        {meal.opcoes.length > 1 && (
+        {meal.opcoes.length > 0 && (
           <div className="field">
             {meal.rotulo && <p className="field-label">{meal.rotulo}</p>}
+            {/* Nenhuma vem marcada; tocar de novo na escolhida desmarca */}
             <div className="chips scroll">
               {meal.opcoes.map((o) => (
-                <Chip key={o.id} pressed={o.id === opt.id} onClick={() => setMeal(meal, (s) => { s.escolha = o.id; })}>
+                <Chip
+                  key={o.id}
+                  pressed={o.id === opt?.id}
+                  onClick={() => setMeal(meal, (s) => { s.escolha = o.id === opt?.id ? null : o.id; })}
+                >
                   {o.nome}
                 </Chip>
               ))}
             </div>
           </div>
         )}
-        {meal.opcoes.length === 1 && <p className="field-label one-opt">{opt.nome}</p>}
+        {semEscolha && (
+          <p className="opt-none">
+            Nenhuma opção marcada. Escolha uma acima ou adicione o que comeu em "Comi outra coisa": só o que estiver marcado ou adicionado entra na conta.
+          </p>
+        )}
 
         {itens.length > 0 && (
-          <ul className="receipt">
+          <ul className={'receipt' + (semEscolha ? ' muted' : '')} aria-label={semEscolha ? 'Da ficha (não conta até escolher uma opção)' : undefined}>
             {itens.map((it) => (
               <li key={it.id}>
                 <Inline className="r-txt" text={it.texto} />

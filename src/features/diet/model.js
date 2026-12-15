@@ -124,9 +124,16 @@ export const FORA = '_fora';
 /** Alimentos adicionados só naquele dia (pela tela do dia, sem mexer na ficha). */
 export const diaItens = (day, id) => (Array.isArray(day.dieta[id]?.dia) ? day.dieta[id].dia : []);
 
+/**
+ * Opção escolhida no dia, ou null. Por padrão nenhuma vem marcada: o que está na ficha
+ * só entra nas calorias quando a pessoa escolhe uma opção. (escolha null = "nenhuma".)
+ */
 export function currentOption(meal, ms) {
-  if (!meal.opcoes?.length) return null;
-  return meal.opcoes.find((o) => o.id === ms.escolha) || meal.opcoes[0];
+  if (!meal.opcoes?.length || ms.escolha === null) return null;
+  const o = meal.opcoes.find((x) => x.id === ms.escolha);
+  if (o) return o;
+  // Dias marcados antes desta regra não guardavam a escolha e usavam a 1ª opção
+  return meal.marcar[0] && ms.marcados[meal.marcar[0].id] ? meal.opcoes[0] : null;
 }
 
 /** Caixas visíveis (extras da opção escolhida + "marcar"). */
@@ -153,7 +160,9 @@ export function mealKcal(meal, ms) {
   const opt = currentOption(meal, ms);
   const on = (c) => ms.marcados[c.id] && !c.conta; // caixas ligadas a contador entram por ele
   const extras = opt ? opt.extras.reduce((t, e) => t + (on(e) ? e.kcal || 0 : 0), 0) : 0;
-  const exibir = baseKcal(meal) + (opt ? optionKcal(opt) : 0) + extras;
+  // Com opções e nenhuma escolhida, nada da ficha conta (nem os alimentos fixos)
+  const daFicha = meal.opcoes?.length && !opt ? 0 : baseKcal(meal) + (opt ? optionKcal(opt) : 0);
+  const exibir = daFicha + extras;
   const [principal, ...outras] = meal.marcar;
   const feito = principal && ms.marcados[principal.id];
   const adicionais = outras.reduce((t, c) => t + (on(c) ? c.kcal || 0 : 0), 0);
