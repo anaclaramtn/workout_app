@@ -9,10 +9,11 @@ const FoodSearch = lazy(() => import('./editor/FoodSearch.jsx').then((m) => ({ d
  * O que foi comido a mais num dia, sem mexer na ficha: a lista (com × para tirar)
  * e o botão que abre a busca de alimentos.
  */
-export function DayFoods({ items, onAdd, onRemove, label = 'Comi outra coisa' }) {
+export function DayFoods({ items, onAdd, onRemove, label = 'Comi outra coisa', separada = false }) {
   const [busca, setBusca] = useState(false);
   return (
     <div className="day-foods">
+      {items.length > 0 && separada && <p className="day-sep">Adicionado por fora</p>}
       {items.length > 0 && (
         <ul className="receipt day-list">
           {items.map((it) => (

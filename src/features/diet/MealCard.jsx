@@ -95,6 +95,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
         {/* O que foi comido a mais hoje: entra só neste dia, a ficha não muda */}
         <DayFoods
           items={ms.dia}
+          separada={itens.length > 0}
           label={itens.length || meal.opcoes.length ? 'Comi outra coisa' : 'Adicionar o que comi'}
           onAdd={(it) => setMeal(meal, (s) => { (s.dia ||= []).push({ ...it, id: it.id || uid('i') }); })}
           onRemove={(id) => setMeal(meal, (s) => { s.dia = (s.dia || []).filter((x) => x.id !== id); })}

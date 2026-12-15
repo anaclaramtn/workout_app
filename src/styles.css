@@ -1283,3 +1283,10 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .opt-none { margin: 6px 0 2px; font-size: .8rem; font-style: italic; color: var(--muted); }
 .receipt.muted { opacity: .45; }
 .note + .note { margin-top: 12px; }
+/* Reta entre o que é da ficha (opção) e o que foi adicionado por fora */
+.day-sep {
+  margin: 10px 0 0; padding-top: 8px; border-top: 1.5px solid var(--rule);
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint);
+}
+.day-sep + .day-list { margin-top: 2px; border-top: 0; }
+.day-sep + .day-list { padding-top: 2px; }
