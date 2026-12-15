@@ -3,7 +3,7 @@ import { EdSection } from '../../ui/form.jsx';
 import { Sheet } from '../../ui/Sheet.jsx';
 import { Copy, Download, Info, Upload } from '../../ui/icons.jsx';
 import { dietStore } from '../diet/store.js';
-import { baseKcal, fruitCounter, normalizeDiet, optionKcal } from '../diet/model.js';
+import { baseKcal, fruitCounter, mealTargets, normalizeDiet, optionKcal } from '../diet/model.js';
 import { workoutStore } from '../workout/store.js';
 import { normalizeWorkout } from '../workout/model.js';
 import { buildTemplate, copyTemplate, downloadTemplate } from './template.js';
@@ -146,6 +146,8 @@ function ImportSheet({ onClose }) {
 
   const nada = plan && !plan.meals && !plan.days;
 
+  const linhas = plan ? plan.avisos.filter((a) => a.startsWith('Linha ')) : [];
+  const alertas = plan ? plan.avisos.filter((a) => !a.startsWith('Linha ')) : [];
   return (
     <Sheet title="Importar dieta e treino" sub={plan ? 'Confira antes de substituir' : 'Cole a resposta da IA'} onClose={onClose}>
       {(close) =>
@@ -176,6 +178,10 @@ function ImportSheet({ onClose }) {
                 “# Treino: Segunda — Inferiores”.
               </p>
             )}
+            {/* Avisos sobre o texto todo (cortado, refeição repetida) ficam à vista; linhas soltas, recolhidas */}
+            {alertas.length > 0 && (
+              <ul className="kcal-warn imp-alerts" role="alert">{alertas.map((a, i) => <li key={i}>{a}</li>)}</ul>
+            )}
             {plan.ajustes.length > 0 && (
               <div className="imp-ajustes">
                 <p>O que a IA mudou na sua lista</p>
@@ -187,7 +193,8 @@ function ImportSheet({ onClose }) {
                 <h3 className="imp-h">Dieta <span>substitui a atual</span></h3>
                 <DayTotal meals={plan.meals} meta={plan.meta || dietStore.get().metaKcal} />
                 <ul className="imp-list">
-                  {plan.meals.map((m) => {
+                  {plan.meals.map((m, _i, todas) => {
+                    const alvo = mealTargets({ metaKcal: plan.meta || dietStore.get().metaKcal, refeicoes: todas })[m.id];
                     const b = baseKcal(m);
                     const ks = m.opcoes.map(optionKcal);
                     const min = b + (ks.length ? Math.min(...ks) : 0);
@@ -198,8 +205,9 @@ function ImportSheet({ onClose }) {
                         <b>{m.titulo}</b>
                         <span>
                           {n} {n === 1 ? 'alimento' : 'alimentos'}
-                          {m.opcoes.length > 0 && ` · ${m.opcoes.length} opções`}
+                          {m.opcoes.length > 0 && ` · ${m.opcoes.length} ${m.opcoes.length === 1 ? 'opção' : 'opções'}`}
                           {m.marcar.length > 1 && ` · ${m.marcar.length - 1} ${m.marcar.length === 2 ? 'extra' : 'extras'}`}
+                          {alvo?.kcal > 0 && ` · ideal ~${fmt(alvo.kcal)}${alvo.auto ? '' : ' (da IA)'}`}
                         </span>
                         <em>{min === max ? fmt(min) : `${fmt(min)}–${fmt(max)}`} kcal</em>
                       </li>
@@ -242,10 +250,10 @@ function ImportSheet({ onClose }) {
                 </ul>
               </>
             )}
-            {plan.avisos.length > 0 && (
+            {linhas.length > 0 && (
               <details className="imp-details">
-                <summary>{plan.avisos.length} {plan.avisos.length === 1 ? 'linha não foi entendida' : 'linhas não foram entendidas'}</summary>
-                <ul>{plan.avisos.map((a, i) => <li key={i}>{a}</li>)}</ul>
+                <summary>{linhas.length} {linhas.length === 1 ? 'linha não foi entendida' : 'linhas não foram entendidas'}</summary>
+                <ul>{linhas.map((a, i) => <li key={i}>{a}</li>)}</ul>
               </details>
             )}
             {!nada && (

@@ -71,7 +71,12 @@ export function parsePlan(text) {
   const ajustes = []; // o que a IA disse que mudou na lista
   let emAjuste = false;
   const lines = String(text).split(/\r?\n/);
+  // Resposta com bloco de código: o que fica fora dele é conversa da IA ("Claro! Aqui está…"),
+  // ignorada sem aviso (os "> AJUSTE:" valem dentro ou fora)
+  const temBloco = lines.some((l) => /^\s*```/.test(l));
+  let dentroBloco = false;
   lines.forEach((raw, i) => {
+    if (/^\s*```/.test(raw)) dentroBloco = !dentroBloco;
     const aj = raw.match(/^\s*>\s*\**\s*ajuste\s*:?\**\s*(.+)$/i);
     if (aj) {
       emAjuste = !/\(exemplo\)/i.test(aj[1]);
@@ -97,6 +102,13 @@ export function parsePlan(text) {
         id, tipo: 'refeicao', titulo, kcal: null, meta: null, notas: [], base: [], rotulo: '', opcoes: [],
         marcar: [{ id: `${id}:feito`, label: doneLabel(titulo), kcal: null, obs: '', conta: null }],
       };
+      // A mesma refeição duas vezes (ex.: colou o modelo, com o exemplo, junto da resposta):
+      // fica a última, que é a da IA
+      const dup = meals.findIndex((x) => fold(x.titulo) === fold(titulo));
+      if (dup >= 0) {
+        meals.splice(dup, 1);
+        avisos.push(`${titulo} aparece mais de uma vez; ficou a última.`);
+      }
       meals.push(meal);
       target = meal.base;
       wday = sec = null;
@@ -176,8 +188,12 @@ export function parsePlan(text) {
       }
     }
 
+    if (temBloco && !dentroBloco) return;
     avisos.push(`Linha ${n} ignorada: "${line.length > 60 ? line.slice(0, 60) + '…' : line}"`);
   });
+
+  // Bloco de código aberto e não fechado: a pessoa copiou só um pedaço da resposta
+  if (dentroBloco) avisos.unshift('A resposta parece ter sido copiada pela metade (o bloco de código não fecha). Confira se veio tudo.');
 
   let days = null;
   if (dayList.length) {

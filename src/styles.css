@@ -1384,3 +1384,6 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .meal-target.over .mt-txt b { color: var(--amber); font-weight: 600; }
 .kc.over, :root:not([data-theme="light"]) .kc.over, :root[data-theme="dark"] .kc.over { color: var(--amber); }
 
+/* Importar: avisos sobre o texto todo */
+.imp-alerts { margin: 0 0 10px; padding-left: 28px; display: grid; gap: 4px; }
+
