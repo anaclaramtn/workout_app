@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Chip, DoneButton, Inline, Toggle } from '../../ui/controls.jsx';
-import { ArrowDown, Check, MealIcon, Plus } from '../../ui/icons.jsx';
+import { ArrowDown, Check, MealIcon } from '../../ui/icons.jsx';
 import { currentOption, mealKcal } from './model.js';
+import { DayFoods } from './DayFoods.jsx';
+import { uid } from '../../core/text.js';
 
 /**
  * Card de uma refeição do dia: opções, alimentos com as kcal e o botão de feito.
@@ -44,6 +46,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
           <p className="fold-sub">
             Feito{opt && meal.opcoes.length > 1 ? ` · ${opt.nome}` : ''}
             {secundarias.filter((c) => ms.marcados[c.id]).map((c) => ` · ${c.label}`).join('')}
+            {ms.dia.length > 0 && ` · +${ms.dia.length} a mais`}
           </p>
         )}
         {!recolhida && (
@@ -74,11 +77,13 @@ export function MealCard({ diet, meal, ms, setMeal }) {
           </ul>
         )}
 
-        {!itens.length && !meal.opcoes.length && (
-          <a className="edit-link add-food" href={'#dieta/editar/' + meal.id}>
-            <Plus size={15} /> Adicionar alimentos
-          </a>
-        )}
+        {/* O que foi comido a mais hoje: entra só neste dia, a ficha não muda */}
+        <DayFoods
+          items={ms.dia}
+          label={itens.length || meal.opcoes.length ? 'Comi outra coisa' : 'Adicionar o que comi'}
+          onAdd={(it) => setMeal(meal, (s) => { (s.dia ||= []).push({ ...it, id: it.id || uid('i') }); })}
+          onRemove={(id) => setMeal(meal, (s) => { s.dia = (s.dia || []).filter((x) => x.id !== id); })}
+        />
 
         {meal.notas.filter((n) => n.trim()).map((n, i) => <Inline as="p" key={i} className="note-text" text={n} />)}
 

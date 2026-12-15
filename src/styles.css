@@ -1262,3 +1262,18 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .water-src { line-height: 2.2; }
 .water-src a { padding: 8px 0; }
 .block-sec.mob .toggle { min-height: 44px; margin-top: 4px; }
+
+/* Alimentos adicionados só no dia (tela da dieta) */
+.day-foods { margin-top: 6px; }
+.day-list li { align-items: center; }
+.day-list .r-val { margin-left: auto; }
+.day-rm {
+  flex: none; width: 36px; height: 36px; margin: -6px -8px -6px 2px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--faint); border-radius: 50%; cursor: pointer;
+}
+.day-rm:hover { color: var(--text); background: var(--surface-2); }
+.day-add { border: 0; background: none; padding: 8px 0; min-height: 40px; cursor: pointer; font: inherit; }
+.card.fora { margin-top: 14px; }
+.fora-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fora-head h2 { margin: 0; font-family: var(--display); font-size: 1.15rem; }
+.card.fora .sec-hint { margin: 4px 0 0; }

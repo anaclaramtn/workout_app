@@ -2,7 +2,8 @@ import { fmt } from '../../core/dates.js';
 import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
 import { useState } from 'react';
-import { calorieStatus, counterTotal, dayKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState } from './model.js';
+import { DayFoods } from './DayFoods.jsx';
+import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 import { WaterNote } from './WaterNote.jsx';
@@ -114,6 +115,21 @@ export default function DietPage({ day, update }) {
           <a className="cta" href="#dieta/editar">Montar a dieta</a>
         </section>
       )}
+
+      {/* Comeu algo fora das refeições: registra só neste dia */}
+      <section className="card fora" aria-label="Fora do plano">
+        <div className="fora-head">
+          <h2>Fora do plano</h2>
+          {diaItens(day, FORA).length > 0 && <span className="kc">{fmt(itemsKcal(diaItens(day, FORA)))}<small> kcal</small></span>}
+        </div>
+        <p className="sec-hint">Comeu algo a mais hoje? Adicione aqui. Entra só neste dia, a ficha não muda.</p>
+        <DayFoods
+          items={diaItens(day, FORA)}
+          label="Adicionar alimento"
+          onAdd={(it) => update((d) => { ((d.dieta[FORA] ||= {}).dia ||= []).push(it); })}
+          onRemove={(id) => update((d) => { d.dieta[FORA].dia = d.dieta[FORA].dia.filter((x) => x.id !== id); })}
+        />
+      </section>
 
       <WaterNote />
 

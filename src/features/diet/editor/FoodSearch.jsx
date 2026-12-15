@@ -13,7 +13,7 @@ import { QUICK, getRecent, pushRecent, toItem } from '../nutrition/quick.js';
  * e devolve um item pronto para a ficha: { id, texto, kcal, alimento }. Também aceita
  * um alimento digitado à mão: { id, texto, kcal }.
  */
-export function FoodSearch({ onPick: pick, onClose }) {
+export function FoodSearch({ onPick: pick, onClose, cta = 'Adicionar à refeição' }) {
   // Tudo que entra na ficha vai também para os recentes
   const onPick = (it) => {
     pushRecent(it);
@@ -126,7 +126,7 @@ export function FoodSearch({ onPick: pick, onClose }) {
             <p className="portion-k">
               <b>{fmt(kcalFor(sel, gramas))} kcal</b> <span>({fmt(Math.round(sel.kcal100))} kcal em 100 g)</span>
             </p>
-            <button type="button" className="cta" disabled={!gramas} onClick={() => add(close)}>Adicionar à refeição</button>
+            <button type="button" className="cta" disabled={!gramas} onClick={() => add(close)}>{cta}</button>
           </div>
         ) : manual ? (
           <div className="portion">
@@ -145,7 +145,7 @@ export function FoodSearch({ onPick: pick, onClose }) {
               placeholder="Opcional"
             />
             <button type="button" className="cta" disabled={!manual.nome.trim()} onClick={() => addManual(close)}>
-              Adicionar à refeição
+              {cta}
             </button>
           </div>
         ) : (

@@ -34,6 +34,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 ### Dieta
 - **Calorias do dia:** a soma do que foi marcado aparece numa fita métrica com a meta. A margem é de 7% da meta (verde: "meta cumprida"), até 12% fica em alerta e, acima disso, em vermelho.
 - **Refeições com opções:** cada refeição pode ter alimentos fixos e opções para escolher no dia (ex.: tapioca ou pão de queijo). As refeições feitas se recolhem.
+- **Comi outra coisa:** na própria tela do dia, cada refeição tem "+ Comi outra coisa" e, no fim, o cartão "Fora do plano". O alimento entra só naquele dia (a ficha não muda) e soma nas calorias na hora.
 - **Frutas do dia:** um contador para marcar quantas frutas você comeu. Não entra na soma de calorias.
 - **Editar pelo app:** "Editar dieta" monta a ficha pelo celular, com busca de alimentos na Tabela TACO e no Open Food Facts. Antes de digitar, a busca sugere os alimentos recentes e uma lista de rápidos em porções de casa (pão francês, ovo cozido, iogurte...), adicionados com um toque. A busca mostra só alimentos prontos (cozidos, grelhados, assados) e o leite líquido; crus, só os que se comem assim, como frutas e salada.
 - **Beba água:** no fim da dieta, um lembrete de cerca de 1,5 L por dia para mulheres e 2 L para homens, em bebidas, e, em "Saiba por quê", o que os estudos dizem sobre fome, metabolismo e retenção de líquidos, com as fontes.

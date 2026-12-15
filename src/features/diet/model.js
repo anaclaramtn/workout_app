@@ -116,8 +116,13 @@ export function emptyDiet(metaKcal = 1400, nota = 'Valores aproximados') {
 
 export function mealState(day, meal) {
   const s = day.dieta[meal.id] || {};
-  return { escolha: s.escolha, marcados: s.marcados || {}, qtd: s.qtd || 0 };
+  return { escolha: s.escolha, marcados: s.marcados || {}, qtd: s.qtd || 0, dia: Array.isArray(s.dia) ? s.dia : [] };
 }
+
+/** Chave, no registro do dia, do que foi comido fora das refeições ("Fora do plano"). */
+export const FORA = '_fora';
+/** Alimentos adicionados só naquele dia (pela tela do dia, sem mexer na ficha). */
+export const diaItens = (day, id) => (Array.isArray(day.dieta[id]?.dia) ? day.dieta[id].dia : []);
 
 export function currentOption(meal, ms) {
   if (!meal.opcoes?.length) return null;
@@ -152,14 +157,16 @@ export function mealKcal(meal, ms) {
   const [principal, ...outras] = meal.marcar;
   const feito = principal && ms.marcados[principal.id];
   const adicionais = outras.reduce((t, c) => t + (on(c) ? c.kcal || 0 : 0), 0);
-  return { exibir, contado: (feito ? exibir : 0) + adicionais };
+  // O que foi adicionado no dia já foi comido: conta sempre, mesmo sem marcar a refeição
+  const doDia = itemsKcal(ms.dia || []);
+  return { exibir: exibir + doDia, doDia, contado: (feito ? exibir : 0) + adicionais + doDia };
 }
 
 export function dayKcal(diet, day) {
   return diet.refeicoes.reduce(
     (t, m) =>
       t + (m.tipo === 'contador' ? counterTotal(diet, day, m) * (m.kcalCada || 0) : mealKcal(m, mealState(day, m)).contado),
-    0,
+    itemsKcal(diaItens(day, FORA)),
   );
 }
 
