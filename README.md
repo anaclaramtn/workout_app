@@ -9,7 +9,7 @@
 
 > **Um projeto pessoal, desenvolvido com o auxílio do [Claude](https://claude.ai).** O app tem um único objetivo: me ajudar a acompanhar melhor a minha dieta no dia a dia. As decisões são minhas, do que o app faz a como cada tela funciona, e eu testo cada mudança. O Claude entra como apoio na revisão do código. Não é, de forma alguma, um produto comercial ou um serviço de saúde: é uma ferramenta feita sob medida para mim.
 
-App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. Funciona sem conta e sem servidor: os dados ficam só no aparelho.
+App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeições do dia, as calorias somadas a partir dos alimentos e a meta diária. Funciona sem conta, com os dados no aparelho; entrando com o Google (opcional), eles ficam também na sua conta e aparecem em todos os aparelhos.
 
 **Acesse:** [workoutapp-henna.vercel.app](https://workoutapp-henna.vercel.app). No celular, dá para instalar na tela inicial.
 
@@ -51,20 +51,23 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 ### Configurações
 - **Calorias do dia:** uma estimativa das calorias diárias (peso, idade, altura, meta de peso, intensidade e frequência dos exercícios, ritmo de perda), que pode virar a meta da dieta. Os valores são aproximados e não substituem um nutricionista.
 - **Montar com IA:** depois de calcular as calorias, um modelo de texto com essa meta para colar numa IA junto com o que você come e o seu treino, em lista ou em texto livre. A IA monta a dieta dentro da meta (salada e frutas não contam) e explica cada mudança. A resposta é importada com uma prévia, que mostra os ajustes e o total do dia; os alimentos sem calorias são procurados na Tabela TACO.
+- **Conta (opcional):** entrar com o Google, no tutorial ou nas Configurações, leva a dieta, o treino e os dias marcados para todos os aparelhos, em tempo real. Dá para continuar sem login.
 - **Aparência:** tema claro, escuro ou automático, 8 cores e tamanho do texto.
 - **Primeiro uso:** um tutorial de 4 passos e um aviso de como instalar o app no aparelho (iPhone, Android ou computador). Os dois podem ser abertos de novo em Configurações → Sobre.
 
 ## Privacidade e dados
 
-- Tudo fica salvo no `localStorage` do aparelho: não há conta, servidor nem rastreamento.
+- Tudo fica salvo no `localStorage` do aparelho, sem rastreamento.
+- **Com login (opcional):** os dados também vão para o Firestore (Firebase), num espaço que só a sua conta lê e grava ([regras](firestore.rules)). Ao sair da conta, os dados continuam no aparelho. Como configurar: [docs/firebase.md](docs/firebase.md).
 - O app começa vazio: a dieta com as refeições sem alimentos e o treino com a semana sem exercícios. Em [`assets/diet/`](assets/diet/README.md) fica só a meta inicial.
 - **Backup:** nas Configurações dá para salvar e restaurar um arquivo com as fichas, as preferências e os dias marcados. Um aviso lembra quando faz tempo desde o último backup.
 - "Esvaziar a dieta" e "Esvaziar o treino", nas Configurações, volta a dieta ou o treino ao começo.
-- A internet só é usada para buscar produtos no Open Food Facts e exercícios no wger.
+- A internet é usada para buscar produtos no Open Food Facts e exercícios no wger e, com login, para sincronizar.
 
 ## Tecnologias
 
 - [React 19](https://react.dev) e [Vite 8](https://vite.dev), sem biblioteca de rotas nem de estado (rotas por `#hash`, dados num `createStore` próprio)
+- [Firebase](https://firebase.google.com) (Authentication e Firestore) para o login opcional, carregado só quando usado
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app): instalável, funciona sem internet e se atualiza sozinho
 - [marked](https://marked.js.org) para ler os arquivos `.md` de `assets/`
 
@@ -103,6 +106,7 @@ src/
     calories/   estimativa das calorias diárias (cálculo + tela)
     backup/     salvar e restaurar em arquivo, lembrete de backup, proteção contra limpeza
     import/     modelo para a IA preencher e importação da dieta e do treino
+    account/    login com o Google (Firebase) e sincronização entre aparelhos
     intro/      tutorial do primeiro uso e aviso de como instalar o app
     settings/   tela de Configurações e preferências de aparência
 ```
