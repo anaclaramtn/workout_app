@@ -104,7 +104,7 @@ export default function CalendarPage({ setCur }) {
         </div>
         <p className="sec-hint">Toque num dia para abrir o que foi marcado nele.</p>
         <button type="button" className="cal-export" onClick={exportar} disabled={salvando}>
-          <Download size={17} /> {salvando ? 'Gerando imagem…' : 'Salvar o mês como imagem (PNG)'}
+          <Download size={17} /> {salvando ? 'Gerando imagem…' : 'Baixar PNG'}
         </button>
       </EdSection>
 
