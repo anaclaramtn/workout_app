@@ -20,7 +20,7 @@ export function CounterCard({ diet, meal, day, setMeal }) {
 
   let status = null;
   if (lo != null) {
-    if (n < lo) status = `faltam ${lo - n}`;
+    if (n < lo) status = `${lo - n === 1 ? 'falta' : 'faltam'} ${lo - n}`;
     else if (n <= hi) status = 'na medida';
     else status = 'acima do ideal';
   }
