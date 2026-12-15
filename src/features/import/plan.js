@@ -3,6 +3,7 @@
 // acentos e maiúsculas nos marcadores, e avisa as linhas que não entendeu.
 import { fold, slug, uid } from '../../core/text.js';
 import { searchTaco } from '../diet/nutrition/index.js';
+import { META_MAX, META_MIN, metaValida } from '../diet/model.js';
 
 const DAYS = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
 export const DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -211,6 +212,10 @@ export function parsePlan(text) {
     }
   }
 
+  if (meta != null && !metaValida(meta)) {
+    avisos.push(`A meta do dia veio como ${meta} kcal, fora do aceito (${META_MIN} a ${META_MAX}); ficou a meta atual.`);
+    meta = null;
+  }
   return { meta, meals: meals.length ? meals : null, days, avisos, ajustes };
 }
 

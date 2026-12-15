@@ -1,3 +1,4 @@
+import { avisar } from './feedback.jsx';
 // Campos dos editores de ficha.
 import { useEffect, useId, useState } from 'react';
 import { toNum } from '../core/text.js';
@@ -67,15 +68,17 @@ export function IconButton({ label, onClick, children, danger, disabled }) {
 }
 
 /** Subir / descer / apagar um item de uma lista. */
-export function RowActions({ list, index, onChange, confirmDelete }) {
+export function RowActions({ list, index, onChange, apagado }) {
   const move = (d) => {
     const next = [...list];
     [next[index], next[index + d]] = [next[index + d], next[index]];
     onChange(next);
   };
+  // Apaga na hora e oferece desfazer (mais rápido que perguntar antes)
   const remove = () => {
-    if (confirmDelete && !window.confirm(confirmDelete)) return;
+    const antes = list;
     onChange(list.filter((_, i) => i !== index));
+    avisar(apagado || 'Pronto. Apagado.', { rotulo: 'Desfazer', fn: () => { onChange(antes); avisar('Desfeito.'); } });
   };
   return (
     <div className="row-actions">

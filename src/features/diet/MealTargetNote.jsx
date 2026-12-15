@@ -1,5 +1,5 @@
 import { Utensils } from '../../ui/icons.jsx';
-import { MARGEM_REFEICAO_PCT } from './model.js';
+import { MARGEM_LIMITE_PCT, MARGEM_OK_PCT } from './model.js';
 
 // Aviso sobre a meta de cada refeição, no fim da tela da dieta.
 const FONTES = [
@@ -14,8 +14,9 @@ export function MealTargetNote() {
       <div className="note-body">
         <p className="note-title">Meta de cada refeição</p>
         <p className="note-desc">
-          É uma referência para distribuir o dia, não uma regra: o que mais importa é o total do dia. O aviso só aparece
-          quando uma refeição passa {MARGEM_REFEICAO_PCT}% do ideal dela.
+          É uma referência para distribuir o dia, não uma regra: o que mais importa é o total do dia. As cores seguem a
+          mesma margem do dia: até {MARGEM_OK_PCT}% acima do ideal está tudo certo, entre {MARGEM_OK_PCT}% e{' '}
+          {MARGEM_LIMITE_PCT}% acima fica amarelo e passando de {MARGEM_LIMITE_PCT}% fica vermelho.
         </p>
         <details className="note-more">
           <summary>Como é calculada</summary>

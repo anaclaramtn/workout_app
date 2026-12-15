@@ -1,3 +1,4 @@
+import { comDesfazer } from '../../ui/feedback.jsx';
 import { useRef, useState } from 'react';
 import { EdSection } from '../../ui/form.jsx';
 import { Sheet } from '../../ui/Sheet.jsx';
@@ -70,7 +71,7 @@ export function ImportSection() {
           </li>
           <li>
             Toque em <b>Substituir</b>. A dieta e o treino atuais são trocados pelos do texto (só a parte que veio
-            nele). Se quiser guardar os atuais, salve um backup antes.
+            nele). Logo depois aparece a opção de desfazer.
           </li>
         </ol>
       )}
@@ -125,7 +126,12 @@ function ImportSheet({ onClose }) {
     read(t);
   };
 
-  const apply = (close) => {
+  const apply = (close) => comDesfazer(
+    plan.meals && plan.days ? 'Pronto. Dieta e treino trocados.' : plan.meals ? 'Pronto. Dieta trocada.' : 'Pronto. Treino trocado.',
+    [dietStore.key, workoutStore.key],
+    () => applyNow(close),
+  );
+  const applyNow = (close) => {
     if (plan.meals) {
       const atual = dietStore.get();
       const contadores = atual.refeicoes.filter((m) => m.tipo === 'contador');

@@ -5,6 +5,7 @@ import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { Check, Undo } from '../../ui/icons.jsx';
 import { BackupButtons } from '../backup/BackupButtons.jsx';
+import { comDesfazer, confirmar } from '../../ui/feedback.jsx';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
@@ -37,8 +38,8 @@ export default function SettingsPage() {
     : 'nunca';
 
   const fichas = [
-    [dietStore, 'a dieta', 'Esvaziar a dieta'],
-    [workoutStore, 'o treino', 'Esvaziar o treino'],
+    [dietStore, 'a dieta', 'Esvaziar a dieta', 'Pronto. Dieta esvaziada.'],
+    [workoutStore, 'o treino', 'Esvaziar o treino', 'Pronto. Treino esvaziado.'],
   ].filter(([s]) => s.isCustom());
 
   return (
@@ -106,12 +107,20 @@ export default function SettingsPage() {
         <p className="sec-hint">O app lembra você de salvar um backup a cada 2 semanas.</p>
         {fichas.length > 0 && (
           <div className="ed-actions">
-            {fichas.map(([s, nome, label]) => (
+            {fichas.map(([s, nome, label, pronto]) => (
               <button
                 key={s.key}
                 type="button"
                 className="add-btn danger"
-                onClick={() => window.confirm(`Esvaziar ${nome} e começar do zero? Tudo o que você montou será apagado (salve um backup antes, se quiser guardar).`) && s.reset()}
+                onClick={async () => {
+                  const ok = await confirmar({
+                    titulo: `Esvaziar ${nome}?`,
+                    texto: 'Tudo o que você montou será apagado e você começa do zero. Logo depois dá para desfazer.',
+                    ok: 'Esvaziar',
+                    perigo: true,
+                  });
+                  if (ok) comDesfazer(pronto, [s.key], s.reset);
+                }}
               >
                 <Undo size={18} /> {label}
               </button>

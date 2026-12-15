@@ -52,7 +52,7 @@ export function FoodSearch({ onPick: pick, onClose, cta = 'Adicionar à refeiç�
         .then((list) => setOff({ state: 'ok', list }))
         .catch((e) => {
           if (e.name === 'AbortError') return;
-          setOff({ state: 'error', list: [], msg: navigator.onLine ? e.message : 'Sem internet' });
+          setOff({ state: 'error', list: [], msg: navigator.onLine === false ? 'Sem internet' : 'Não foi possível buscar agora' });
         });
     }, 450);
     return () => {
@@ -190,7 +190,7 @@ export function FoodSearch({ onPick: pick, onClose, cta = 'Adicionar à refeiç�
 
                 <p className="field-label">Produtos de marca</p>
                 {off.state === 'loading' && <p className="r-empty">Buscando…</p>}
-                {off.state === 'error' && <p className="r-empty">{off.msg}. Use os alimentos comuns acima.</p>}
+                {off.state === 'error' && <p className="r-empty">{off.msg}. Tente de novo daqui a pouco ou use os alimentos comuns acima.</p>}
                 {off.state === 'idle' && <p className="r-empty">Digite pelo menos 3 letras.</p>}
                 {off.state === 'ok' &&
                   (off.list.length ? off.list.map((f) => <Result key={f.id} f={f} />) : <p className="r-empty">Nenhum produto encontrado.</p>)}

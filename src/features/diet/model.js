@@ -47,6 +47,11 @@ export function calorieStatus(total, meta) {
   return { tipo: diff > 0 ? 'muito' : 'falta', diff };
 }
 
+/** Meta diária aceita (kcal). Fora disso, a régua e as metas das refeições não fazem sentido. */
+export const META_MIN = 800;
+export const META_MAX = 6000;
+export const metaValida = (v) => Number.isFinite(v) && v >= META_MIN && v <= META_MAX;
+
 /** Contador de frutas do dia (toca no quadradinho de quantas comeu). Não entra na soma de calorias. */
 export const fruitCounter = () => ({
   id: 'frutas', tipo: 'contador', titulo: 'Frutas do dia', notas: [], kcalCada: 0, max: 8, idealMin: 2, idealMax: 3,
@@ -64,7 +69,7 @@ export function normalizeDiet(d) {
   const lista = v < 3 ? refeicoes.map((m) => (isFruit(m) ? { ...m, kcalCada: 0 } : m)) : refeicoes;
   return {
     v: DIET_VERSION,
-    metaKcal: Number(d?.metaKcal) || 1400,
+    metaKcal: metaValida(Number(d?.metaKcal)) ? Number(d.metaKcal) : 1400,
     nota: d?.nota || '',
     refeicoes: lista.map((m) =>
       m.tipo === 'contador'
@@ -208,8 +213,6 @@ export function mealShare(meal) {
   return PARTES.find(([re]) => re.test(t))?.[1] ?? PARTE_OUTRA;
 }
 
-/** Acima da meta da refeição em mais que isso (%): aviso amarelo. */
-export const MARGEM_REFEICAO_PCT = 15;
 
 /**
  * Meta de cada refeição: { [id]: { kcal, auto } }. As definidas à mão valem como estão; o que
@@ -228,8 +231,17 @@ export function mealTargets(diet) {
   return out;
 }
 
-/** A refeição passou da meta mais do que a folga? */
-export const overMealTarget = (kcal, alvo) => alvo > 0 && kcal > alvo * (1 + MARGEM_REFEICAO_PCT / 100);
+/**
+ * Situação da refeição em relação ao ideal dela, com as mesmas margens do dia (só para cima:
+ * abaixo do ideal não é problema, o resto do dia compensa):
+ *  'ok' até 7% acima · 'perto' de 7% a 12% acima (amarelo) · 'muito' mais de 12% acima (vermelho)
+ */
+export function mealStatus(kcal, alvo) {
+  if (!(alvo > 0) || !(kcal > alvo)) return 'ok';
+  const m = margens(alvo);
+  const diff = kcal - alvo;
+  return diff <= m.ok ? 'ok' : diff <= m.limite ? 'perto' : 'muito';
+}
 
 /** Itens de progresso do dia (para o anel da semana). */
 export function dietProgressItems(diet, day) {

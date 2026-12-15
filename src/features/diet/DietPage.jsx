@@ -20,7 +20,7 @@ export default function DietPage({ day, update }) {
   const st = calorieStatus(total, meta);
   const cls = { ok: ' ok', perto: ' warn', muito: ' over' }[st.tipo] || '';
   const [info, setInfo] = useState(false);
-  const pct = Math.min(100, (total / meta) * 100);
+  const pct = meta > 0 ? Math.min(100, (total / meta) * 100) : 0;
 
   const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador' && m.marcar[0]);
   const feitas = refeicoes.filter((m) => mealState(day, m).marcados[m.marcar[0].id]).length;

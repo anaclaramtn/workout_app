@@ -24,7 +24,7 @@ export function ExerciseSearch({ onPick, onClose }) {
     const t = setTimeout(() => {
       searchExercises(q)
         .then((list) => alive && setRes({ state: 'ok', list }))
-        .catch((e) => alive && setRes({ state: 'error', list: [], msg: navigator.onLine ? e.message : 'Sem internet' }));
+        .catch((e) => alive && setRes({ state: 'error', list: [], msg: navigator.onLine === false ? 'Sem internet' : 'Não foi possível buscar agora' }));
     }, 250);
     return () => {
       alive = false;
@@ -69,7 +69,7 @@ export function ExerciseSearch({ onPick, onClose }) {
               </button>
 
               {res.state === 'loading' && <p className="r-empty">Buscando… (a primeira busca baixa o catálogo)</p>}
-              {res.state === 'error' && <p className="r-empty">{res.msg}. Dá para adicionar pelo nome acima.</p>}
+              {res.state === 'error' && <p className="r-empty">{res.msg}. Tente de novo daqui a pouco ou adicione pelo nome acima.</p>}
               {res.state === 'ok' && !res.list.length && <p className="r-empty">Nada encontrado no catálogo.</p>}
               {res.list.map((r) => (
                 <button type="button" className="result" key={r.id} onClick={() => pick(close, r)}>

@@ -4,7 +4,7 @@ import { uid } from '../../../core/text.js';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
 import { ArrowDown, MealIcon, Pencil, Plus } from '../../../ui/icons.jsx';
 import { dietStore, updateMeal } from '../store.js';
-import { baseKcal, optionKcal, usesFixed, MARGEM_REFEICAO_PCT, mealTargets } from '../model.js';
+import { baseKcal, optionKcal, usesFixed, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, META_MAX, META_MIN, mealTargets, metaValida } from '../model.js';
 import { kcalFor } from '../nutrition/index.js';
 import { FoodSearch } from './FoodSearch.jsx';
 
@@ -56,14 +56,26 @@ function Overview({ diet }) {
     });
 
   const alvos = mealTargets(diet);
+  const [metaTxt, setMetaTxt] = useState(undefined);
   return (
     <>
       <EditorBar back="#dieta" title="Editar dieta" sub="As mudanças valem para todos os dias" />
 
       <EdSection title="Meta do dia">
         <div className="ed-grid">
-          <NumberField label="Meta diária" value={diet.metaKcal} onChange={(v) => set((d) => { d.metaKcal = v || 0; })} suffix="kcal" />
+          <NumberField
+            label="Meta diária"
+            value={diet.metaKcal}
+            onChange={(v) => { setMetaTxt(v); if (metaValida(v)) set((d) => { d.metaKcal = v; }); }}
+            suffix="kcal"
+            aria-invalid={metaTxt !== undefined && !metaValida(metaTxt)}
+          />
         </div>
+        {metaTxt !== undefined && !metaValida(metaTxt) && (
+          <p className="field-err" role="alert">
+            Use um valor entre {fmt(META_MIN)} e {fmt(META_MAX)} kcal. Enquanto isso, a meta continua {fmt(diet.metaKcal)} kcal.
+          </p>
+        )}
       </EdSection>
 
       <EdSection title="Refeições" hint="Toque numa refeição para mudar alimentos, opções, calorias e a meta dela.">
@@ -82,7 +94,7 @@ function Overview({ diet }) {
                 </span>
                 <Pencil size={16} />
               </a>
-              <RowActions list={diet.refeicoes} index={i} onChange={setList} confirmDelete={`Apagar "${m.titulo}" da dieta?`} />
+              <RowActions list={diet.refeicoes} index={i} onChange={setList} apagado={`Pronto. "${m.titulo}" saiu da dieta.`} />
             </div>
           ))}
         </div>
@@ -159,7 +171,7 @@ function MealEditor({ meal, diet }) {
                   list={meal.opcoes}
                   index={i}
                   onChange={(list) => set((m) => { m.opcoes = list; })}
-                  confirmDelete={`Apagar a variação "${o.nome}"?`}
+                  apagado={`Pronto. Variação "${o.nome}" apagada.`}
                 />
               </div>
               <p className="box-kcal">{fmt(optionKcal(o))} kcal nesta variação</p>
@@ -185,7 +197,7 @@ function MealEditor({ meal, diet }) {
 
       <EdSection
         title="Meta desta refeição"
-        hint={`Deixe em branco para o app calcular pela meta do dia (agora: ~${fmt(alvo.kcal)} kcal). O aviso aparece quando a refeição passa ${MARGEM_REFEICAO_PCT}% do ideal.`}
+        hint={`Deixe em branco para o app calcular pela meta do dia (agora: ~${fmt(alvo.kcal)} kcal). Como no dia: até ${MARGEM_OK_PCT}% acima do ideal está certo, até ${MARGEM_LIMITE_PCT}% fica amarelo e além disso, vermelho.`}
       >
         <NumberField
           label="Ideal"

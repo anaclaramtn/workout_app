@@ -124,3 +124,22 @@ export function createStore(key, makeDefault, normalize = (v) => v) {
   stores.add(store);
   return store;
 }
+
+/* ---------- Desfazer ---------- */
+
+/** Guarda o valor atual das chaves que passam no filtro (para poder desfazer depois). */
+export function snapshotKeys(test) {
+  const snap = {};
+  for (const k of allKeys()) if (test(k)) snap[k] = readJSON(k);
+  return snap;
+}
+
+/**
+ * Volta as chaves ao que estava na foto: regrava as que existiam e apaga as que surgiram depois.
+ * Avisa a sincronização (como qualquer mudança) e faz os stores e as telas relerem.
+ */
+export function restoreSnapshot(snap, test) {
+  for (const k of allKeys()) if (test(k) && !(k in snap)) removeKey(k);
+  for (const [k, v] of Object.entries(snap)) (v == null ? removeKey(k) : writeJSON(k, v));
+  remoteApplied();
+}

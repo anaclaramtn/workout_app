@@ -1,3 +1,4 @@
+import { comDesfazer, confirmar } from '../../../ui/feedback.jsx';
 import { useState } from 'react';
 import { DOW } from '../../../core/dates.js';
 import { fold, uid } from '../../../core/text.js';
@@ -65,35 +66,37 @@ function DayEditor({ w, dow }) {
   const [busca, setBusca] = useState(null); // id da seção recebendo o exercício
   const [open, setOpen] = useState(null); // exercício aberto para editar
 
-  const setRest = (rest) => {
+  const setRest = async (rest) => {
     if (rest) {
-      if (day?.secoes.some((s) => s.exercicios.length) && !window.confirm(`Transformar ${DOW[dow]} em descanso? Os exercícios deste dia serão apagados.`)) return;
-      workoutStore.update((x) => { x.dias[dow] = null; });
+      const temEx = day?.secoes.some((s) => s.exercicios.length);
+      if (temEx && !(await confirmar({ titulo: `${DOW[dow]} vira descanso?`, texto: 'Os exercícios deste dia serão apagados. Logo depois dá para desfazer.', ok: 'Virar descanso', perigo: true }))) return;
+      comDesfazer(`Pronto. ${DOW[dow]} agora é descanso.`, [workoutStore.key], () => workoutStore.update((x) => { x.dias[dow] = null; }));
     } else {
       workoutStore.update((x) => { x.dias[dow] = { titulo: 'Treino', sub: '', secoes: [] }; });
     }
   };
 
-  const copyFrom = (from) => {
+  const copyFrom = async (from) => {
     const src = w.dias[from];
     if (!src) return;
-    if (day.secoes.length && !window.confirm(`Substituir o treino de ${DOW[dow]} pelo de ${DOW[from]}?`)) return;
-    workoutStore.update((x) => {
+    if (day.secoes.length && !(await confirmar({ titulo: `Substituir o treino de ${DOW[dow]}?`, texto: `Ele fica igual ao de ${DOW[from]}. Logo depois dá para desfazer.`, ok: 'Substituir' }))) return;
+    comDesfazer(`Pronto. ${DOW[dow]} copiou o treino de ${DOW[from]}.`, [workoutStore.key], () => workoutStore.update((x) => {
       x.dias[dow] = {
         ...structuredClone(src),
         secoes: src.secoes.map((s) => ({ ...structuredClone(s), id: uid('s'), exercicios: s.exercicios.map((e) => ({ ...structuredClone(e), id: uid('e') })) })),
       };
-    });
+    }));
   };
 
   const setSec = (id, fn) => set((d) => fn(d.secoes.find((s) => s.id === id)));
 
   /** Copia a seção para os outros dias de treino (troca a seção de mesmo nome ou adiciona). */
-  const spread = (sec) => {
+  const spread = async (sec) => {
     const outros = WEEK.filter((i) => i !== dow && w.dias[i]);
     if (!outros.length) return;
-    if (!window.confirm(`Copiar "${sec.titulo}" para ${outros.map((i) => DOW[i]).join(', ')}? Onde já existir uma seção com esse nome, ela será substituída.`)) return;
-    workoutStore.update((x) => {
+    const nomes = outros.map((i) => DOW[i]).join(', ');
+    if (!(await confirmar({ titulo: `Copiar "${sec.titulo}"?`, texto: `Vai para ${nomes}. Onde já existir uma seção com esse nome, ela será substituída. Logo depois dá para desfazer.`, ok: 'Copiar' }))) return;
+    comDesfazer(`Pronto. "${sec.titulo}" copiada para ${nomes}.`, [workoutStore.key], () => workoutStore.update((x) => {
       for (const i of outros) {
         const d = x.dias[i];
         const alvo = d.secoes.find((s) => fold(s.titulo) === fold(sec.titulo));
@@ -105,7 +108,7 @@ function DayEditor({ w, dow }) {
         if (alvo) Object.assign(alvo, { minimo: sec.minimo, exercicios });
         else d.secoes.splice(Math.min(day.secoes.indexOf(sec), d.secoes.length), 0, { id: uid('s'), titulo: sec.titulo, minimo: sec.minimo, exercicios });
       }
-    });
+    }));
   };
 
   return (
@@ -145,7 +148,7 @@ function DayEditor({ w, dow }) {
               list={day.secoes}
               index={si}
               onChange={(list) => set((d) => { d.secoes = list; })}
-              confirmDelete={`Apagar a seção "${s.titulo}" e os exercícios dela?`}
+              apagado={`Pronto. Seção "${s.titulo}" apagada.`}
             />
           }
         >

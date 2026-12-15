@@ -16,6 +16,7 @@ import { applyPrefs, prefsStore } from '../features/settings/prefs.js';
 import { initAccount } from '../features/account/account.js';
 import { AccountConflict } from '../features/account/AccountUI.jsx';
 import { onRemoteApplied } from '../core/storage.js';
+import { FeedbackHost } from '../ui/feedback.jsx';
 
 // Os editores só são baixados quando abertos
 const DietEditor = lazy(() => import('../features/diet/editor/DietEditor.jsx'));
@@ -120,6 +121,7 @@ export default function App() {
       {/* Tutorial curto na primeira vez que o app abre */}
       {!fullPage && !intro.tutorial && <Welcome />}
       <AccountConflict />
+      <FeedbackHost />
     </>
   );
 }

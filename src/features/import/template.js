@@ -6,7 +6,7 @@
 // O modelo leva a meta de calorias calculada em Configurações → Calorias do dia, então
 // só pode ser copiado/baixado depois desse cálculo.
 
-import { MARGEM_OK_PCT, MARGEM_REFEICAO_PCT, margens } from '../diet/model.js';
+import { MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens } from '../diet/model.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 const kg = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -56,7 +56,7 @@ export function buildTemplate(r) {
 >    qualquer escolha mantenha o dia na meta.
 > 5b. Meta de cada refeição (opcional): o app divide a meta do dia sozinho (café 20–25%, lanche
 >    da manhã 5–10%, almoço 30–35%, lanche da tarde 10–15%, jantar 20–25%, ceia ~5%) e avisa
->    quando uma refeição passa ${MARGEM_REFEICAO_PCT}% do ideal dela. Se a rotina da pessoa pedir outra divisão
+>    quando uma refeição passa ${MARGEM_OK_PCT}% do ideal dela (vermelho acima de ${MARGEM_LIMITE_PCT}%). Se a rotina da pessoa pedir outra divisão
 >    (ex.: treina à noite e janta mais, não toma café da manhã, faz um lanche grande), escreva
 >    "Meta: N" dentro da refeição, logo abaixo do "# Refeição", e explique num "> AJUSTE:".
 >    As metas das refeições devem somar a meta do dia. Se a divisão padrão servir, não escreva.

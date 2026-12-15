@@ -1016,13 +1016,8 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .fold-sub { margin: 4px 0 0 38px; font-size: .85rem; color: var(--muted); }
 .tl-item.folded .entry { padding-top: 12px; padding-bottom: 12px; }
 
-/* Opções numa linha só, rolando para o lado */
-.chips.scroll {
-  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  margin: 0 -16px; padding: 0 16px 2px; scroll-padding: 0 16px;
-}
-.chips.scroll::-webkit-scrollbar { display: none; }
-.chips.scroll .chip { flex: none; }
+/* Opções da refeição: quebram linha, todas à vista */
+.entry .chips .chip { min-height: 44px; text-align: left; line-height: 1.25; padding-block: 8px; }
 .entry .field { margin-top: 10px; }
 
 /* Alimentos: sem pontilhados; as kcal alinhadas à direita */
@@ -1380,9 +1375,12 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .mt-bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .mt-bar i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--accent) 70%, var(--line)); transition: width .25s; }
 .mt-txt { font-size: .78rem; color: var(--muted); }
-.meal-target.over .mt-bar i { background: var(--amber); }
-.meal-target.over .mt-txt b { color: var(--amber); font-weight: 600; }
-.kc.over, :root:not([data-theme="light"]) .kc.over, :root[data-theme="dark"] .kc.over { color: var(--amber); }
+.meal-target.perto .mt-bar i { background: var(--amber); }
+.meal-target.perto .mt-txt b { color: var(--amber); font-weight: 600; }
+.meal-target.muito .mt-bar i { background: var(--danger); }
+.meal-target.muito .mt-txt b { color: var(--danger); font-weight: 600; }
+.kc.perto, :root:not([data-theme="light"]) .kc.perto, :root[data-theme="dark"] .kc.perto { color: var(--amber); }
+.kc.muito, :root:not([data-theme="light"]) .kc.muito, :root[data-theme="dark"] .kc.muito { color: var(--danger); }
 
 /* Importar: avisos sobre o texto todo */
 .imp-alerts { margin: 0 0 10px; padding-left: 28px; display: grid; gap: 4px; }
@@ -1413,3 +1411,32 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .fuel.summary { padding-bottom: 12px; }
 .fuel.summary .fuel-num b { font-size: 2.3rem; }
 .fuel.summary .fuel-stats { padding-top: 8px; }
+
+/* Meta diária fora do aceito */
+.field-err { margin: 8px 0 0; font-size: .85rem; color: var(--danger); }
+.f input[aria-invalid="true"] { border-color: var(--danger); }
+
+/* Pergunta do app (no lugar do window.confirm) */
+.confirm-txt { margin: 4px 0 0; color: var(--muted); }
+.confirm-actions { display: flex; gap: 10px; margin-top: 18px; }
+.confirm-actions > * { flex: 1; margin: 0; min-height: 48px; }
+.cta.danger { background: var(--danger); color: #fff; }
+
+/* "Pronto. Desfazer": faixa embaixo por alguns segundos */
+.toast-area {
+  position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+  display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 14px; max-width: 520px; width: 100%;
+  min-height: 52px; padding: 6px 6px 6px 16px; border-radius: 10px;
+  background: var(--text); color: var(--bg); font-size: .92rem; box-shadow: 0 6px 24px rgb(0 0 0 / .22);
+  animation: toast-in .2s ease-out;
+}
+.toast span { flex: 1; }
+.toast button {
+  flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent;
+  color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+@keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
