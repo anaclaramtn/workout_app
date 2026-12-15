@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Chip } from '../../ui/controls.jsx';
-import { backupInfo, persistenceStatus, requestPersistence } from '../backup/backup.js';
-import { diffDays, parse, pad, today } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { Check, Undo } from '../../ui/icons.jsx';
-import { BackupButtons } from '../backup/BackupButtons.jsx';
+import { ShareButtons } from '../share/ShareButtons.jsx';
 import { comDesfazer, confirmar } from '../../ui/feedback.jsx';
+import { allKeys, onRemoteApplied, remoteApplied, removeKey } from '../../core/storage.js';
+import { useEffect, useState } from 'react';
 import { dietStore } from '../diet/store.js';
 import { workoutStore } from '../workout/store.js';
 import { COLORS, prefsStore, TEXT_SIZES, THEMES } from './prefs.js';
@@ -22,20 +21,26 @@ export default function SettingsPage() {
   dietStore.use();
   workoutStore.use();
   const set = (k, v) => prefsStore.update((p) => { p[k] = v; });
-  const info = backupInfo.use();
-  const [persist, setPersist] = useState(undefined);
   const [instalar, setInstalar] = useState(false);
-  useEffect(() => {
-    persistenceStatus().then(setPersist);
-  }, []);
-
-  const ultimo = info.ultimo
-    ? (() => {
-        const d = parse(info.ultimo);
-        const n = diffDays(today(), info.ultimo);
-        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} (${n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`})`;
-      })()
-    : 'nunca';
+  // Dias marcados no calendário (para mostrar o "Esvaziar o calendário" só quando há algo)
+  const ehDia = (k) => /^d:\d{4}-\d{2}-\d{2}$/.test(k);
+  const contarDias = () => allKeys().filter(ehDia).length;
+  const [dias, setDias] = useState(contarDias);
+  useEffect(() => onRemoteApplied(() => setDias(contarDias())), []);
+  const esvaziarCalendario = async () => {
+    const ok = await confirmar({
+      titulo: 'Esvaziar o calendário?',
+      texto: `Todos os ${dias} dias marcados (refeições, treinos, cardio) serão apagados deste aparelho e da sua conta, se estiver conectada. A dieta e o treino montados continuam. Logo depois dá para desfazer.`,
+      ok: 'Esvaziar',
+      perigo: true,
+    });
+    if (!ok) return;
+    comDesfazer('Pronto. Calendário esvaziado.', ehDia, () => {
+      for (const k of allKeys().filter(ehDia)) removeKey(k);
+      remoteApplied();
+    });
+    setDias(0);
+  };
 
   const fichas = [
     [dietStore, 'a dieta', 'Esvaziar a dieta', 'Pronto. Dieta esvaziada.'],
@@ -78,34 +83,13 @@ export default function SettingsPage() {
 
       <EdSection title="Dados">
         <p className="ed-status">
-          Tudo fica salvo só neste aparelho. Salve um backup de vez em quando para não perder nada ao trocar ou limpar o celular.
+          Para passar a sua dieta e o seu treino para outra pessoa, exporte um arquivo. Vão só a dieta e o treino montados,
+          sem o calendário (os dias marcados). Quem usa o arquivo fica com o próprio calendário.
         </p>
-        <dl className="facts">
-          <div>
-            <dt>Último backup</dt>
-            <dd>{ultimo}</dd>
-          </div>
-          <div>
-            <dt>Proteção contra limpeza</dt>
-            <dd>
-              {persist === true && 'Ativa: o navegador não apaga os dados quando falta espaço'}
-              {persist === false && (
-                <>
-                  Não concedida pelo navegador.{' '}
-                  <button type="button" className="link-btn" onClick={() => requestPersistence().then(setPersist)}>
-                    Pedir de novo
-                  </button>
-                </>
-              )}
-              {persist === null && 'Este navegador não oferece'}
-            </dd>
-          </div>
-        </dl>
         <div className="ed-actions">
-          <BackupButtons />
+          <ShareButtons />
         </div>
-        <p className="sec-hint">O app lembra você de salvar um backup a cada 2 semanas.</p>
-        {fichas.length > 0 && (
+        {(fichas.length > 0 || dias > 0) && (
           <div className="ed-actions">
             {fichas.map(([s, nome, label, pronto]) => (
               <button
@@ -125,6 +109,11 @@ export default function SettingsPage() {
                 <Undo size={18} /> {label}
               </button>
             ))}
+            {dias > 0 && (
+              <button type="button" className="add-btn danger" onClick={esvaziarCalendario}>
+                <Undo size={18} /> Esvaziar o calendário
+              </button>
+            )}
           </div>
         )}
       </EdSection>

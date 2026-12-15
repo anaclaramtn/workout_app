@@ -36,7 +36,7 @@ const STEPS = [
   {
     icon: <Calendar size={26} />,
     title: 'Acompanhe a semana',
-    text: 'Os dias no topo se enchem conforme você cumpre o dia. O calendário completo fica em Configurações. De vez em quando, salve um backup.',
+    text: 'Os dias no topo se enchem conforme você cumpre o dia. O calendário completo fica em Configurações.',
   },
 ];
 

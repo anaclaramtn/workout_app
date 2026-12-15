@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Header } from './Header.jsx';
 import { useRoute } from './route.js';
-import { BackupReminder } from '../features/backup/BackupReminder.jsx';
 import { InstallCard } from '../features/intro/InstallCard.jsx';
 import { Welcome } from '../features/intro/Welcome.jsx';
 import { introStore } from '../features/intro/install.js';
@@ -108,7 +107,6 @@ export default function App() {
       )}
       <main className={'wrap' + (fullPage ? ' sub' : '')} role={fullPage ? undefined : 'tabpanel'}>
         {!fullPage && <InstallCard />}
-        {!fullPage && <BackupReminder />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&
             (route.editing ? <DietEditor mealId={route.param} /> : <DietPage day={day} update={update} />)}

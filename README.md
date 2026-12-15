@@ -61,7 +61,7 @@ App (PWA) para acompanhar a dieta, e também o treino, pelo celular: as refeiç�
 
 - **Sem login:** tudo fica só no aparelho (`localStorage` do navegador). Não há anúncios nem rastreamento.
 - **Com login (opcional):** os dados também vão para o Firestore (Firebase), num espaço que só a sua conta lê e grava ([regras](firestore.rules)). Ao sair, eles continuam no aparelho.
-- **Backup:** nas Configurações dá para salvar e restaurar um arquivo com tudo, e um aviso lembra quando faz tempo desde o último.
+- **Passar a ficha para alguém:** nas Configurações dá para exportar a dieta e o treino num arquivo e usar o arquivo de outra pessoa. O calendário (os dias marcados) não vai junto: quem usa o arquivo fica com o próprio calendário.
 - **Internet:** só para buscar alimentos (Open Food Facts) e exercícios (wger) e, com login, para sincronizar.
 
 ## Tecnologias
