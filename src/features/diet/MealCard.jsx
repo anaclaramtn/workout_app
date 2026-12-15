@@ -10,7 +10,7 @@ import { uid } from '../../core/text.js';
  * Depois de feita, a refeição se recolhe numa linha (toque para abrir de novo), para o que
  * ainda falta ficar em destaque.
  */
-export function MealCard({ diet, meal, ms, setMeal }) {
+export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
   const opt = currentOption(meal, ms);
   const { exibir } = mealKcal(meal, ms);
   const toggle = (id) =>
@@ -75,7 +75,7 @@ export function MealCard({ diet, meal, ms, setMeal }) {
             </div>
           </div>
         )}
-        {semEscolha && (
+        {semEscolha && dica && (
           <p className="opt-none">
             Nenhuma opção marcada. Escolha uma acima ou adicione o que comeu em "Comi outra coisa": só o que estiver marcado ou adicionado entra na conta.
           </p>

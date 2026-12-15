@@ -24,6 +24,8 @@ export default function DietPage({ day, update }) {
   const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador' && m.marcar[0]);
   const feitas = refeicoes.filter((m) => mealState(day, m).marcados[m.marcar[0].id]).length;
   const contadores = diet.refeicoes.filter((m) => m.tipo === 'contador');
+  // O aviso de "nenhuma opção marcada" só aparece na primeira refeição com opções
+  const primeiraComOpcoes = diet.refeicoes.find((m) => m.tipo !== 'contador' && m.opcoes?.length)?.id;
 
   // Altera o que foi marcado numa refeição neste dia
   const setMeal = (meal, fn) =>
@@ -103,7 +105,14 @@ export default function DietPage({ day, update }) {
 
       <ol className="timeline">
         {diet.refeicoes.filter((m) => m.tipo !== 'contador').map((m) => (
-          <MealCard key={m.id} diet={diet} meal={m} ms={mealState(day, m)} setMeal={setMeal} />
+          <MealCard
+            key={m.id}
+            diet={diet}
+            meal={m}
+            ms={mealState(day, m)}
+            setMeal={setMeal}
+            dica={m.id === primeiraComOpcoes}
+          />
         ))}
       </ol>
       {!diet.refeicoes.length && (
