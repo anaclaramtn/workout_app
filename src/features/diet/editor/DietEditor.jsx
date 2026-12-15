@@ -4,7 +4,7 @@ import { uid } from '../../../core/text.js';
 import { AddButton, EdSection, EditorBar, NumberField, RowActions, TextField } from '../../../ui/form.jsx';
 import { ArrowDown, MealIcon, Pencil, Plus } from '../../../ui/icons.jsx';
 import { dietStore, updateMeal } from '../store.js';
-import { baseKcal, optionKcal, usesFixed } from '../model.js';
+import { baseKcal, optionKcal, usesFixed, MARGEM_REFEICAO_PCT, mealTargets } from '../model.js';
 import { kcalFor } from '../nutrition/index.js';
 import { FoodSearch } from './FoodSearch.jsx';
 
@@ -55,6 +55,7 @@ function Overview({ diet }) {
       d.refeicoes = list;
     });
 
+  const alvos = mealTargets(diet);
   return (
     <>
       <EditorBar back="#dieta" title="Editar dieta" sub="As mudanças valem para todos os dias" />
@@ -65,7 +66,7 @@ function Overview({ diet }) {
         </div>
       </EdSection>
 
-      <EdSection title="Refeições" hint="Toque numa refeição para mudar alimentos, opções e calorias.">
+      <EdSection title="Refeições" hint="Toque numa refeição para mudar alimentos, opções, calorias e a meta dela.">
         <div className="ed-list">
           {diet.refeicoes.map((m, i) => (
             <div className="ed-item" key={m.id}>
@@ -76,7 +77,7 @@ function Overview({ diet }) {
                   <span className="m-sub">
                     {m.tipo === 'contador'
                       ? `Contador · ${m.kcalCada || 0} kcal cada`
-                      : resumo(m)}
+                      : `${resumo(m)} · ideal ~${fmt(alvos[m.id]?.kcal || 0)}`}
                   </span>
                 </span>
                 <Pencil size={16} />
@@ -111,6 +112,8 @@ function MealEditor({ meal, diet }) {
   const counters = diet.refeicoes.filter((m) => m.tipo === 'contador');
   const [principal, ...outras] = meal.marcar;
   const temVariacoes = meal.opcoes.length > 0;
+  // Meta automática ignorando o valor desta (para mostrar o que o app usaria se ficar em branco)
+  const alvo = mealTargets({ ...diet, refeicoes: diet.refeicoes.map((m) => (m.id === meal.id ? { ...m, meta: null } : m)) })[meal.id] || { kcal: 0 };
 
   const addOption = () =>
     set((m) => {
@@ -177,6 +180,19 @@ function MealEditor({ meal, diet }) {
           checks={outras}
           counters={counters}
           onChange={(list) => set((m) => { m.marcar = [m.marcar[0] || newCheck('Fiz a refeição'), ...list]; })}
+        />
+      </EdSection>
+
+      <EdSection
+        title="Meta desta refeição"
+        hint={`Deixe em branco para o app calcular pela meta do dia (agora: ~${fmt(alvo.kcal)} kcal). O aviso aparece quando a refeição passa ${MARGEM_REFEICAO_PCT}% do ideal.`}
+      >
+        <NumberField
+          label="Ideal"
+          value={meal.meta}
+          placeholder={`~${fmt(alvo.kcal)} (automático)`}
+          onChange={(v) => set((m) => { m.meta = v > 0 ? v : null; })}
+          suffix="kcal"
         />
       </EdSection>
 

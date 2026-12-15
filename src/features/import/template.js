@@ -6,7 +6,7 @@
 // O modelo leva a meta de calorias calculada em Configurações → Calorias do dia, então
 // só pode ser copiado/baixado depois desse cálculo.
 
-import { MARGEM_OK_PCT, margens } from '../diet/model.js';
+import { MARGEM_OK_PCT, MARGEM_REFEICAO_PCT, margens } from '../diet/model.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 const kg = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -54,6 +54,12 @@ export function buildTemplate(r) {
 >    deve ficar entre ${fmt(meta - margem)} e ${fmt(meta + margem)} kcal. Divida a meta entre as refeições.
 >    Opções da mesma refeição devem ter calorias parecidas (diferença de até ~50 kcal), para que
 >    qualquer escolha mantenha o dia na meta.
+> 5b. Meta de cada refeição (opcional): o app divide a meta do dia sozinho (café 20–25%, lanche
+>    da manhã 5–10%, almoço 30–35%, lanche da tarde 10–15%, jantar 20–25%, ceia ~5%) e avisa
+>    quando uma refeição passa ${MARGEM_REFEICAO_PCT}% do ideal dela. Se a rotina da pessoa pedir outra divisão
+>    (ex.: treina à noite e janta mais, não toma café da manhã, faz um lanche grande), escreva
+>    "Meta: N" dentro da refeição, logo abaixo do "# Refeição", e explique num "> AJUSTE:".
+>    As metas das refeições devem somar a meta do dia. Se a divisão padrão servir, não escreva.
 > 6. Se algo não cabe na meta ou não é saudável para todo dia (ex.: fast-food, fritura,
 >    refrigerante, doce todos os dias, porções muito grandes, "belisco o dia todo"), NÃO copie
 >    sem pensar: ajuste (troque, diminua a porção, transforme em opção ocasional) e avise.
@@ -68,6 +74,8 @@ export function buildTemplate(r) {
 >      fritura todo dia não cabe na meta.
 >    > AJUSTE: Jantar: McDonald's todo dia ficaria em ~1.100 kcal só no jantar; virou uma opção
 >      de jantar leve e o lanche ficou como algo ocasional, fora da ficha.
+>    > AJUSTE: Jantar: você treina à noite, então o jantar ficou com meta de 450 kcal (mais que o
+>      padrão) e o café da manhã com 250.
 >    > AJUSTE: Treino: você não disse as séries; usei 3x10 a 3x12, que é o comum para musculação.
 >    Se não precisou mudar nada, escreva "> AJUSTE: nenhum, o que você contou já cabia na meta.".
 > 8. Depois das linhas de ajuste, responda só com o modelo preenchido, sem outros comentários
@@ -85,6 +93,7 @@ export function buildTemplate(r) {
 > "Escolha: Nome" (opcional): nome da escolha entre as opções (ex.: Proteína).
 > "+ Extra | kcal": caixinha opcional para marcar (ex.: "+ Whey | 120"; "+ Salada" sem kcal).
 > "Obs: texto": observação da refeição.
+> "Meta: N" dentro de uma refeição (opcional): kcal ideais dessa refeição (ver item 5b).
 >
 > FORMATO DO TREINO
 > "# Treino: Dia — Nome" começa o treino de um dia (ex.: "# Treino: Segunda — Inferiores").

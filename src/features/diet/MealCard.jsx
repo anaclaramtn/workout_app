@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Chip, DoneButton, Inline, Toggle } from '../../ui/controls.jsx';
 import { ArrowDown, Check, MealIcon } from '../../ui/icons.jsx';
-import { currentOption, mealKcal } from './model.js';
+import { currentOption, mealKcal, overMealTarget } from './model.js';
 import { DayFoods } from './DayFoods.jsx';
 import { uid } from '../../core/text.js';
 
@@ -10,7 +10,7 @@ import { uid } from '../../core/text.js';
  * Depois de feita, a refeição se recolhe numa linha (toque para abrir de novo), para o que
  * ainda falta ficar em destaque.
  */
-export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
+export function MealCard({ diet, meal, ms, setMeal, dica = false, alvo = 0 }) {
   const opt = currentOption(meal, ms);
   const { exibir } = mealKcal(meal, ms);
   const toggle = (id) =>
@@ -29,6 +29,7 @@ export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
   const semEscolha = meal.opcoes.length > 0 && !opt;
   const itens = [...meal.base, ...(opt ? opt.itens : [])];
   const [aberta, setAberta] = useState(false);
+  const acima = overMealTarget(exibir, alvo);
   const recolhida = feito && !aberta;
 
   return (
@@ -38,14 +39,14 @@ export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
           <button type="button" className="entry-head as-btn" aria-expanded={!recolhida} onClick={() => setAberta((v) => !v)}>
             <span className="m-ico" aria-hidden="true"><Check size={16} /></span>
             <h2>{meal.titulo}</h2>
-            {exibir > 0 && <span className="kc">{exibir}<small> kcal</small></span>}
+            {exibir > 0 && <span className={'kc' + (acima ? ' over' : '')}>{exibir}<small> kcal</small></span>}
             <ArrowDown size={18} className="fold-chev" />
           </button>
         ) : (
           <div className="entry-head">
             <span className="m-ico" aria-hidden="true"><MealIcon id={meal.id} titulo={meal.titulo} size={16} /></span>
             <h2>{meal.titulo}</h2>
-            {exibir > 0 && <span className="kc">{exibir}<small> kcal</small></span>}
+            {exibir > 0 && <span className={'kc' + (acima ? ' over' : '')}>{exibir}<small> kcal</small></span>}
           </div>
         )}
         {recolhida && (
@@ -53,10 +54,12 @@ export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
             Feito{opt ? ` · ${opt.nome}` : semEscolha ? ' · nenhuma opção da ficha' : ''}
             {secundarias.filter((c) => ms.marcados[c.id]).map((c) => ` · ${c.label}`).join('')}
             {ms.dia.length > 0 && ` · +${ms.dia.length} a mais`}
+            {acima && ` · ${exibir - alvo} kcal acima do ideal`}
           </p>
         )}
         {!recolhida && (
           <>
+        {alvo > 0 && <MealTarget kcal={exibir} alvo={alvo} acima={acima} />}
 
         {meal.opcoes.length > 0 && (
           <div className="field">
@@ -120,5 +123,24 @@ export function MealCard({ diet, meal, ms, setMeal, dica = false }) {
         )}
       </section>
     </li>
+  );
+}
+
+/** Barrinha da meta da refeição: quanto já tem nela perto do ideal (~alvo). */
+function MealTarget({ kcal, alvo, acima }) {
+  const pct = Math.min(100, (kcal / alvo) * 100);
+  return (
+    <div className={'meal-target' + (acima ? ' over' : '')}>
+      <span className="mt-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
+      <span className="mt-txt">
+        {acima ? (
+          <><b>{kcal - alvo} kcal acima</b> do ideal para esta refeição (~{alvo})</>
+        ) : kcal > 0 ? (
+          <>{kcal} de ~{alvo} kcal ideais nesta refeição</>
+        ) : (
+          <>Ideal: ~{alvo} kcal nesta refeição</>
+        )}
+      </span>
+    </div>
   );
 }

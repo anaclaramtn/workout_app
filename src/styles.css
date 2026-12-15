@@ -1374,3 +1374,13 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .wz-way b { font-size: 0.95rem; color: var(--text); }
 .wz-way span { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
 .wz-note { margin: 0; max-width: 36ch; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+
+/* Meta de cada refeição: barrinha sob o título */
+.meal-target { display: grid; gap: 5px; margin: 6px 0 8px; }
+.mt-bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.mt-bar i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--accent) 70%, var(--line)); transition: width .25s; }
+.mt-txt { font-size: .78rem; color: var(--muted); }
+.meal-target.over .mt-bar i { background: var(--amber); }
+.meal-target.over .mt-txt b { color: var(--amber); font-weight: 600; }
+.kc.over, :root:not([data-theme="light"]) .kc.over, :root[data-theme="dark"] .kc.over { color: var(--amber); }
+

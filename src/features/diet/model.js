@@ -4,6 +4,7 @@
 //   v: 3, metaKcal: 1400, nota: 'Valores aproximados',
 //   refeicoes: [
 //     { id, tipo: 'refeicao', titulo, kcal (valor antigo fixo ou null), notas: [],
+//       meta: kcal ideal desta refeição, ou null = automática (parte da meta do dia),
 //       base: [Item],                       // vai em todas as opções
 //       rotulo: 'Proteína',                 // nome da escolha
 //       opcoes: [{ id, nome, kcal (antigo), itens: [Item], extras: [Caixa] }],
@@ -69,7 +70,8 @@ export function normalizeDiet(d) {
       m.tipo === 'contador'
         ? { notas: [], kcalCada: 0, max: 8, idealMin: null, idealMax: null, ...m }
         : {
-            kcal: null, rotulo: '', ...m, notas: arr(m.notas), base: arr(m.base),
+            kcal: null, rotulo: '', ...m, meta: Number(m.meta) > 0 ? Number(m.meta) : null,
+            notas: arr(m.notas), base: arr(m.base),
             opcoes: arr(m.opcoes).map((o) => ({ kcal: null, ...o, itens: arr(o.itens), extras: arr(o.extras) })),
             marcar: arr(m.marcar),
           },
@@ -155,7 +157,9 @@ export function linkedCount(diet, day, counterId) {
 
 export const counterTotal = (diet, day, meal) => linkedCount(diet, day, meal.id) + mealState(day, meal).qtd;
 
-/** { exibir: kcal mostradas no card, contado: kcal que entram no total do dia } */
+/**
+ * { exibir: kcal mostradas no card (com os extras marcados), contado: kcal que entram no total do dia }
+ */
 export function mealKcal(meal, ms) {
   const opt = currentOption(meal, ms);
   const on = (c) => ms.marcados[c.id] && !c.conta; // caixas ligadas a contador entram por ele
@@ -168,7 +172,7 @@ export function mealKcal(meal, ms) {
   const adicionais = outras.reduce((t, c) => t + (on(c) ? c.kcal || 0 : 0), 0);
   // O que foi adicionado no dia já foi comido: conta sempre, mesmo sem marcar a refeição
   const doDia = itemsKcal(ms.dia || []);
-  return { exibir: exibir + doDia, doDia, contado: (feito ? exibir : 0) + adicionais + doDia };
+  return { exibir: exibir + adicionais + doDia, doDia, contado: (feito ? exibir : 0) + adicionais + doDia };
 }
 
 export function dayKcal(diet, day) {
@@ -178,6 +182,54 @@ export function dayKcal(diet, day) {
     itemsKcal(diaItens(day, FORA)),
   );
 }
+
+/* ---------- Meta de cada refeição ---------- */
+
+/**
+ * Parte da meta do dia de cada tipo de refeição (%), pela divisão usada na prática em nutrição
+ * (café 20–25%, lanche da manhã 5–10%, almoço 30–35%, lanche da tarde 10–15%, jantar 20–25%,
+ * ceia ~5%; aqui, o meio de cada faixa). Quem não tem uma das refeições redistribui a parte
+ * dela entre as outras, na mesma proporção. Não há divisão "certa" comprovada: o total do dia
+ * é o que mais pesa; isto serve para não concentrar demais numa refeição.
+ */
+const PARTES = [
+  [/ceia/, 5],
+  [/lanche.*manh|cola[cç][aã]o|merenda.*manh/, 8],
+  [/lanche|tarde|merenda|pr[eé].?treino|p[oó]s.?treino|shake/, 12],
+  [/almo[cç]o/, 33],
+  [/jant/, 22],
+  [/caf[eé]|desjejum|manh/, 22],
+];
+const PARTE_OUTRA = 12; // nome não reconhecido: como um lanche
+
+/** % da refeição pelo nome (ex.: "Lanche da manhã" → 8). */
+export function mealShare(meal) {
+  const t = `${meal.titulo || ''} ${meal.id || ''}`.toLowerCase();
+  return PARTES.find(([re]) => re.test(t))?.[1] ?? PARTE_OUTRA;
+}
+
+/** Acima da meta da refeição em mais que isso (%): aviso amarelo. */
+export const MARGEM_REFEICAO_PCT = 15;
+
+/**
+ * Meta de cada refeição: { [id]: { kcal, auto } }. As definidas à mão valem como estão; o que
+ * sobra da meta do dia é dividido entre as automáticas pela parte de cada uma.
+ * Frutas do dia (contadores) e "Fora do plano" ficam de fora.
+ */
+export function mealTargets(diet) {
+  const refeicoes = diet.refeicoes.filter((m) => m.tipo !== 'contador');
+  const manuais = refeicoes.filter((m) => m.meta > 0);
+  const autos = refeicoes.filter((m) => !(m.meta > 0));
+  const sobra = Math.max(0, (diet.metaKcal || 0) - manuais.reduce((t, m) => t + m.meta, 0));
+  const partes = autos.reduce((t, m) => t + mealShare(m), 0);
+  const out = {};
+  for (const m of manuais) out[m.id] = { kcal: Math.round(m.meta), auto: false };
+  for (const m of autos) out[m.id] = { kcal: partes ? Math.round((sobra * mealShare(m)) / partes / 10) * 10 : 0, auto: true };
+  return out;
+}
+
+/** A refeição passou da meta mais do que a folga? */
+export const overMealTarget = (kcal, alvo) => alvo > 0 && kcal > alvo * (1 + MARGEM_REFEICAO_PCT / 100);
 
 /** Itens de progresso do dia (para o anel da semana). */
 export function dietProgressItems(diet, day) {

@@ -3,11 +3,12 @@ import { Info, Pencil } from '../../ui/icons.jsx';
 import { dietStore } from './store.js';
 import { useState } from 'react';
 import { DayFoods } from './DayFoods.jsx';
-import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState } from './model.js';
+import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, itemsKcal, MARGEM_LIMITE_PCT, MARGEM_OK_PCT, margens, mealState, mealTargets } from './model.js';
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 import { WaterNote } from './WaterNote.jsx';
 import { FruitNote } from './FruitNote.jsx';
+import { MealTargetNote } from './MealTargetNote.jsx';
 
 /** +150 kcal / −140 kcal */
 const signed = (n) => `${n > 0 ? '+' : '−'}${fmt(Math.abs(n))} kcal`;
@@ -25,6 +26,7 @@ export default function DietPage({ day, update }) {
   const feitas = refeicoes.filter((m) => mealState(day, m).marcados[m.marcar[0].id]).length;
   const contadores = diet.refeicoes.filter((m) => m.tipo === 'contador');
   // O aviso de "nenhuma opção marcada" só aparece na primeira refeição com opções
+  const alvos = mealTargets(diet);
   const primeiraComOpcoes = diet.refeicoes.find((m) => m.tipo !== 'contador' && m.opcoes?.length)?.id;
 
   // Altera o que foi marcado numa refeição neste dia
@@ -112,6 +114,7 @@ export default function DietPage({ day, update }) {
             ms={mealState(day, m)}
             setMeal={setMeal}
             dica={m.id === primeiraComOpcoes}
+            alvo={alvos[m.id]?.kcal}
           />
         ))}
       </ol>
@@ -149,6 +152,7 @@ export default function DietPage({ day, update }) {
 
       <WaterNote />
       <FruitNote />
+      <MealTargetNote />
 
     </>
   );

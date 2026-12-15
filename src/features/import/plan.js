@@ -94,7 +94,7 @@ export function parsePlan(text) {
       const titulo = m[1].trim();
       const id = uniq(slug(titulo));
       meal = {
-        id, tipo: 'refeicao', titulo, kcal: null, notas: [], base: [], rotulo: '', opcoes: [],
+        id, tipo: 'refeicao', titulo, kcal: null, meta: null, notas: [], base: [], rotulo: '', opcoes: [],
         marcar: [{ id: `${id}:feito`, label: doneLabel(titulo), kcal: null, obs: '', conta: null }],
       };
       meals.push(meal);
@@ -117,7 +117,12 @@ export function parsePlan(text) {
       return;
     }
     if ((m = line.match(/^meta\s*:?\s*(.+)$/i)) && toKcal(m[1]) != null) {
-      meta = toKcal(m[1]);
+      // Dentro de uma refeição: meta dela; fora (ou "Meta do dia", ou um valor do tamanho da
+      // meta do dia, que a IA às vezes repete no fim): meta do dia
+      const v = toKcal(m[1]);
+      const doDia = !meal || /\bdo dia\b|diaria/.test(fold(m[1])) || (meta != null && v >= meta * 0.8);
+      if (doDia) meta = v;
+      else meal.meta = v;
       return;
     }
 
