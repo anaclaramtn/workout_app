@@ -6,13 +6,20 @@ import { NumberField, TextField } from '../../../ui/form.jsx';
 import { Chip } from '../../../ui/controls.jsx';
 import { Pencil, Search } from '../../../ui/icons.jsx';
 import { kcalFor, searchOpenFoodFacts, searchTaco } from '../nutrition/index.js';
+import { QUICK, getRecent, pushRecent, toItem } from '../nutrition/quick.js';
 
 /**
  * Busca um alimento (TACO + Open Food Facts), escolhe a quantidade em gramas
  * e devolve um item pronto para a ficha: { id, texto, kcal, alimento }. Também aceita
  * um alimento digitado à mão: { id, texto, kcal }.
  */
-export function FoodSearch({ onPick, onClose }) {
+export function FoodSearch({ onPick: pick, onClose }) {
+  // Tudo que entra na ficha vai também para os recentes
+  const onPick = (it) => {
+    pushRecent(it);
+    pick(it);
+  };
+  const [recentes] = useState(getRecent);
   const [q, setQ] = useState('');
   const [taco, setTaco] = useState([]);
   const [off, setOff] = useState({ state: 'idle', list: [] });
@@ -78,6 +85,17 @@ export function FoodSearch({ onPick, onClose }) {
         {f.marca && <span className="r-sub">{f.marca}</span>}
       </span>
       <span className="r-k">{fmt(Math.round(f.kcal100))} kcal<small>/100 g</small></span>
+    </button>
+  );
+
+  /** Sugestão (recente ou rápida): um toque adiciona com a porção mostrada. */
+  const Suggestion = ({ s, close }) => (
+    <button type="button" className="result" onClick={() => { onPick(toItem(s)); close(); }}>
+      <span className="r-main">
+        <span className="r-name">{s.texto}</span>
+        {s.alimento && <span className="r-sub">{s.alimento.fonte}</span>}
+      </span>
+      <span className="r-k">{s.kcal != null ? `${fmt(s.kcal)} kcal` : ''}</span>
     </button>
   );
 
@@ -148,7 +166,21 @@ export function FoodSearch({ onPick, onClose }) {
               <Pencil size={16} /> Não achou? Digitar à mão
             </button>
 
-            {!q.trim() && <p className="r-empty">Digite o nome do alimento para ver as calorias.</p>}
+            {!q.trim() && (
+              <div className="results">
+                {recentes.length > 0 && (
+                  <>
+                    <p className="field-label">Recentes</p>
+                    {recentes.map((s) => <Suggestion key={'r' + s.texto} s={s} close={close} />)}
+                  </>
+                )}
+                <p className="field-label">Rápidos</p>
+                {QUICK.filter((s) => !recentes.some((r) => r.texto === s.texto)).map((s) => (
+                  <Suggestion key={'q' + s.texto} s={s} close={close} />
+                ))}
+                <p className="r-note">Toque para adicionar. A quantidade dá para mudar depois, no alimento.</p>
+              </div>
+            )}
 
             {q.trim() && (
               <div className="results">
