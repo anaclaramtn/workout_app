@@ -30,7 +30,7 @@ export default function WorkoutPage({ cur, day, update }) {
   if (w.rest) {
     return (
       <>
-        <section className="card rest">
+        <section className="card rest summary">
           <span className="rest-icon"><Moon size={30} /></span>
           <h2>Dia de descanso</h2>
           {w.msg && <p>{w.msg}</p>}
@@ -60,7 +60,7 @@ export default function WorkoutPage({ cur, day, update }) {
 
   return (
     <>
-      <section className={'card hero' + (feito ? ' done' : '')}>
+      <section className={'card hero summary' + (feito ? ' done' : '')}>
         <h2 className="w-title">{w.titulo}</h2>
         {w.sub && <p className="w-sub">{w.sub}</p>}
 

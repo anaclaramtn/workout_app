@@ -39,7 +39,7 @@ export default function DietPage({ day, update }) {
 
   return (
     <>
-      <section className="fuel" aria-label="Resumo de calorias">
+      <section className="fuel summary" aria-label="Resumo de calorias">
         <div className="fuel-top">
           <p className="fuel-num">
             <b>{fmt(total)}</b>

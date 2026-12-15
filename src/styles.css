@@ -1387,3 +1387,15 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 /* Importar: avisos sobre o texto todo */
 .imp-alerts { margin: 0 0 10px; padding-left: 28px; display: grid; gap: 4px; }
 
+/* Resumo do topo (calorias da Dieta, treino do dia): mesma altura nas duas abas, para o
+   "Editar dieta" / "Editar treino" logo abaixo ficar no mesmo lugar ao trocar de aba */
+.summary { box-sizing: border-box; min-height: max(13.5rem, 216px); display: flex; flex-direction: column; margin-bottom: 14px; }
+/* Dieta: a sobra de altura se divide em dois espaços: antes da régua e antes dos totais */
+.fuel.summary > .fuel-top + * { margin-top: auto; }
+.fuel.summary > .fuel-stats { margin-top: auto; }
+/* Treino: um pouco mais compacto, para os dois ficarem perto da mesma altura natural */
+.hero.summary { padding: 16px 16px 14px; }
+.hero.summary .w-title { margin-top: 2px; }
+.hero.summary .progress { margin: 14px 0; }
+.hero.summary .cta { margin-top: auto; }
+.rest.summary { justify-content: center; }
