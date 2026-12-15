@@ -1366,3 +1366,11 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .txt-size-labels button:nth-child(2) { left: 50%; }
 .txt-size-labels button:nth-child(3) { left: calc(100% - 13px); }
 .txt-size-labels button.on { color: var(--text); font-weight: 700; }
+
+/* Tutorial: os dois jeitos de registrar a dieta */
+.wz-text.short { min-height: 0; }
+.wz-ways { display: grid; gap: 8px; width: 100%; text-align: left; }
+.wz-way { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.wz-way b { font-size: 0.95rem; color: var(--text); }
+.wz-way span { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+.wz-note { margin: 0; max-width: 36ch; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }

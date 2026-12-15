@@ -20,8 +20,13 @@ const STEPS = [
   },
   {
     icon: <Pencil size={26} />,
-    title: 'Monte a sua ficha',
-    text: 'Toque em Editar dieta e Editar treino para colocar o que você come e os seus exercícios. Se preferir, em Configurações dá para calcular as calorias do dia e montar tudo com a ajuda de uma IA.',
+    title: 'Do seu jeito',
+    text: 'Escolha como registrar a dieta. Dá para misturar os dois.',
+    jeitos: [
+      ['Dieta pronta', 'Em Editar dieta, coloque o que você come todo dia, com opções para cada refeição. No dia, é só marcar.'],
+      ['Dia a dia', 'Sem montar nada antes: em cada refeição, toque em "Adicionar o que comi" e busque os alimentos.'],
+    ],
+    rodape: 'O treino fica em Editar treino. Em Configurações dá para calcular as calorias e montar tudo com a ajuda de uma IA.',
   },
   {
     icon: <Check size={26} />,
@@ -60,7 +65,20 @@ export function Welcome({ onClose }) {
         <div className="wz">
           <span className="wz-ico" aria-hidden="true">{step.icon}</span>
           <h3 className="wz-title">{step.title}</h3>
-          <p className="wz-text">{step.text}</p>
+          <p className={step.jeitos ? 'wz-text short' : 'wz-text'}>{step.text}</p>
+          {step.jeitos && (
+            <>
+              <div className="wz-ways">
+                {step.jeitos.map(([t, d]) => (
+                  <div key={t} className="wz-way">
+                    <b>{t}</b>
+                    <span>{d}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="wz-note">{step.rodape}</p>
+            </>
+          )}
           {step.conta && (
             <div className="wz-account">
               {acc.user ? (
