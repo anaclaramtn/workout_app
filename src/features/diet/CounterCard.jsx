@@ -1,6 +1,6 @@
 import { Inline } from '../../ui/controls.jsx';
 import { Check, MealIcon } from '../../ui/icons.jsx';
-import { counterTotal, linkedCount, mealState } from './model.js';
+import { counterTotal, FRUTAS_MAX, isFruitCounter, linkedCount, mealState } from './model.js';
 
 /** A partir de quantas frutas sugerir contar as calorias em "Fora do plano". */
 const FRUTAS_RELEVANTES = 4;
@@ -12,7 +12,8 @@ const FRUTAS_RELEVANTES = 4;
 export function CounterCard({ diet, meal, day, setMeal }) {
   const linked = linkedCount(diet, day, meal.id);
   const n = counterTotal(diet, day, meal);
-  const max = Math.max(1, meal.max || 8);
+  // Frutas: sempre até 6 (fichas antigas vinham com 8); se já tiver mais marcadas, mostra todas
+  const max = isFruitCounter(meal) ? Math.max(FRUTAS_MAX, n) : Math.max(1, meal.max || 8);
   const lo = meal.idealMin;
   const hi = meal.idealMax ?? lo;
   const ideal = lo == null ? '' : lo === hi ? `${lo}` : `${lo} a ${hi}`;

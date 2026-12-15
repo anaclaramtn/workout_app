@@ -889,7 +889,7 @@ a.add-btn { text-decoration: none; }
 /* Frutas (contador): quadradinhos com no mínimo 36 px para o dedo e no máximo 48 px no computador;
    quando não cabem os 8 numa linha, viram duas fileiras de 4 */
 .tally { grid-template-columns: repeat(auto-fill, minmax(36px, 48px)); justify-content: start; gap: 6px; }
-@media (max-width: 380px) { .tally { grid-template-columns: repeat(4, minmax(36px, 48px)); } }
+@media (max-width: 380px) { .tally { grid-template-columns: repeat(6, minmax(0, 48px)); } }
 .tick { font-size: .85rem; }
 
 /* Botão de feito: o carimbo não espreme o texto em telas estreitas */

@@ -53,8 +53,10 @@ export const META_MAX = 6000;
 export const metaValida = (v) => Number.isFinite(v) && v >= META_MIN && v <= META_MAX;
 
 /** Contador de frutas do dia (toca no quadradinho de quantas comeu). Não entra na soma de calorias. */
+/** Frutas do dia: até 6 quadradinhos. */
+export const FRUTAS_MAX = 6;
 export const fruitCounter = () => ({
-  id: 'frutas', tipo: 'contador', titulo: 'Frutas do dia', notas: [], kcalCada: 0, max: 8, idealMin: 2, idealMax: 3,
+  id: 'frutas', tipo: 'contador', titulo: 'Frutas do dia', notas: [], kcalCada: 0, max: FRUTAS_MAX, idealMin: 2, idealMax: 3,
 });
 
 /** É o contador de frutas? (o padrão do app ou um contador com "fruta" no nome) */
