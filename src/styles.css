@@ -1328,3 +1328,41 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .wz-skip { min-height: 44px; color: var(--muted); }
 .wz-linked { margin: 0; font-size: .9rem; color: var(--muted); }
 .wz-linked b { color: var(--text); overflow-wrap: anywhere; }
+
+/* Tamanho do texto: controle deslizante com 3 faixas */
+.txt-size { margin-top: 4px; }
+.txt-size-row { display: flex; align-items: center; gap: 14px; }
+.txt-a { font-family: var(--display); font-weight: 600; color: var(--muted); line-height: 1; width: 20px; text-align: center; }
+.txt-a-sm { font-size: 0.85rem; }
+.txt-a-lg { font-size: 1.45rem; }
+.txt-size input[type="range"] {
+  flex: 1; height: 44px; margin: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.txt-size input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--pos) 100% no-repeat, var(--line);
+}
+.txt-size input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+.txt-size input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+.txt-size input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px;
+  border-radius: 50%; background: var(--surface, #fff); border: 2px solid var(--accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+.txt-size input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--surface, #fff);
+  border: 2px solid var(--accent); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+.txt-size input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+/* Cada nome fica embaixo do seu ponto (centro do botão: 13px das pontas do controle) */
+.txt-size-labels { position: relative; height: 36px; margin: -6px 34px 0; }
+.txt-size-labels button {
+  position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
+  background: none; border: 0; padding: 8px 4px; min-height: 36px; font: inherit; font-size: 0.85rem;
+  color: var(--muted); cursor: pointer;
+}
+.txt-size-labels button:nth-child(1) { left: 13px; }
+.txt-size-labels button:nth-child(2) { left: 50%; }
+.txt-size-labels button:nth-child(3) { left: calc(100% - 13px); }
+.txt-size-labels button.on { color: var(--text); font-weight: 700; }

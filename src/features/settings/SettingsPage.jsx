@@ -64,12 +64,8 @@ export default function SettingsPage() {
             </button>
           ))}
         </div>
-        <p className="field-label sub">Tamanho do texto</p>
-        <div className="chips">
-          {TEXT_SIZES.map(([k, label]) => (
-            <Chip key={k} pressed={prefs.texto === k} onClick={() => set('texto', k)}>{label}</Chip>
-          ))}
-        </div>
+        <p className="field-label sub" id="txt-label">Tamanho do texto</p>
+        <TextSizeSlider value={prefs.texto} onChange={(k) => set('texto', k)} />
       </EdSection>
 
 
@@ -151,5 +147,36 @@ export default function SettingsPage() {
         </p>
       </EdSection>
     </>
+  );
+}
+
+/** Tamanho do texto: um controle deslizante com as 3 faixas (Pequeno, Normal, Grande). */
+function TextSizeSlider({ value, onChange }) {
+  const i = Math.max(0, TEXT_SIZES.findIndex(([k]) => k === value));
+  return (
+    <div className="txt-size">
+      <div className="txt-size-row">
+        <span className="txt-a txt-a-sm" aria-hidden="true">A</span>
+        <input
+          type="range"
+          min={0}
+          max={TEXT_SIZES.length - 1}
+          step={1}
+          value={i}
+          aria-labelledby="txt-label"
+          aria-valuetext={TEXT_SIZES[i][1]}
+          style={{ '--pos': `${(i / (TEXT_SIZES.length - 1)) * 100}%` }}
+          onChange={(e) => onChange(TEXT_SIZES[Number(e.target.value)][0])}
+        />
+        <span className="txt-a txt-a-lg" aria-hidden="true">A</span>
+      </div>
+      <div className="txt-size-labels">
+        {TEXT_SIZES.map(([k, label]) => (
+          <button key={k} type="button" className={k === value ? 'on' : ''} onClick={() => onChange(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
