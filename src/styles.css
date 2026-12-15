@@ -1076,24 +1076,24 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .wz-actions .rem-save { min-width: 120px; justify-content: center; }
 
 /* Lembrete de beber água, no fim da dieta */
-.water {
+.note {
   display: flex; gap: 12px; margin: 22px 0 0; padding: 14px 16px; border-radius: var(--radius);
   border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--line));
   background: color-mix(in srgb, var(--primary) 4%, transparent);
 }
-.water-ico {
+.note-ico {
   flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
 }
-.water-body { min-width: 0; }
-.water-title { margin: 0; font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--accent); }
-.water-text { margin: 2px 0 0; font-size: .86rem; line-height: 1.45; color: var(--muted); }
-.water-more { margin-top: 6px; font-size: .84rem; line-height: 1.45; color: var(--muted); }
-.water-more summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--accent); }
-.water-more ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
-.water-more b { color: var(--text); }
-.water-src { margin: 8px 0 0; font-size: .74rem; color: var(--faint); }
-.water-src a { color: inherit; }
+.note-body { min-width: 0; }
+.note-title { margin: 0; font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--accent); }
+.note-desc { margin: 2px 0 0; font-size: .86rem; line-height: 1.45; color: var(--muted); }
+.note-more { margin-top: 6px; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.note-more summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--accent); }
+.note-more ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.note-more b { color: var(--text); }
+.note-src { margin: 8px 0 0; font-size: .74rem; color: var(--faint); }
+.note-src a { color: inherit; }
 
 /* Configurações: cartão do desempenho (leva ao calendário), o primeiro e em destaque */
 .perf-card {
@@ -1143,7 +1143,7 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   :root:not([data-theme="light"]) .food-k,
   :root:not([data-theme="light"]) .ex-series,
   :root:not([data-theme="light"]) .imp-list li em,
-  :root:not([data-theme="light"]) .water-title,
+  :root:not([data-theme="light"]) .note-title,
   :root:not([data-theme="light"]) .reps { color: var(--text);}
   :root:not([data-theme="light"]) .date-sub,
   :root:not([data-theme="light"]) .hero .w-sub,
@@ -1170,8 +1170,8 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   :root:not([data-theme="light"]) .m-ico,
   :root:not([data-theme="light"]) .m-icon,
   :root:not([data-theme="light"]) .pill { border-color: var(--rule); color: var(--muted);}
-  :root:not([data-theme="light"]) .water { border-color: var(--line); background: transparent;}
-  :root:not([data-theme="light"]) .water-ico { background: var(--surface-2); color: var(--muted);}
+  :root:not([data-theme="light"]) .note { border-color: var(--line); background: transparent;}
+  :root:not([data-theme="light"]) .note-ico { background: var(--surface-2); color: var(--muted);}
   :root:not([data-theme="light"]) .reminder { border-color: var(--line); border-left-color: var(--primary); background: var(--surface);}
   :root:not([data-theme="light"]) .reminder b { color: var(--text);}
 }
@@ -1194,7 +1194,7 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 :root[data-theme="dark"] .food-k,
 :root[data-theme="dark"] .ex-series,
 :root[data-theme="dark"] .imp-list li em,
-:root[data-theme="dark"] .water-title,
+:root[data-theme="dark"] .note-title,
 :root[data-theme="dark"] .reps { color: var(--text);}
 :root[data-theme="dark"] .date-sub,
 :root[data-theme="dark"] .hero .w-sub,
@@ -1221,8 +1221,8 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 :root[data-theme="dark"] .m-ico,
 :root[data-theme="dark"] .m-icon,
 :root[data-theme="dark"] .pill { border-color: var(--rule); color: var(--muted);}
-:root[data-theme="dark"] .water { border-color: var(--line); background: transparent;}
-:root[data-theme="dark"] .water-ico { background: var(--surface-2); color: var(--muted);}
+:root[data-theme="dark"] .note { border-color: var(--line); background: transparent;}
+:root[data-theme="dark"] .note-ico { background: var(--surface-2); color: var(--muted);}
 :root[data-theme="dark"] .reminder { border-color: var(--line); border-left-color: var(--primary); background: var(--surface);}
 :root[data-theme="dark"] .reminder b { color: var(--text);}
 /* ...mas o que está marcado continua com a cor */
@@ -1259,8 +1259,8 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 @keyframes week-in-r { from { transform: translateX(40%); opacity: 0; } }
 @keyframes week-in-l { from { transform: translateX(-40%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .week.from-right, .week.from-left { animation: none; } }
-.water-src { line-height: 2.2; }
-.water-src a { padding: 8px 0; }
+.note-src { line-height: 2.2; }
+.note-src a { padding: 8px 0; }
 .block-sec.mob .toggle { min-height: 44px; margin-top: 4px; }
 
 /* Alimentos adicionados só no dia (tela da dieta) */
@@ -1282,3 +1282,4 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 /* Refeição com opções e nenhuma marcada: o que é da ficha fica apagado e não conta */
 .opt-none { margin: 6px 0 2px; font-size: .8rem; font-style: italic; color: var(--muted); }
 .receipt.muted { opacity: .45; }
+.note + .note { margin-top: 12px; }

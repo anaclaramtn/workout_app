@@ -7,6 +7,7 @@ import { calorieStatus, counterTotal, dayKcal, diaItens, FORA, itemsKcal, MARGEM
 import { MealCard } from './MealCard.jsx';
 import { CounterCard } from './CounterCard.jsx';
 import { WaterNote } from './WaterNote.jsx';
+import { FruitNote } from './FruitNote.jsx';
 
 /** +150 kcal / −140 kcal */
 const signed = (n) => `${n > 0 ? '+' : '−'}${fmt(Math.abs(n))} kcal`;
@@ -132,6 +133,7 @@ export default function DietPage({ day, update }) {
       </section>
 
       <WaterNote />
+      <FruitNote />
 
     </>
   );

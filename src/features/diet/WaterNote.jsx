@@ -14,15 +14,15 @@ const FONTES = [
 /** "Beba água": lembrete curto, com o porquê e as fontes num "Saiba por quê". */
 export function WaterNote() {
   return (
-    <aside className="water" aria-label="Sobre beber água">
-      <span className="water-ico" aria-hidden="true"><Droplet size={20} /></span>
-      <div className="water-body">
-        <p className="water-title">Beba água ao longo do dia</p>
-        <p className="water-text">
+    <aside className="note" aria-label="Sobre beber água">
+      <span className="note-ico" aria-hidden="true"><Droplet size={20} /></span>
+      <div className="note-body">
+        <p className="note-title">Beba água ao longo do dia</p>
+        <p className="note-desc">
           Cerca de 1,5 litro por dia para mulheres e 2 para homens, em água e outras bebidas. Mais em dias de treino
           ou calor.
         </p>
-        <details className="water-more">
+        <details className="note-more">
           <summary>Saiba por quê</summary>
           <ul>
             <li>
@@ -48,7 +48,7 @@ export function WaterNote() {
               que não passa merece avaliação.
             </li>
           </ul>
-          <p className="water-src">
+          <p className="note-src">
             Fontes:{' '}
             {FONTES.map(([nome, url], i) => (
               <span key={url}>
