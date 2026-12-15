@@ -70,7 +70,9 @@ export const exigeMobCardio = (date) => date >= REGRA_COMPLETO_DESDE;
 
 /** Tipos de cardio para escolher ao registrar. */
 export const CARDIO_TIPOS = ['Caminhada', 'Esteira', 'Bike', 'Elíptico', 'Escada', 'Outro'];
-export const CARDIO_MINUTOS = [15, 20, 30, 45];
+/** Cardio: no mínimo 20 minutos. */
+export const CARDIO_MIN = 20;
+export const CARDIO_MINUTOS = [20, 30, 45, 60];
 
 /** Cardio registrado no dia: { tipo, min } com minutos > 0. */
 export const cardioFeito = (c) => !!c && Number(c.min) > 0;

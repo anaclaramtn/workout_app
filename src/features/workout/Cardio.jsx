@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check as CheckIcon } from '../../ui/icons.jsx';
 import { Chip } from '../../ui/controls.jsx';
 import { NumberField } from '../../ui/form.jsx';
-import { CARDIO_MINUTOS, CARDIO_TIPOS, cardioFeito } from './model.js';
+import { CARDIO_MIN, CARDIO_MINUTOS, CARDIO_TIPOS, cardioFeito } from './model.js';
 
 /**
  * "Registrar cardio": tipo e minutos. Em dia de treino é obrigatório para o treino ficar completo.
@@ -21,7 +21,8 @@ export function CardioSection({ num, cardio, exige, onSave, sectionRef }) {
     setMin(cardio?.min ?? null);
   }, [cardio?.tipo, cardio?.min]);
 
-  const pronto = !!tipo && min > 0;
+  const curto = min != null && min < CARDIO_MIN; // digitou menos que o mínimo
+  const pronto = !!tipo && min >= CARDIO_MIN;
   const salvar = () => {
     if (!pronto) return;
     onSave({ tipo, min: Math.round(min) });
@@ -62,10 +63,20 @@ export function CardioSection({ num, cardio, exige, onSave, sectionRef }) {
               <Chip key={m} pressed={min === m} onClick={() => setMin(m)}>{m} min</Chip>
             ))}
           </div>
-          <NumberField className="cardio-min" label="Ou digite os minutos" value={min} onChange={setMin} suffix="min" />
+          <NumberField
+            className="cardio-min"
+            label="Ou digite os minutos"
+            value={min}
+            onChange={setMin}
+            suffix="min"
+            placeholder={`${CARDIO_MIN} ou mais`}
+            aria-invalid={curto || undefined}
+            aria-describedby="cardio-min-err"
+          />
+          {curto && <p className="field-err" id="cardio-min-err">O mínimo é {CARDIO_MIN} minutos.</p>}
           <div className="cardio-actions">
             {feito && (
-              <button type="button" className="link-btn danger" onClick={() => onSave(null)}>Apagar registro</button>
+              <button type="button" className="link-btn danger cardio-del" onClick={() => onSave(null)}>Apagar</button>
             )}
             <button type="button" className="cta small" disabled={!pronto} onClick={salvar}>
               <CheckIcon size={18} /> Registrar cardio

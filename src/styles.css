@@ -1532,3 +1532,5 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .link-btn.acc-out { margin-left: 0; }
 .acc-note { margin: 10px 0 0; font-size: .8rem; line-height: 1.4; color: var(--muted); }
 .acc-note + .acc-out { margin-top: 6px; }
+/* Apagar o cardio: link discreto, menor que o botão de salvar */
+.cardio-actions .cardio-del { font-size: .85rem; font-weight: 600; }
