@@ -90,6 +90,13 @@ export const Apple = (p) => ( // gomo de cítrico
     <path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6" />
   </Svg>
 );
+export const AppleFruit = (p) => ( // maçã com folha
+  <Svg {...p}>
+    <path d="M12 7.5c-1.6-1.2-4.4-1.4-6 .4-1.9 2.1-1.5 6 .3 8.9 1.2 1.9 2.6 3.2 4 2.9.7-.2 1.1-.5 1.7-.5s1 .3 1.7.5c1.4.3 2.8-1 4-2.9 1.8-2.9 2.2-6.8.3-8.9-1.6-1.8-4.4-1.6-6-.4Z" />
+    <path d="M12 7.5c0-1.6.4-3 1.4-4" />
+    <path d="M13.4 5.2c1.6-.9 3.4-.6 4.3.4-1.2 1.1-3 1.2-4.3-.4Z" />
+  </Svg>
+);
 export const Plate = Utensils;
 
 /** Ícone da refeição pelo id ou pelo nome (café, almoço, jantar, frutas...). */

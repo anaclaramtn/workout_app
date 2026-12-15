@@ -1,4 +1,4 @@
-import { Apple } from '../../ui/icons.jsx';
+import { AppleFruit } from '../../ui/icons.jsx';
 
 // Aviso sobre o contador de frutas não somar calorias, no fim da tela da dieta.
 const FONTES = [
@@ -12,7 +12,7 @@ const FONTES = [
 export function FruitNote() {
   return (
     <aside className="note" aria-label="Sobre as frutas do dia">
-      <span className="note-ico" aria-hidden="true"><Apple size={20} /></span>
+      <span className="note-ico" aria-hidden="true"><AppleFruit size={20} /></span>
       <div className="note-body">
         <p className="note-title">Frutas do dia não somam calorias</p>
         <p className="note-desc">
