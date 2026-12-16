@@ -10,6 +10,7 @@ import { WaterCard } from './WaterCard.jsx';
 import { prefsStore } from '../settings/prefs.js';
 import { WaterNote } from './WaterNote.jsx';
 import { Split } from '../../ui/Split.jsx';
+import { avisar } from '../../ui/feedback.jsx';
 import { NutrientAlert } from './NutrientAlert.jsx';
 import { FruitNote } from './FruitNote.jsx';
 import { MealTargetNote } from './MealTargetNote.jsx';
@@ -42,6 +43,14 @@ export default function DietPage({ day, update }) {
       s.marcados ||= {};
       fn(s);
     });
+
+  // Desmarca tudo da dieta do dia (refeições, alimentos adicionados, frutas e água), com "Desfazer"
+  const algoMarcado = Object.keys(day.dieta).length > 0 || (day.agua || 0) > 0;
+  const zerar = () => {
+    const antes = { dieta: structuredClone(day.dieta), agua: day.agua };
+    update((d) => { d.dieta = {}; d.agua = 0; });
+    avisar('Pronto. Dieta do dia zerada.', { rotulo: 'Desfazer', fn: () => { update((d) => { d.dieta = antes.dieta; d.agua = antes.agua; }); avisar('Desfeito.'); } });
+  };
 
   // No computador: refeições, frutas e água na coluna principal; resumo e avisos na coluna ao lado
   return (
@@ -169,6 +178,12 @@ export default function DietPage({ day, update }) {
           ))}
           {prefs.agua && <WaterCard day={day} update={update} />}
         </ol>
+      )}
+
+      {algoMarcado && (
+        <div className="reset-day">
+          <button type="button" className="link-btn" onClick={zerar}>Desmarcar tudo e zerar a dieta do dia</button>
+        </div>
       )}
     </Split>
   );
