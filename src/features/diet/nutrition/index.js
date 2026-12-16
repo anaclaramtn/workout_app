@@ -3,12 +3,13 @@
 //    vai junto com o app e funciona sem internet.
 //  - Open Food Facts (API pública): produtos industrializados vendidos no Brasil.
 //
-// Resultado: { id, fonte, nome, marca, kcal100, proteina, carbo, gordura }
+// Resultado: { id, fonte, nome, marca, kcal100, proteina, carbo, gordura, fibra } (por 100 g)
+// A fibra (f) da TACO veio da planilha oficial da 4ª edição (NEPA/UNICAMP, 2011).
 
 import { fold } from '../../../core/text.js';
 
 let taco;
-const loadTaco = () =>
+export const loadTaco = () =>
   (taco ||= import('./taco.json').then((m) => [...m.default.filter((f) => !hiddenRaw(f, m.default)), ...EXTRAS]));
 
 /* ---------- O que falta na TACO ----------
@@ -17,9 +18,9 @@ const loadTaco = () =>
    Aqui entra o leite líquido, pela média dos rótulos de leite UHT vendidos no Brasil
    (por 100 ml, que pesam praticamente 100 g). */
 const EXTRAS = [
-  { n: 'Leite, de vaca, desnatado, líquido', k: 34, p: 3.2, c: 4.8, g: 0.2, fonte: 'Rótulos (média)' },
-  { n: 'Leite, de vaca, semidesnatado, líquido', k: 45, p: 3.1, c: 4.7, g: 1.5, fonte: 'Rótulos (média)' },
-  { n: 'Leite, de vaca, integral, líquido', k: 59, p: 3.0, c: 4.6, g: 3.2, fonte: 'Rótulos (média)' },
+  { n: 'Leite, de vaca, desnatado, líquido', k: 34, p: 3.2, c: 4.8, g: 0.2, f: 0, fonte: 'Rótulos (média)' },
+  { n: 'Leite, de vaca, semidesnatado, líquido', k: 45, p: 3.1, c: 4.7, g: 1.5, f: 0, fonte: 'Rótulos (média)' },
+  { n: 'Leite, de vaca, integral, líquido', k: 59, p: 3.0, c: 4.6, g: 3.2, f: 0, fonte: 'Rótulos (média)' },
 ];
 
 /* ---------- Só o que se come pronto ----------
@@ -56,7 +57,7 @@ export async function searchTaco(query, limit = 25) {
     const score = (name.startsWith(words[0]) ? 0 : 100) + name.length + po;
     out.push({
       score, id: 'taco:' + f.n, fonte: f.fonte || 'TACO', nome: f.n, marca: '',
-      kcal100: f.k, proteina: f.p, carbo: f.c, gordura: f.g,
+      kcal100: f.k, proteina: f.p, carbo: f.c, gordura: f.g, fibra: f.f ?? null,
     });
   }
   return out.sort((a, b) => a.score - b.score).slice(0, limit);
@@ -84,6 +85,7 @@ export async function searchOpenFoodFacts(query, signal) {
         id: 'off:' + h.code, fonte: 'Open Food Facts', nome: (h.product_name || '').trim(), marca,
         kcal100: typeof kcal === 'number' ? Math.round(kcal) : null,
         proteina: n.proteins_100g ?? null, carbo: n.carbohydrates_100g ?? null, gordura: n.fat_100g ?? null,
+        fibra: n.fiber_100g ?? null,
         codigo: h.code,
       };
     })

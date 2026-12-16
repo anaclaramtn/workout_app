@@ -13,6 +13,17 @@ function tempo(semanas) {
   return `${meses} meses (${semanas} semanas)`;
 }
 
+/** Proteína e fibras por dia, junto das calorias. */
+function Macros({ r }) {
+  if (!r.proteina) return null;
+  return (
+    <span className="kcal-macros">
+      <span><b>{r.proteina.alvo} g</b> de proteína <small>(de {r.proteina.min} a {r.proteina.max} g)</small></span>
+      <span><b>{r.fibra} g</b> de fibras, no mínimo</span>
+    </span>
+  );
+}
+
 /** Configurações: só o resultado (ou o convite para calcular) e o link para a página do cálculo. */
 export function CaloriesSummary() {
   const p = perfilStore.use();
@@ -25,6 +36,7 @@ export function CaloriesSummary() {
         <div className="kcal-result">
           <span className="kcal-big">{fmt(r.meta)}<small> kcal por dia</small></span>
           <span className="kcal-goal">{emUso ? 'é a meta da dieta' : `a meta da dieta está em ${fmt(diet.metaKcal)} kcal`}</span>
+          <Macros r={r} />
         </div>
       ) : (
         <p className="ed-status">Calcule quantas calorias comer por dia, pelo seu peso, altura, idade e treinos.</p>
@@ -107,6 +119,7 @@ export function CaloriesSection() {
               {r.objetivo === 'perder' && `para perder cerca de ${kg(r.kgSemana)} kg por semana`}
               {r.objetivo === 'ganhar' && `para ganhar cerca de ${kg(r.kgSemana)} kg por semana`}
             </span>
+            <Macros r={r} />
           </div>
 
           <details className="kcal-details">
@@ -132,6 +145,14 @@ export function CaloriesSection() {
               <div>
                 <dt>{r.objetivo === 'perder' ? 'Déficit' : 'Superávit'}</dt>
                 <dd>{fmt(Math.abs(r.ajuste))} kcal por dia</dd>
+              </div>
+            )}
+            {r.proteina && (
+              <div>
+                <dt>Proteína</dt>
+                <dd>
+                  {kg(r.proteina.fator)} g por kg{r.proteina.ajustado ? ` de ${r.proteina.ref} kg (peso com IMC 25)` : ''}
+                </dd>
               </div>
             )}
             {r.semanas && (

@@ -281,7 +281,7 @@ export async function fillKcal(meals) {
       }
       const gramas = Number(g[1].replace(',', '.'));
       it.kcal = Math.round((hit.kcal100 * gramas) / 100);
-      it.alimento = { fonte: 'TACO', nome: hit.nome, kcal100: hit.kcal100, gramas };
+      it.alimento = { fonte: 'TACO', nome: hit.nome, kcal100: hit.kcal100, gramas, prot100: hit.proteina ?? null, fibra100: hit.fibra ?? null };
       taco.push({ texto: it.texto, nome: hit.nome, kcal: it.kcal });
     }
   }

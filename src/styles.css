@@ -1595,3 +1595,20 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   padding: 4px 0 12px;
 }
 
+/* Alerta de proteína/fibras baixas: vermelho, acima dos avisos */
+.note.alert { border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent); border-style: solid; background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.note.alert .note-ico { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+.note.alert .note-title { color: var(--danger); }
+.note.alert .note-desc b { color: var(--danger); }
+.note.alert .note-desc + .note-desc { margin-top: 6px; }
+
+/* Proteína e fibras junto das calorias do dia */
+.kcal-macros { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .92rem; color: var(--muted); }
+.kcal-macros b { color: var(--text); font-weight: 700; }
+.kcal-macros small { font-size: .8rem; }
+
+/* Detalhe do alerta: o que entrou na conta */
+.nut-head { margin: 12px 0 4px; font-weight: 700; font-size: .86rem; }
+.nut-list { list-style: none; padding: 0; margin: 0 0 10px; font-size: .84rem; }
+.nut-list li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.nut-val { color: var(--muted); white-space: nowrap; }

@@ -68,7 +68,8 @@ export function FoodSearch({ onPick: pick, onClose, cta = 'Adicionar à refeiç�
       id: uid('i'),
       texto: `${fmt(g)} g de ${nome}`,
       kcal: kcalFor(sel, g),
-      alimento: { fonte: sel.fonte, nome, kcal100: sel.kcal100, gramas: g },
+      // proteína e fibra por 100 g (para o aviso de proteína e fibras baixas)
+      alimento: { fonte: sel.fonte, nome, kcal100: sel.kcal100, gramas: g, prot100: sel.proteina ?? null, fibra100: sel.fibra ?? null },
     });
     close();
   };

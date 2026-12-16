@@ -25,6 +25,31 @@ export const RITMOS = [
 ];
 
 const KCAL_POR_KG = 7700;
+
+/**
+ * Proteína por dia, em g por kg (sem exageros):
+ *  - 0,8 g/kg é a recomendação para adultos (RDA) e cobre quem não treina;
+ *  - perdendo peso, ~1,0 g/kg ajuda a preservar a massa magra (Hudson et al., Adv Nutr 2020);
+ *  - com musculação, ~1,2 g/kg, numa faixa de 1,0 a 1,6 g/kg: comer mais que isso deu ganhos pequenos
+ *    de massa magra nos estudos (Nunes et al., J Cachexia Sarcopenia Muscle 2022).
+ * Com sobrepeso, o cálculo usa o peso que daria IMC 25 (o peso atual superestimaria a necessidade).
+ */
+export const PROTEINA = { minimo: 0.8, perder: 1.0, treino: 1.2, maxTreino: 1.6, maxSemTreino: 1.2 };
+/** Fibras: pelo menos 25 g por dia para adultos (OMS, 2023). */
+export const FIBRA_DIA = 25;
+
+/** Faixa de proteína por dia (g) pelo perfil, ou null sem peso e altura. */
+export function proteinaDia(p, objetivo) {
+  if (!p.peso || !p.altura) return null;
+  const pesoSaudavel = 25 * (p.altura / 100) ** 2;
+  const ref = Math.min(p.peso, pesoSaudavel);
+  const treina = p.dias > 0;
+  const fator = treina ? PROTEINA.treino : objetivo === 'perder' ? PROTEINA.perder : PROTEINA.minimo;
+  const min = treina || objetivo === 'perder' ? PROTEINA.perder : PROTEINA.minimo;
+  const max = treina ? PROTEINA.maxTreino : PROTEINA.maxSemTreino;
+  const r = (x) => Math.round((x * ref) / 5) * 5;
+  return { alvo: r(fator), min: r(min), max: r(max), ref: Math.round(ref), fator, ajustado: ref < p.peso };
+}
 /** Abaixo disso a dieta não é indicada sem acompanhamento. */
 export const MINIMO = { f: 1200, m: 1500 };
 
@@ -96,5 +121,6 @@ export function calcular(p) {
     tmb: r(tmb), base: r(base), exercicio: r(exercicio), manter: r(manter),
     objetivo, ajuste: r(ajuste), meta: Math.round(meta / 10) * 10, limitada,
     kgSemana, semanas, imcMeta,
+    proteina: proteinaDia(p, objetivo), fibra: FIBRA_DIA,
   };
 }

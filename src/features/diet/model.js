@@ -12,7 +12,7 @@
 //     { id, tipo: 'contador', titulo, kcalCada, max, idealMin, idealMax, notas: [] },
 //   ],
 // }
-// Item  = { id, texto, kcal, alimento?: { fonte, nome, kcal100, gramas } }
+// Item  = { id, texto, kcal, alimento?: { fonte, nome, kcal100, gramas, prot100?, fibra100? } }
 // Caixa = { id, label, kcal, obs, conta }   (conta: id de um contador que ela soma)
 
 export const DIET_VERSION = 3;

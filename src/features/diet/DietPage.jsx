@@ -10,6 +10,7 @@ import { WaterCard } from './WaterCard.jsx';
 import { prefsStore } from '../settings/prefs.js';
 import { WaterNote } from './WaterNote.jsx';
 import { Split } from '../../ui/Split.jsx';
+import { NutrientAlert } from './NutrientAlert.jsx';
 import { FruitNote } from './FruitNote.jsx';
 import { MealTargetNote } from './MealTargetNote.jsx';
 
@@ -110,6 +111,8 @@ export default function DietPage({ day, update }) {
       }
       bottom={
         <>
+      {/* Alerta de proteína/fibras baixas: fica mesmo com os avisos desligados */}
+      <NutrientAlert diet={diet} day={day} />
       {prefs.avisos && (
         <>
           <WaterNote />
