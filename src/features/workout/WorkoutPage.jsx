@@ -7,6 +7,7 @@ import { CardioSection } from './Cardio.jsx';
 import { avisar } from '../../ui/feedback.jsx';
 import { MobilityNote } from './MobilityNote.jsx';
 import { CardioNote } from './CardioNote.jsx';
+import { Split } from '../../ui/Split.jsx';
 import { Toggle } from '../../ui/controls.jsx';
 import { ExerciseRow, ExerciseSheet, guideFor } from './Exercise.jsx';
 
@@ -36,16 +37,21 @@ export default function WorkoutPage({ cur, day, update }) {
 
   if (w.rest) {
     return (
-      <>
+      <Split
+        bottom={
+          <>
+            {editLink}
+            {avisos && <MobilityNote />}
+            {avisos && <CardioNote />}
+          </>
+        }
+      >
         <section className="card rest summary">
           <span className="rest-icon"><Moon size={30} /></span>
           <h2>Dia de descanso</h2>
           {w.msg && <p>{w.msg}</p>}
         </section>
-        {editLink}
-        {avisos && <MobilityNote />}
-        {avisos && <CardioNote />}
-      </>
+      </Split>
     );
   }
 
@@ -95,8 +101,12 @@ export default function WorkoutPage({ cur, day, update }) {
       ? 'Registrar o cardio'
       : 'Marcar treino como feito';
 
+  // No computador: blocos na coluna principal; progresso, editar e avisos na coluna ao lado
   return (
     <>
+      <Split
+        top={
+          <>
       <section className={'card hero summary' + (feito ? ' done' : '')}>
         <h2 className="w-title">{w.titulo}</h2>
         {w.sub && <p className="w-sub">{w.sub}</p>}
@@ -124,6 +134,15 @@ export default function WorkoutPage({ cur, day, update }) {
         </button>
       </section>
       {editLink}
+          </>
+        }
+        bottom={
+          <>
+            {avisos && <MobilityNote />}
+            {avisos && <CardioNote />}
+          </>
+        }
+      >
 
       {/* Em todo dia de treino, antes dos blocos: a mobilidade/aquecimento */}
       <section className={'card block-sec mob' + (day.treino.mob ? ' done' : '')}>
@@ -186,9 +205,7 @@ export default function WorkoutPage({ cur, day, update }) {
           <button type="button" className="link-btn" onClick={zerar}>Desmarcar tudo e zerar o treino do dia</button>
         </div>
       )}
-
-      {avisos && <MobilityNote />}
-      {avisos && <CardioNote />}
+      </Split>
 
       {aberto && (
         <ExerciseSheet

@@ -9,6 +9,7 @@ import { CounterCard } from './CounterCard.jsx';
 import { WaterCard } from './WaterCard.jsx';
 import { prefsStore } from '../settings/prefs.js';
 import { WaterNote } from './WaterNote.jsx';
+import { Split } from '../../ui/Split.jsx';
 import { FruitNote } from './FruitNote.jsx';
 import { MealTargetNote } from './MealTargetNote.jsx';
 
@@ -41,8 +42,11 @@ export default function DietPage({ day, update }) {
       fn(s);
     });
 
+  // No computador: refeições, frutas e água na coluna principal; resumo e avisos na coluna ao lado
   return (
-    <>
+    <Split
+      top={
+        <>
       <section className="fuel summary" aria-label="Resumo de calorias">
         <div className="fuel-top">
           <p className="fuel-num">
@@ -102,6 +106,21 @@ export default function DietPage({ day, update }) {
           <Pencil size={15} /> Editar dieta
         </a>
       </div>
+        </>
+      }
+      bottom={
+        <>
+      {prefs.avisos && (
+        <>
+          <WaterNote />
+          {prefs.frutas && <FruitNote />}
+          <MealTargetNote />
+        </>
+      )}
+
+        </>
+      }
+    >
 
       <ol className="timeline">
         {diet.refeicoes.filter((m) => m.tipo !== 'contador').map((m) => (
@@ -148,15 +167,6 @@ export default function DietPage({ day, update }) {
           {prefs.agua && <WaterCard day={day} update={update} />}
         </ol>
       )}
-
-      {prefs.avisos && (
-        <>
-          <WaterNote />
-          {prefs.frutas && <FruitNote />}
-          <MealTargetNote />
-        </>
-      )}
-
-    </>
+    </Split>
   );
 }

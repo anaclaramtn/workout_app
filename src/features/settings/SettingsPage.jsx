@@ -52,10 +52,13 @@ export default function SettingsPage() {
 
   return (
     <>
-      <EditorBar back="#dieta" title="Configurações" />
+      <EditorBar back="#dieta" title="Configurações" semVoltarNoPc />
 
       <PerformanceCard />
 
+      {/* No computador, os cards ficam em duas colunas (no celular, uma embaixo da outra, na mesma ordem) */}
+      <div className="settings-grid">
+      <div className="settings-col">
       <AccountSection />
 
       <CaloriesSummary />
@@ -77,6 +80,8 @@ export default function SettingsPage() {
         )}
       </EdSection>
 
+      </div>
+      <div className="settings-col">
       <EdSection title="Aparência" fold>
         <p className="field-label sub">Tema</p>
         <div className="chips">
@@ -180,6 +185,8 @@ export default function SettingsPage() {
           <a href="https://github.com/anaclaramtn/workout_app" target="_blank" rel="noopener">Código no GitHub</a>
         </p>
       </EdSection>
+      </div>
+      </div>
     </>
   );
 }

@@ -56,7 +56,7 @@ export default function CalendarPage({ setCur }) {
 
   return (
     <>
-      <EditorBar back="#config" title="Calendário" sub="Como foi cada dia" />
+      <EditorBar back="#config" title="Calendário" sub="Como foi cada dia" semVoltarNoPc />
 
       <EdSection>
         <div className="cal-nav">

@@ -5,7 +5,7 @@ import { CaloriesSection } from './CaloriesSection.jsx';
 export default function CaloriesPage() {
   return (
     <>
-      <EditorBar back="#config" title="Calorias do dia" sub="Estimativa para a meta da dieta" />
+      <EditorBar back="#config" title="Calorias do dia" sub="Estimativa para a meta da dieta" semVoltarNoPc />
       <CaloriesSection />
     </>
   );

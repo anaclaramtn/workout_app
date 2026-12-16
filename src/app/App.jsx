@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Header } from './Header.jsx';
+import { DeskBar, Header } from './Header.jsx';
+import { useMedia } from '../core/useMedia.js';
 import { useRoute } from './route.js';
 import { InstallCard } from '../features/intro/InstallCard.jsx';
 import { Welcome } from '../features/intro/Welcome.jsx';
@@ -46,6 +47,7 @@ export default function App() {
     return onRemoteApplied(() => setRev((r) => r + 1));
   }, []);
   const fullPage = route.editing || route.tab === 'config';
+  const wide = useMedia(); // computador: barra no topo e coluna de resumo
 
   // Ao trocar de tela, volta a aba para o topo (e o editor abre do começo)
   const prev = useRef(route);
@@ -89,9 +91,10 @@ export default function App() {
   return (
     <>
       {/* Subpáginas (editores, configurações) têm a própria barra com voltar e título */}
-      {!fullPage && <Header cur={cur} setCur={setCur} />}
+      {wide && <DeskBar route={route} />}
+      {!fullPage && <Header cur={cur} setCur={setCur} wide={wide} />}
       {/* Abas Dieta/Treino só nas telas do dia; editores e configurações têm o botão de voltar */}
-      {!fullPage && (
+      {!fullPage && !wide && (
         <nav className="tabs" role="tablist" ref={navRef}>
           <div className="wrap">
             <div className="seg">
@@ -105,7 +108,7 @@ export default function App() {
           </div>
         </nav>
       )}
-      <main className={'wrap' + (fullPage ? ' sub' : '')} role={fullPage ? undefined : 'tabpanel'}>
+      <main className={'wrap' + (fullPage ? ' sub' : '') + (wide ? ' dk-main' : '')} role={fullPage ? undefined : 'tabpanel'}>
         {!fullPage && <InstallCard />}
         <Suspense fallback={<p className="loading">Carregando…</p>}>
           {route.tab === 'dieta' &&

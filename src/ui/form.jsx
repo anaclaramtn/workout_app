@@ -2,6 +2,7 @@ import { avisar } from './feedback.jsx';
 // Campos dos editores de ficha.
 import { useEffect, useId, useState } from 'react';
 import { toNum } from '../core/text.js';
+import { useMedia } from '../core/useMedia.js';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft as ArrowLeft, Trash } from './icons.jsx';
 
 export function TextField({ label, value, onChange, placeholder, multiline, className = '', ...rest }) {
@@ -104,13 +105,19 @@ export function AddButton({ onClick, children, icon }) {
   );
 }
 
-/** Topo das telas de edição: voltar + título. */
-export function EditorBar({ back, title, sub }) {
+/**
+ * Topo das telas de edição: voltar + título. `semVoltarNoPc`: no computador a barra de cima já
+ * leva a essa parte (Configurações e o que fica dentro dela), então o voltar some.
+ */
+export function EditorBar({ back, title, sub, semVoltarNoPc = false }) {
+  const wide = useMedia();
   return (
     <div className="ed-bar">
-      <a className="ibtn back" href={back} aria-label="Voltar">
-        <ArrowLeft size={20} />
-      </a>
+      {!(semVoltarNoPc && wide) && (
+        <a className="ibtn back" href={back} aria-label="Voltar">
+          <ArrowLeft size={20} />
+        </a>
+      )}
       <div className="m-title">
         <h2>{title}</h2>
         {sub && <span className="m-sub">{sub}</span>}

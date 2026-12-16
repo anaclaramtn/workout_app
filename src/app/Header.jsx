@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react';
 import { DOW, DOW_S, MESES, addDays, diffDays, parse, pad, today } from '../core/dates.js';
 import { progress } from '../features/day/dayLog.js';
-import { Settings } from '../ui/icons.jsx';
+import { Calendar, Dumbbell, Settings, Utensils } from '../ui/icons.jsx';
 
 /**
  * Topo como a página de um diário: dia da semana grande, data e a semana em colunas
  * que se enchem conforme o dia é cumprido (tocar num dia abre ele). Só nas telas do dia;
  * editores e configurações têm a própria barra.
  */
-export function Header({ cur, setCur }) {
+export function Header({ cur, setCur, wide }) {
   const t = today();
   const dd = diffDays(cur, t);
   const d = parse(cur);
@@ -16,6 +16,32 @@ export function Header({ cur, setCur }) {
     dd === 0 ? 'Hoje' : dd === -1 ? 'Ontem' : dd === 1 ? 'Amanhã' : dd < 0 ? `Há ${-dd} dias` : `Daqui a ${dd} dias`;
   let data = `${d.getDate()} de ${MESES[d.getMonth()]}`;
   if (d.getFullYear() !== new Date().getFullYear()) data += ` de ${d.getFullYear()}`;
+
+  // Computador: a barra de navegação fica em DeskBar; aqui só a data e a semana, lado a lado
+  if (wide)
+    return (
+      <header className="top dk-day">
+        <div className="dk-wrap">
+          <div className="dk-date">
+            <div className="date" aria-live="polite">
+              <h1 className="date-main">{DOW[d.getDay()]}</h1>
+              <span className="date-sub">
+                <b className="date-rel">{rel}</b>, {data}
+              </span>
+            </div>
+            {dd !== 0 && (
+              <button type="button" className="today-btn" onClick={() => setCur(t)}>
+                Ir para hoje
+              </button>
+            )}
+          </div>
+          {/* A semana fica na mesma largura da coluna de resumo (a régua), alinhada à direita */}
+          <div className="dk-week">
+            <WeekStrip cur={cur} setCur={setCur} />
+          </div>
+        </div>
+      </header>
+    );
 
   return (
     <header className="top">
@@ -132,6 +158,33 @@ function WeekStrip({ cur, setCur }) {
             </button>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+/** Computador: barra fixa no topo com a marca, as seções do app e as Configurações. */
+export function DeskBar({ route }) {
+  const links = [
+    ['#dieta', 'Dieta', Utensils, route.tab === 'dieta'],
+    ['#treino', 'Treino', Dumbbell, route.tab === 'treino'],
+    ['#config/calendario', 'Calendário', Calendar, route.tab === 'config' && route.view === 'calendario'],
+  ];
+  const cfg = route.tab === 'config' && route.view !== 'calendario';
+  return (
+    <div className="dk-bar">
+      <div className="dk-wrap">
+        <a className="brand" href="#dieta">Everyday</a>
+        <nav className="dk-nav" aria-label="Seções">
+          {links.map(([href, label, Icon, on]) => (
+            <a key={href} href={href} aria-current={on ? 'page' : undefined}>
+              <Icon size={18} /> {label}
+            </a>
+          ))}
+        </nav>
+        <a className="dk-cfg" href="#config" aria-current={cfg ? 'page' : undefined}>
+          <Settings size={18} /> Configurações
+        </a>
       </div>
     </div>
   );
