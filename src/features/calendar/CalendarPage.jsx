@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Download } from '../../ui/icons.jsx';
 import { calendarPNG, shareOrDownload } from './exportImage.js';
 import { pendencias, progress } from '../day/dayLog.js';
 import { useMedia } from '../../core/useMedia.js';
+import { Split } from '../../ui/Split.jsx';
 
 const HEAD = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']; // segunda primeiro
 
@@ -87,10 +88,35 @@ export default function CalendarPage({ setCur }) {
     location.hash = 'dieta';
   };
 
+  const resumo = (
+      <EdSection title="Resumo do mês">
+        <dl className="cal-stats">
+          <div>
+            <dd>{completos}</dd>
+            <dt>{completos === 1 ? 'dia completo' : 'dias completos'}</dt>
+          </div>
+          <div>
+            <dd>{parciais}</dd>
+            <dt>{parciais === 1 ? 'dia em parte' : 'dias em parte'}</dt>
+          </div>
+          <div>
+            <dd>{media}%</dd>
+            <dt>média dos dias</dt>
+          </div>
+        </dl>
+        <p className="sec-hint">
+          O preenchimento de cada dia conta as refeições marcadas como feitas, os contadores e o treino (quando há treino
+          no dia), pela ficha atual. O treino só conta como completo com os exercícios, a mobilidade e o cardio registrado.
+        </p>
+      </EdSection>
+  );
+
   return (
     <>
       <EditorBar back="#config" title="Calendário" sub="Como foi cada dia" semVoltarNoPc />
 
+      {/* No computador: o mês à esquerda e o resumo na coluna ao lado, como na tela inicial */}
+      <Split bottom={resumo}>
       <EdSection>
         <div className="cal-nav">
           <button type="button" className="sq-btn" aria-label="Mês anterior" onClick={() => move(-1)}>
@@ -157,26 +183,7 @@ export default function CalendarPage({ setCur }) {
         </button>
       </EdSection>
 
-      <EdSection title="Resumo do mês">
-        <dl className="cal-stats">
-          <div>
-            <dd>{completos}</dd>
-            <dt>{completos === 1 ? 'dia completo' : 'dias completos'}</dt>
-          </div>
-          <div>
-            <dd>{parciais}</dd>
-            <dt>{parciais === 1 ? 'dia em parte' : 'dias em parte'}</dt>
-          </div>
-          <div>
-            <dd>{media}%</dd>
-            <dt>média dos dias</dt>
-          </div>
-        </dl>
-        <p className="sec-hint">
-          O preenchimento de cada dia conta as refeições marcadas como feitas, os contadores e o treino (quando há treino
-          no dia), pela ficha atual. O treino só conta como completo com os exercícios, a mobilidade e o cardio registrado.
-        </p>
-      </EdSection>
+      </Split>
     </>
   );
 }

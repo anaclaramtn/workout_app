@@ -1575,8 +1575,10 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
   .pg-rail > .page-tools { justify-content: flex-start; }
 
   /* Configurações em duas colunas; o calendário já está na barra */
-  main.wrap.sub.dk-main { max-width: 1040px; padding-top: 28px; }
-  main.wrap.sub.dk-main:not(:has(.settings-grid)) { max-width: 800px; }
+  /* Todas as telas com a mesma largura da tela inicial */
+  main.wrap.sub.dk-main { max-width: 1200px; padding-top: 28px; }
+  .cal-day { min-height: 64px; }
+  .cal-day .num { font-size: 1.2rem; }
   main.sub > .ed-bar { position: static; margin: 0 0 18px; padding: 4px 0 12px; }
   .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
   main.dk-main .perf-card { display: none; }
