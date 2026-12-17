@@ -1612,3 +1612,22 @@ main.sub > .ed-bar .m-title { flex: 1; min-width: 0; }
 .nut-list { list-style: none; padding: 0; margin: 0 0 10px; font-size: .84rem; }
 .nut-list li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
 .nut-val { color: var(--muted); white-space: nowrap; }
+
+/* Calendário: o que faltou em cada dia (balão no mouse, quadro abaixo no toque) */
+.cal-cell { position: relative; display: grid; }
+.cal-tip {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 20;
+  width: 230px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease;
+}
+.cal-cell.left .cal-tip { left: 0; transform: none; }
+.cal-cell.right .cal-tip { left: auto; right: 0; transform: none; }
+.cal-cell:hover .cal-tip, .cal-cell:focus-within .cal-tip { opacity: 1; visibility: visible; }
+.cal-tip-title { font-weight: 700; font-size: .9rem; }
+.cal-tip-title span { color: var(--muted); font-weight: 500; }
+.cal-tip-sub { margin-top: 4px; font-size: .78rem; color: var(--muted); }
+.cal-tip-ok { margin-top: 4px; font-size: .85rem; color: var(--green); font-weight: 600; }
+.cal-tip ul, .cal-detail ul { margin: 4px 0 0; padding-left: 18px; font-size: .86rem; line-height: 1.45; }
+.cal-detail { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cal-detail .edit-link { margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600; }

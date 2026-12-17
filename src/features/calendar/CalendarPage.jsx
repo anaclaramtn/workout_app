@@ -3,7 +3,8 @@ import { DOW, MESES, pad, parse, today, ymd } from '../../core/dates.js';
 import { EdSection, EditorBar } from '../../ui/form.jsx';
 import { ChevronLeft, ChevronRight, Download } from '../../ui/icons.jsx';
 import { calendarPNG, shareOrDownload } from './exportImage.js';
-import { progress } from '../day/dayLog.js';
+import { pendencias, progress } from '../day/dayLog.js';
+import { useMedia } from '../../core/useMedia.js';
 
 const HEAD = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']; // segunda primeiro
 
@@ -15,6 +16,34 @@ function monthGrid(y, m) {
   for (let d = 1; d <= n; d++) cells.push(ymd(new Date(y, m, d)));
   while (cells.length % 7) cells.push(null);
   return cells;
+}
+
+/** Com mouse: a lista aparece ao passar por cima do dia. No toque: o dia é escolhido e a lista fica abaixo. */
+const COM_MOUSE = '(hover: hover) and (pointer: fine)';
+
+/** O que ficou de fora num dia: título com data e %, e a lista (ou "Tudo feito"). */
+function DayInfo({ d, p, hoje }) {
+  const dt = parse(d);
+  const { faltam } = pendencias(d);
+  return (
+    <>
+      <p className="cal-tip-title">
+        {DOW[dt.getDay()]}, {pad(dt.getDate())}/{pad(dt.getMonth() + 1)} <span>· {p}%</span>
+      </p>
+      {faltam.length === 0 ? (
+        <p className="cal-tip-ok">Tudo feito</p>
+      ) : p === 0 && !hoje ? (
+        <p className="cal-tip-sub">Nada marcado</p>
+      ) : (
+        <>
+          <p className="cal-tip-sub">{hoje ? 'Ainda falta' : 'Ficou faltando'}</p>
+          <ul>
+            {faltam.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+        </>
+      )}
+    </>
+  );
 }
 
 /** #config/calendario: o mês inteiro, cada dia pintado conforme o quanto foi cumprido. */
@@ -49,6 +78,10 @@ export default function CalendarPage({ setCur }) {
     }
   };
 
+  const mouse = useMedia(COM_MOUSE);
+  const [sel, setSel] = useState(t); // no toque: dia escolhido, com a lista abaixo do mês
+  const selNoMes = sel && cells.includes(sel) ? sel : null;
+
   const open = (d) => {
     setCur(d);
     location.hash = 'dieta';
@@ -80,19 +113,27 @@ export default function CalendarPage({ setCur }) {
             const dt = parse(d);
             const futuro = d > t;
             const p = pOf[d] ?? 0;
-            const cls = 'day cal-day' + (d === t ? ' today' : '') + (p === 100 ? ' full' : '') + (futuro ? ' future' : '');
+            const cls = 'day cal-day' + (d === t ? ' today' : '') + (p === 100 ? ' full' : '') + (futuro ? ' future' : '') + (!mouse && d === selNoMes ? ' sel' : '');
+            const col = i % 7;
             return (
-              <button
-                key={d}
-                type="button"
-                className={cls}
-                style={{ '--p': p }}
-                disabled={futuro}
-                aria-label={`${DOW[dt.getDay()]} ${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}${futuro ? '' : `, ${p}% concluído`}`}
-                onClick={() => open(d)}
-              >
-                <span className="num">{dt.getDate()}</span>
-              </button>
+              <div key={d} className={'cal-cell' + (col < 2 ? ' left' : col > 4 ? ' right' : '')}>
+                <button
+                  type="button"
+                  className={cls}
+                  style={{ '--p': p }}
+                  disabled={futuro}
+                  aria-label={`${DOW[dt.getDay()]} ${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}${futuro ? '' : `, ${p}% concluído`}`}
+                  aria-pressed={!mouse ? d === selNoMes : undefined}
+                  onClick={() => (mouse ? open(d) : setSel(d))}
+                >
+                  <span className="num">{dt.getDate()}</span>
+                </button>
+                {mouse && !futuro && (
+                  <div className="cal-tip" role="tooltip">
+                    <DayInfo d={d} p={p} hoje={d === t} />
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
@@ -102,7 +143,15 @@ export default function CalendarPage({ setCur }) {
           <span><i className="lg half" /> Em parte</span>
           <span><i className="lg none" /> Nada marcado</span>
         </div>
-        <p className="sec-hint">Toque num dia para abrir o que foi marcado nele.</p>
+        {!mouse && selNoMes && (
+          <div className="cal-detail" aria-live="polite">
+            <DayInfo d={selNoMes} p={pOf[selNoMes] ?? 0} hoje={selNoMes === t} />
+            <button type="button" className="edit-link" onClick={() => open(selNoMes)}>Abrir este dia</button>
+          </div>
+        )}
+        <p className="sec-hint">
+          {mouse ? 'Passe o mouse num dia para ver o que faltou; clique para abrir.' : 'Toque num dia para ver o que faltou nele.'}
+        </p>
         <button type="button" className="cal-export" onClick={exportar} disabled={salvando}>
           <Download size={17} /> {salvando ? 'Gerando imagem…' : 'Baixar PNG'}
         </button>
